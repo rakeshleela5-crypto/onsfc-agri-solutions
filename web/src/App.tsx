@@ -40,7 +40,7 @@ export function App() {
         {/* 1-Acre First Mile Processing Hub at Gooty */}
         <FirstMileHub />
 
-        {/* 1,620 Verified Commercial Off-Takers Explorer */}
+        {/* 1,740 Verified Commercial Off-Takers Explorer */}
         <NetworkExplorer />
 
         {/* Highway Arteries & Logistics Advantage */}

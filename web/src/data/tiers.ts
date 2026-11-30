@@ -483,5 +483,60 @@ export const MARKET_TIERS: MarketTier[] = [
     highway: "NH-44 & NH-544D Textile Corridors",
     dominantCommodities: "29-31mm Machine-Cleaned Raw Cotton Bales (2,000 Bales/mo), High-Strength Shankar-6 Kapas",
     keyBuyers: ["Precot Meridian (Hindupur Cotton Complex)", "Super Spinning Mills (Hindupur)", "Kallam Textiles (Guntur)", "Suryalakshmi Cotton Mills (Mahbubnagar Denim)", "Arvind Limited", "Raymond Silver Spark (Gauribidanur)", "KPR Mill Limited"]
+  },
+  {
+    tierNumber: 44,
+    name: "Armed Forces Base Supply Depots (ASC) & Paramilitary Academies",
+    region: "Secunderabad, Bengaluru, Dundigal, Yelahanka, Visakhapatnam & Hakimpet",
+    buyerCount: 24,
+    distanceKm: "80 - 450 km",
+    transitHours: "1.5 - 7.5 hrs",
+    highway: "Defense Logistics & Highway Corridors",
+    dominantCommodities: "Naturally Aged Sona Masoori Rice (BPT 5204), Sortex Unpolished Toor Dal, Desi Bengal Gram & Roasted Chana, Double Filtered Pure Groundnut Oil",
+    keyBuyers: ["Base Supply Depot (BSD ASC) Secunderabad", "Army Supply Depot (ASC) Bengaluru", "Air Force Academy (AFA) Dundigal", "SVPNPA National Police Academy", "CRPF Group Centres (Yelahanka & Hyderabad)", "CISF NISA Hakimpet", "Eastern Naval Command Supply Depot"]
+  },
+  {
+    tierNumber: 45,
+    name: "Global Biscuit, Confectionery & FMCG Food Parks",
+    region: "Bidadi, Nelamangala, Malur, Sri City, Harohalli & Tumkur",
+    buyerCount: 24,
+    distanceKm: "95 - 340 km",
+    transitHours: "1.5 - 5.0 hrs",
+    highway: "Mega Food Park High-Speed Belts",
+    dominantCommodities: "High-Gelatinization Broken Rice (800 MT/mo), Yellow Food Maize Starch (1,200 MT/mo), Refined Groundnut Oil, Desi Besan",
+    keyBuyers: ["Britannia Industries (Bidadi Mega Food Park)", "Parle Products (Nelamangala & Hubballi)", "ITC Sunfeast (Malur & Bollaram)", "Mondelez India Cadbury (Sri City SEZ)", "Mrs. Bector's (Cremica Food Hub)", "UNIBIC Foods", "Haldiram Snacks (Tumkur)"]
+  },
+  {
+    tierNumber: 46,
+    name: "Mega Coastal Aquaculture & Shrimp Feed Conglomerates",
+    region: "Kovvur, Ravulapalem, Nellore, Singarayakonda, Bhimavaram & Gudivada",
+    buyerCount: 24,
+    distanceKm: "180 - 420 km",
+    transitHours: "3.5 - 7.0 hrs",
+    highway: "NH-67 / NH-40 / NH-16 Coastal Trunks",
+    dominantCommodities: "High-Protein De-Oiled Groundnut Cake (48-52% Protein), High-Gel Broken Rice Starch Pellet Binder, Cottonseed Meal, Maize Grits",
+    keyBuyers: ["Avanti Feeds (Kovvur & Ravulapalem Mega Plants)", "The Waterbase Limited (Nellore)", "Devi Sea Foods (Singarayakonda)", "Growel Feeds (Mudinepalli & Bhimavaram)", "Godrej Agrovet Aquafeed", "CP Aquaculture India (Nellore & Chennai)", "Sheng Long Bio-Tech"]
+  },
+  {
+    tierNumber: 47,
+    name: "Industrial Paperboard, Packaging & Fluting Adhesive Mills",
+    region: "Bhadrachalam, Bollaram, Dandeli, Nanjangud, Erode, Sivakasi & Rajahmundry",
+    buyerCount: 24,
+    distanceKm: "60 - 480 km",
+    transitHours: "1.0 - 8.0 hrs",
+    highway: "Industrial Rail & Highway Grid",
+    dominantCommodities: "High-Viscosity Broken Rice Starch Slurry, Native Yellow Maize Starch, High-Silica Rice Husk Ash (85-95% Amorphous Silica), Groundnut Shell Biomass Fuel",
+    keyBuyers: ["ITC Paperboards & Specialty Papers (Bhadrachalam & Bollaram)", "West Coast Paper Mills (Dandeli)", "Sri Rayalaseema Paper Mills (Kurnool)", "South India Paper Mills (Nanjangud)", "Seshasayee Paper & Boards (Erode)", "TNPL (Karur & Trichy)", "B&B Triplewall Containers"]
+  },
+  {
+    tierNumber: 48,
+    name: "Traditional Ayurvedic & Herbal Nutraceutical Conglomerates",
+    region: "Makali (Bengaluru), Nanjangud, Chinnatekur (Kurnool), Coimbatore, Udupi & Charminar",
+    buyerCount: 24,
+    distanceKm: "40 - 380 km",
+    transitHours: "45 min - 6.5 hrs",
+    highway: "NH-44 & Heritage Ayurvedic Hubs",
+    dominantCommodities: "Pesticide-Free Naturally Aged Sona Masoori Rice (>12 Months Aged), Pure Cold-Pressed / Wood-Pressed Groundnut Oil, Pure White Urad Dal Gota, Desi Bengal Gram, Sun-Dried Red Chillies",
+    keyBuyers: ["The Himalaya Drug Company (Makali Global HQ)", "Kottakkal Arya Vaidya Sala (Bengaluru & Hyderabad)", "The Arya Vaidya Pharmacy (AVP Coimbatore)", "Dabur India (Nanjangud Plant)", "Patanjali Mega Food & Herbal Park (Kurnool)", "Cholayil (Medimix Tada)", "Sri Sri Tattva"]
   }
 ];
