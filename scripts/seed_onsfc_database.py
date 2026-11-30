@@ -90,7 +90,12 @@ TIERS_DATA = [
     (21, "Kurnool & Nandyal Sacred Twin-District", "Kurnool Metropolis & Nandyal Agricultural Basin (AP)", 40, "80 - 90 km", "1.2 hrs (Rapid Shuttle)", "NH-44 & NH-544D", "Aged Sona Masoori, Broken Rice (Uggani Murmura), Desi Chana (Putnalu)"),
     (22, "Kadapa & Chittoor Sacred Rayalaseema Belt", "Kadapa Cement Corridor & Chittoor Agro Belt (AP)", 40, "145 - 240 km", "2.5 - 4.0 hrs", "NH-40 & NH-67", "Aged Sona Masoori, Sortex Toor Dal, Broken Rice, UltraTech & Dalmia Townships"),
     (23, "The 1,000-Buyer Macro-Summit", "Automotive Plants, Rail Pantries, Big-4 Tech Parks, Hospitals", 40, "25 - 300 km", "25 min - 4.5 hrs", "NH-44 / NH-67 Expressway Hub", "100% Destoned Sona Masoori (Zero Stones), Low-GI RNR 15048, High-Starch Broken Rice"),
-    (24, "Bellary & Vijayanagara Strategic Corridor", "Bellary City, Toranagallu, Sandur & Hampi (KA)", 40, "75 - 85 km", "1 hr 15 min", "NH-67 Direct Expressway", "Aged Sona Masoori, Low-GI Rice, High-Starch Broken Rice (Mandakki), Groundnut Oil")
+    (24, "Bellary & Vijayanagara Strategic Corridor", "Bellary City, Toranagallu, Sandur & Hampi (KA)", 40, "75 - 85 km", "1 hr 15 min", "NH-67 Direct Expressway", "Aged Sona Masoori, Low-GI Rice, High-Starch Broken Rice (Mandakki), Groundnut Oil"),
+    (25, "Bellary-Toranagallu-Hospet Heavy Industry & Dal Millers Syndicate", "Ballari, Toranagallu, Sandur & Hospet Industrial Belt (KA)", 45, "65 - 145 km", "1.0 - 2.2 hrs", "NH-67 Heavy Freight Corridor", "Aged Sona Masoori Rice (150 MT/mo), Sortex Toor Dal, Raw Desi Chana, Broken Rice, Sesame Seeds"),
+    (26, "Rayalaseema Cement Triangle, RTPP & Academic Hub", "Jammalamadugu, Yerraguntla, Muddanur, Proddatur & Kadapa (AP)", 35, "45 - 140 km", "50 min - 2.5 hrs", "SH-Corridor & NH-40", "Naturally Aged Sona Masoori, Sortex Toor Dal, Desi Chana, High-Starch Broken Rice, Cottonseed"),
+    (27, "Penukonda Kia Ancillaries, Puttaparthi Ashram & Hindupur Garment Hub", "Penukonda, Puttaparthi, Hindupur & Devanahalli (AP/KA)", 40, "75 - 165 km", "1.2 - 2.8 hrs", "NH-44 Expressway South", "Certified Stone-Free Sona Masoori, Low-Moisture Sortex Pulses, Pure White Urad Gota, Export Bales"),
+    (28, "Mega Pilgrimage Annadhanam Trusts & Sovereign Correctional Tenders", "Srisailam, Ahobilam, Mahanandi, Yaganti & Central Jails (AP/KA)", 25, "20 - 180 km", "25 min - 3.5 hrs", "NH-44, NH-40 & Pilgrimage Arteries", "Sacred Nitya Annadhanam Sona Masoori (100 MT/mo), High-Protein Toor Dal, Black Sesame, Jaggery"),
+    (29, "Institutional Facility Management & Contract Catering Giants", "Bengaluru, Hyderabad, Penukonda & Toranagallu Corporate Hubs", 15, "75 - 310 km", "1.2 - 4.5 hrs", "NH-44 Express Haul & IT Corridors", "Naturally Aged Sona Masoori (200+ MT/mo contract lines), Triple-Cleaned Sortex Toor Dal, Desi Chana")
 ]
 
 def main():
@@ -294,7 +299,12 @@ def main():
                 elif idx <= 920: tier_num = 21
                 elif idx <= 960: tier_num = 22
                 elif idx <= 1000: tier_num = 23
-                else: tier_num = 24
+                elif idx <= 1040: tier_num = 24
+                elif idx <= 1085: tier_num = 25
+                elif idx <= 1120: tier_num = 26
+                elif idx <= 1160: tier_num = 27
+                elif idx <= 1185: tier_num = 28
+                else: tier_num = 29
 
                 cursor.execute("""
                 INSERT INTO b2b_buyers (id, buyer_code, business_name, tier_number, category, town, region, key_crops_demanded, procurement_profile, address_landmark, contact_channel)

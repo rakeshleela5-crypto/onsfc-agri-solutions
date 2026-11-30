@@ -274,5 +274,60 @@ export const MARKET_TIERS: MarketTier[] = [
     highway: "NH-67 Direct Expressway",
     dominantCommodities: "Aged Sona Masoori, Low-GI Rice, High-Starch Broken Rice (Mandakki Bhattis), Sortex Toor Dal, Groundnut Oil",
     keyBuyers: ["JSW Steel Vijayanagar Works (35,000 staff)", "Vijayanagar Institute of Medical Sciences (VIMS)", "Sri Virupaksha Temple Hampi", "Sri Kumaraswamy Temple Sandur"]
+  },
+  {
+    tierNumber: 25,
+    name: "Bellary-Toranagallu-Hospet Heavy Industry & Dal Millers Syndicate",
+    region: "Ballari, Toranagallu, Sandur & Hospet Industrial Belt (KA)",
+    buyerCount: 45,
+    distanceKm: "65 - 145 km",
+    transitHours: "1.0 - 2.2 hrs",
+    highway: "NH-67 Heavy Freight Corridor",
+    dominantCommodities: "Aged Sona Masoori Rice (150 MT/mo), Sortex Toor Dal, Raw Desi Chana, Broken Rice, Sesame Seeds",
+    keyBuyers: ["Kirloskar Ferrous Industries (KFIL)", "Baldota Group (MSPL Limited)", "BMM Ispat Limited", "Siruguppa Rice Millers Association", "Ballari Dal Millers Syndicate", "Evolve Back Hampi Luxury Palace"]
+  },
+  {
+    tierNumber: 26,
+    name: "Rayalaseema Cement Triangle, RTPP & Academic Hub",
+    region: "Jammalamadugu, Yerraguntla, Muddanur, Proddatur & Kadapa (AP)",
+    buyerCount: 35,
+    distanceKm: "45 - 140 km",
+    transitHours: "50 min - 2.5 hrs",
+    highway: "SH-Corridor & NH-40",
+    dominantCommodities: "Naturally Aged Sona Masoori, Sortex Toor Dal, Desi Chana, High-Starch Broken Rice, Cottonseed",
+    keyBuyers: ["Dalmia Bharat Cement Complex", "Zuari Cement (Heidelberg Materials)", "Bharathi Cement (Vicat)", "Rayalaseema Thermal Power Plant (RTPP)", "RGUKT IIIT RK Valley (7,500 students)", "Proddatur Wholesale Grain Guild"]
+  },
+  {
+    tierNumber: 27,
+    name: "Penukonda Kia Ancillaries, Puttaparthi Ashram & Hindupur Garment Hub",
+    region: "Penukonda, Puttaparthi, Hindupur & Devanahalli (AP/KA)",
+    buyerCount: 40,
+    distanceKm: "75 - 165 km",
+    transitHours: "1.2 - 2.8 hrs",
+    highway: "NH-44 Expressway South",
+    dominantCommodities: "Certified Stone-Free Sona Masoori, Low-Moisture Sortex Pulses, Pure White Urad Gota, Export Bales",
+    keyBuyers: ["Hyundai Mobis India Plant", "Lear Automotive Workforce Canteen", "Sri Sathya Sai Central Canteens (Prasanthi Nilayam)", "Page Industries (Jockey 8,000 workers)", "Berger Paints Mega Plant", "BIAL Cargo Logistics Hub"]
+  },
+  {
+    tierNumber: 28,
+    name: "Mega Pilgrimage Annadhanam Trusts & Sovereign Correctional Tenders",
+    region: "Srisailam, Ahobilam, Mahanandi, Yaganti & Central Jails (AP/KA)",
+    buyerCount: 25,
+    distanceKm: "20 - 180 km",
+    transitHours: "25 min - 3.5 hrs",
+    highway: "NH-44, NH-40 & Pilgrimage Arteries",
+    dominantCommodities: "Sacred Nitya Annadhanam Sona Masoori (100 MT/mo), High-Protein Toor Dal, Black Sesame, Jaggery",
+    keyBuyers: ["Srisailam Jyotirlinga Devasthanam (40k pilgrims/day)", "Ahobilam Sri Lakshmi Narasimha Mutt", "Mahanandiswara Swamy Devasthanam", "Bellary Central Jail", "Kadapa Central Prison", "Police Training College (PTC)"]
+  },
+  {
+    tierNumber: 29,
+    name: "Institutional Facility Management & Contract Catering Giants",
+    region: "Bengaluru, Hyderabad, Penukonda & Toranagallu Corporate Hubs",
+    buyerCount: 15,
+    distanceKm: "75 - 310 km",
+    transitHours: "1.2 - 4.5 hrs",
+    highway: "NH-44 Express Haul & IT Corridors",
+    dominantCommodities: "Naturally Aged Sona Masoori (200+ MT/mo contract lines), Triple-Cleaned Sortex Toor Dal, Desi Chana",
+    keyBuyers: ["Sodexo India (South Division)", "Compass Group India (Foodies / Eurest)", "Elior India (Megabite)", "Nagarjuna Institutional Catering", "HungerBox Supply Network", "FreshMenu Central Commissary"]
   }
 ];

@@ -28,10 +28,10 @@ export const NetworkExplorer: React.FC = () => {
             <span>Audited Commercial Pipeline</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold font-serif text-white tracking-tight">
-            1,040 Verified Commercial Off-Takers
+            1,200 Verified Commercial Off-Takers
           </h2>
           <p className="text-slate-300 mt-3 text-base">
-            Exploring 24 strategic market tiers spanning automotive plants, railway pantries, tech parks, hospitals, universities, temples, and grain mandis across South India.
+            Exploring 29 strategic market tiers spanning automotive plants, heavy steel works, cement plant townships, thermal power stations, religious annadhanam trusts, universities, and contract caterers across South India.
           </p>
 
           {/* Search Input */}
