@@ -62,7 +62,12 @@
 - **Tier 22:** Kadapa & Chittoor Sacred Belt (UltraTech Cement, Dalmia, MITS, Srikalahasti) - **40 Buyers**
 - **Tier 23:** The 1,000-Buyer Macro-Summit (KIA Motors Penukonda, IRCTC Guntakal, Sodexo, Apollo) - **40 Buyers**
 - **Tier 24:** Bellary & Vijayanagara Corridor (JSW Steel Toranagallu, VIMS, Hampi Virupaksha, Mandakki Mills) - **40 Buyers**
-- **GRAND TOTAL:** **1,040 AUDITED COMMERCIAL OFF-TAKERS**
+- **Tier 25:** Bellary-Hospet Heavy Industry & Dal Millers (Kirloskar Ferrous, Baldota MSPL, BMM Ispat, Siruguppa Rice Syndicates) - **45 Buyers**
+- **Tier 26:** Rayalaseema Cement Triangle & Academic Hub (Dalmia, Zuari, Bharathi Cement, RTPP, IIIT RK Valley) - **35 Buyers**
+- **Tier 27:** Penukonda Kia Ancillaries, Puttaparthi & Hindupur (Hyundai Mobis, Lear, Sathya Sai Ashram, Jockey) - **40 Buyers**
+- **Tier 28:** Mega Pilgrimage Annadhanam & Sovereign Tenders (Srisailam Jyotirlinga, Ahobilam, Central Jails, Police Academies) - **25 Buyers**
+- **Tier 29:** Facility Management & Contract Catering Giants (Sodexo South, Compass Group, Elior, Nagarjuna, HungerBox) - **15 Buyers**
+- **GRAND TOTAL:** **1,200 AUDITED COMMERCIAL OFF-TAKERS (29 TIERS)**
 
 ---
 
