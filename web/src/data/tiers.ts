@@ -670,5 +670,71 @@ export const MARKET_TIERS: MarketTier[] = [
     highway: "Agro-Biochemical Refining Grid",
     dominantCommodities: "Coarse Yellow Food Maize (3,500 MT/mo), High-Amylose Broken Rice, USP-Grade Sorbitol 70% & Liquid Glucose Feedstock",
     keyBuyers: ["Roquette India (Gokak Refining Complex & Peenya Hub)", "Gulshan Polyols (Dobbaspet)", "Gujarat Ambuja Exports (Shiggaon Sweetener Refinery)", "Gayatri Bio-Organics", "Colgate-Palmolive (Sri City Oral Care)", "Hindustan Unilever (Hosur)", "GSK Consumer (Rajahmundry)"]
+  },
+  {
+    tierNumber: 61,
+    name: "Industrial Bio-Enzymes, Recombinant Fermentation & Biopharmaceutical Broths",
+    region: "Whitefield (BLR), Bommasandra, Genome Valley (HYD) & Gooty Hub",
+    buyerCount: 20,
+    distanceKm: "0 - 320 km",
+    transitHours: "Instant - 5.0 hrs",
+    highway: "Biopharmaceutical & Fermentation Corridors",
+    dominantCommodities: "Ultra-Pure Yellow Maize (CSL Feedstock), High-Purity Broken Rice Starch Hydrolysates, Non-BSE Cottonseed Peptone Meal",
+    keyBuyers: ["Novozymes South Asia (Whitefield EPIP)", "Biocon Limited (Biocon Park Bommasandra)", "Syngene International (Jigani)", "Advanced Enzyme Technologies (Genome Valley)", "Anthem Biosciences (Harohalli)", "Bharat Biotech Culturing Division", "Biological E. Limited"]
+  },
+  {
+    tierNumber: 62,
+    name: "Traditional South Indian Industrial Papad, Appalam & Puffed Fryum Clusters",
+    region: "Madurai, Ramanathapuram, Chennai, Hubballi, Coimbatore & Salem",
+    buyerCount: 20,
+    distanceKm: "280 - 460 km",
+    transitHours: "4.5 - 7.5 hrs",
+    highway: "Appalam & Food Extrusion Arteries",
+    dominantCommodities: "Sortex Pure White Urad Dal Gota (High Mucilage, Zero-Speck), High-Gelatinization Idli Broken Rice Flour, Roasted Chana Putnalu Flour",
+    keyBuyers: ["Madurai Traditional Appalam Consortium", "Madurai Meenakshi Appalam Works", "Ramanathapuram Coastal Appalam Cooperative", "Chennai Traditional Appalam Exporters", "Hubballi Puffed Fryum Manufacturers", "Shri Mahila Griha Udyog Lijjat Papad (Madurai & Chennai)", "Bikanervala Foods (South Fryum)"]
+  },
+  {
+    tierNumber: 63,
+    name: "High-ASTA Natural Color & Ultra-High Capsaicin Oleoresin Extractors",
+    region: "Kolenchery (Kochi), Karimnagar, Byadgi, Erode, Guntur Spices Park & Gooty Hub",
+    buyerCount: 20,
+    distanceKm: "0 - 480 km",
+    transitHours: "Instant - 8.0 hrs",
+    highway: "Global Spice Oleoresin & Pharma Extraction Grid",
+    dominantCommodities: "Sun-Dried Guntur Teja Chillies (35,000-85,000 SHU Capsaicin), Byadgi Red Chillies (120-180 ASTA Natural Color), Stemless Chillies",
+    keyBuyers: ["Synthite Industries (Kolenchery Mega Hub & Karimnagar)", "Plant Lipids (Kolenchery & Hyderabad scCO2)", "Mane Kancor Ingredients (Byadgi & Angamaly)", "AVT Natural Products (Sathyamangalam & Chennai)", "Universal Oleoresins (Nellad)", "Sami-Sabinsa Group (Peenya & Dobbaspet)"]
+  },
+  {
+    tierNumber: 64,
+    name: "Vitrified Ceramic Tiles, Sanitaryware & Green Ceramic Body Binders",
+    region: "Chittoor, Sriperumbudur, Samalkot (RAK Ceramics), Karaikal & Gooty Hub",
+    buyerCount: 20,
+    distanceKm: "0 - 420 km",
+    transitHours: "Instant - 6.5 hrs",
+    highway: "Vitrified Ceramic & Sanitaryware Freight Corridor",
+    dominantCommodities: "Rice Husk Ash Reactive Amorphous Micro-Silica (88-95% SiO2 Body Densifier), Modified Yellow Corn Starch & Broken Rice Green Binders",
+    keyBuyers: ["Somany Ceramics (Hosur Road South Hub)", "Kajaria Ceramics (Chittoor Mega Vitrified & Sriperumbudur)", "RAK Ceramics India (Samalkot Mega Plant)", "H & R Johnson India (Karaikal)", "Asian Granito India (Nelamangala)", "Cera Sanitaryware (Sri City SEZ)", "Hindware Home Innovation (Chittoor)"]
+  },
+  {
+    tierNumber: 65,
+    name: "Traditional Chewing Tobacco, Curing & Specialty Snuff Formulation Hubs",
+    region: "Nandyal (Snuff Capital), Chirala (ITC Leaf), Guntur, Chennai & Madurai",
+    buyerCount: 20,
+    distanceKm: "75 - 380 km",
+    transitHours: "1.2 - 6.0 hrs",
+    highway: "Historic Snuff & Tobacco Curing Arteries",
+    dominantCommodities: "100% Filtered & Wood-Pressed Pure Groundnut Oil (Moisture Sealant & Aroma Carrier), Roasted Gram Putnalu Fine Flour, Broken Rice Dusting Flour",
+    keyBuyers: ["Nandyal Snuff Works (Snuff Capital Heritage)", "T.A. Snuff & Tobacco Products (Nandyal)", "A.R.S. Snuff Company", "Sri Krishna Snuff Works", "ITC Limited Agri-Business Division (Chirala Leaf Complex)", "Guntur Tobacco Curing Consortia", "Madras Snuff Company (George Town)"]
+  },
+  {
+    tierNumber: 66,
+    name: "Compostable Bioplastics, Biodegradable Polymers & Biocomposite Compounders",
+    region: "Sriperumbudur (Natur-Tec), Bengaluru, Sri City, Hyderabad & Gooty Hub",
+    buyerCount: 20,
+    distanceKm: "0 - 340 km",
+    transitHours: "Instant - 5.5 hrs",
+    highway: "Clean-Tech Biopolymer Compounding Grid",
+    dominantCommodities: "Thermoplastic Yellow Corn Starch (TPS), High-Starch Broken Rice Flour (<1% Moisture), Micro-Milled Groundnut Shell Flour 100-Mesh",
+    keyBuyers: ["Natur-Tec India (Sriperumbudur Biopolymer Facility)", "Truegreen Luxus Bioplastics (Electronic City)", "Ecolife Biodegradables (Ambattur)", "Greendot Bioplastics India (Peenya)", "Bio-Tec Environmental India (Pashamylaram)", "Harita Fehrer (Automotive Shell Biocomposites)", "Plantic Eco-Films (Sri City SEZ)"]
   }
 ];

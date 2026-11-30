@@ -22,7 +22,7 @@ import datetime
 DATA_DIR = r"C:\Users\rakes\.gemini\antigravity\scratch\onsfc-agri-solutions\data"
 DB_PATH = os.path.join(DATA_DIR, "onsfc_database.db")
 SQL_DUMP_PATH = os.path.join(DATA_DIR, "onsfc_supabase_seed.sql")
-BUYERS_CSV = os.path.join(DATA_DIR, "ONSFC_Master_Consolidated_2000_B2B_Buyers.csv")
+BUYERS_CSV = os.path.join(DATA_DIR, "ONSFC_Master_Consolidated_2120_B2B_Buyers.csv")
 
 VILLAGES_DATA = [
     (1, "Gooty Rural", "గుత్తి రూరల్", 0.0, 340, "Red Sandy Loam & Black Cotton", "Sona Masoori Paddy, Groundnut, Toor Dal", "ONSFC Central Hub, NH-44"),
@@ -126,7 +126,13 @@ TIERS_DATA = [
     (57, "Textile Warp Sizing Mills, Denim Finishing & Powerloom Clusters", "Rayadurgam (42 km from Gooty), Tiruppur, Erode, Salem, Belagavi & Siricilla", 24, "42 - 380 km", "45 min - 6.5 hrs", "Powerloom & Denim Weaving Arteries", "High-Viscosity Yellow Corn Starch (1,200 MT/mo), Broken Rice Sizing Flour, Pure Filtered Groundnut Oil Yarn Lubricant"),
     (58, "Mosquito Coils, Incense & Pyrotechnic Agarbatti Manufacturers", "Malur, Mysuru, Dobbaspet, Chamarajpet (BLR), Hyderabad & Pamidi", 24, "18 - 340 km", "25 min - 5.5 hrs", "Perfumery & Pest Control Clusters", "Finely Pulverized Groundnut Shell Powder (1,500 MT/mo), Corn Cob Fluff, Broken Rice Starch Adhesive Binding Paste"),
     (59, "Steel Continuous Casting Refractories & High-Alumina Tundish Flux", "Ranipet, Hosur, Toranagallu (JSW Steel), Visakhapatnam & Ballari", 22, "60 - 480 km", "1.0 - 8.0 hrs", "Steel Refractory Freight Belts", "Rice Husk Ash High-Silica Tundish Insulating Powder (1,000 MT/mo, >1,400°C Melting Point), Groundnut Shell Burnout Pore Additive"),
-    (60, "Industrial Liquid Glucose, Sorbitol & Starch Sweetener Refineries", "Gokak, Shiggaon, Patancheru, Sri City (Colgate), Hosur (HUL) & Gooty Hub", 22, "0 - 360 km", "Instant - 6.0 hrs", "Agro-Biochemical Refining Grid", "Coarse Yellow Food Maize (3,500 MT/mo), High-Amylose Broken Rice, USP-Grade Sorbitol 70% & Liquid Glucose Feedstock")
+    (60, "Industrial Liquid Glucose, Sorbitol & Starch Sweetener Refineries", "Gokak, Shiggaon, Patancheru, Sri City (Colgate), Hosur (HUL) & Gooty Hub", 22, "0 - 360 km", "Instant - 6.0 hrs", "Agro-Biochemical Refining Grid", "Coarse Yellow Food Maize (3,500 MT/mo), High-Amylose Broken Rice, USP-Grade Sorbitol 70% & Liquid Glucose Feedstock"),
+    (61, "Industrial Bio-Enzymes, Recombinant Fermentation & Biopharmaceutical Broths", "Whitefield (BLR), Bommasandra, Genome Valley (HYD) & Gooty Hub", 20, "0 - 320 km", "Instant - 5.0 hrs", "Biopharmaceutical & Fermentation Corridors", "Ultra-Pure Yellow Maize (CSL Feedstock), High-Purity Broken Rice Starch Hydrolysates, Non-BSE Cottonseed Peptone Meal"),
+    (62, "Traditional South Indian Industrial Papad, Appalam & Puffed Fryum Clusters", "Madurai, Ramanathapuram, Chennai, Hubballi, Coimbatore & Salem", 20, "280 - 460 km", "4.5 - 7.5 hrs", "Appalam & Food Extrusion Arteries", "Sortex Pure White Urad Dal Gota (High Mucilage, Zero-Speck), High-Gelatinization Idli Broken Rice Flour, Roasted Chana Putnalu Flour"),
+    (63, "High-ASTA Natural Color & Ultra-High Capsaicin Oleoresin Extractors", "Kolenchery (Kochi), Karimnagar, Byadgi, Erode, Guntur Spices Park & Gooty Hub", 20, "0 - 480 km", "Instant - 8.0 hrs", "Global Spice Oleoresin & Pharma Extraction Grid", "Sun-Dried Guntur Teja Chillies (35,000-85,000 SHU Capsaicin), Byadgi Red Chillies (120-180 ASTA Natural Color), Stemless Chillies"),
+    (64, "Vitrified Ceramic Tiles, Sanitaryware & Green Ceramic Body Binders", "Chittoor, Sriperumbudur, Samalkot (RAK Ceramics), Karaikal & Gooty Hub", 20, "0 - 420 km", "Instant - 6.5 hrs", "Vitrified Ceramic & Sanitaryware Freight Corridor", "Rice Husk Ash Reactive Amorphous Micro-Silica (88-95% SiO2 Body Densifier), Modified Yellow Corn Starch & Broken Rice Green Binders"),
+    (65, "Traditional Chewing Tobacco, Curing & Specialty Snuff Formulation Hubs", "Nandyal (Snuff Capital), Chirala (ITC Leaf), Guntur, Chennai & Madurai", 20, "75 - 380 km", "1.2 - 6.0 hrs", "Historic Snuff & Tobacco Curing Arteries", "100% Filtered & Wood-Pressed Pure Groundnut Oil (Moisture Sealant & Aroma Carrier), Roasted Gram Putnalu Fine Flour, Broken Rice Dusting Flour"),
+    (66, "Compostable Bioplastics, Biodegradable Polymers & Biocomposite Compounders", "Sriperumbudur (Natur-Tec), Bengaluru, Sri City, Hyderabad & Gooty Hub", 20, "0 - 340 km", "Instant - 5.5 hrs", "Clean-Tech Biopolymer Compounding Grid", "Thermoplastic Yellow Corn Starch (TPS), High-Starch Broken Rice Flour (<1% Moisture), Micro-Milled Groundnut Shell Flour 100-Mesh")
 ]
 
 def main():
@@ -366,7 +372,13 @@ def main():
                 elif idx <= 1932: tier_num = 57
                 elif idx <= 1956: tier_num = 58
                 elif idx <= 1978: tier_num = 59
-                else: tier_num = 60
+                elif idx <= 2000: tier_num = 60
+                elif idx <= 2020: tier_num = 61
+                elif idx <= 2040: tier_num = 62
+                elif idx <= 2060: tier_num = 63
+                elif idx <= 2080: tier_num = 64
+                elif idx <= 2100: tier_num = 65
+                else: tier_num = 66
 
                 cursor.execute("""
                 INSERT INTO b2b_buyers (id, buyer_code, business_name, tier_number, category, town, region, key_crops_demanded, procurement_profile, address_landmark, contact_channel)
