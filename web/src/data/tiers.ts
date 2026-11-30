@@ -395,5 +395,49 @@ export const MARKET_TIERS: MarketTier[] = [
     highway: "Interstate Industrial Highway Grid",
     dominantCommodities: "Groundnut Shells (150 MT/mo), Rice Husk Ash (90% Silica), De-Oiled Oilseed Cakes, Pulse Chaff",
     keyBuyers: ["Coromandel International (Kakinada / Vizag)", "Paradeep Phosphates / Zuari Agro", "Multiplex Group Bio-Tech (Peenya / Ballari)", "Madras Fertilizers Limited (MFL)", "T.Stanes & Co", "IPL Biologicals", "National Fertilizers Limited (NFL)"]
+  },
+  {
+    tierNumber: 36,
+    name: "Packaged Batter, Ready-To-Eat (RTE) & Papad Giants",
+    region: "Bengaluru, Hyderabad, Chennai, Hosur & Chittoor",
+    buyerCount: 30,
+    distanceKm: "65 - 370 km",
+    transitHours: "1.0 - 6.5 hrs",
+    highway: "NH-44 & NH-40 Express Belts",
+    dominantCommodities: "High-Gelatinization Idli Broken Rice (400 MT/mo), Whole White Urad Gota, Sortex Toor Dal, Desi Chana",
+    keyBuyers: ["iD Fresh Food (Whitefield & Hoskote)", "MTR Foods (Orkla India)", "Lijjat Papad (Hyderabad & Bengaluru)", "Maiyas Foods", "Aachi Foods", "Priya Foods", "Haldiram's Regional Co-Packing Hub"]
+  },
+  {
+    tierNumber: 37,
+    name: "Commercial Poultry Integrators & Compound Cattle Feed Mills",
+    region: "Anantapur, Chittoor, Jadcherla, Ballari, Hyderabad & Namakkal",
+    buyerCount: 30,
+    distanceKm: "25 - 320 km",
+    transitHours: "30 min - 5.0 hrs",
+    highway: "NH-44, NH-67 & Regional Highway Grid",
+    dominantCommodities: "Yellow Feed Maize (4,500 MT/mo), Cottonseed Meal, De-Oiled Groundnut Cake (DOC)",
+    keyBuyers: ["Suguna Foods (Anantapur & Chittoor)", "Godrej Agrovet (Jadcherla & Chittoor)", "Venky's (VH Group)", "Heritage Foods Feed Mill", "Dodla Dairy Feed Plant", "CP Foods India", "KMF Nandini Feeds (Ballari)"]
+  },
+  {
+    tierNumber: 38,
+    name: "Modern Trade Private-Label Aggregators & Quick-Commerce Hubs",
+    region: "Shamshabad, Nelamangala, Medchal, Whitefield & Electronic City",
+    buyerCount: 30,
+    distanceKm: "75 - 310 km",
+    transitHours: "1.2 - 4.5 hrs",
+    highway: "Expressway Hub to National DCs",
+    dominantCommodities: "100% De-stoned Sona Masoori Rice, Sortex Toor Dal, Low-GI Rice, Desi Chana",
+    keyBuyers: ["Avenue Supermarts (DMart Master DCs)", "Reliance Retail (Smart Bazaar & JioMart)", "Tata Consumer Products (Tata Sampann)", "BigBasket Mother DCs", "Zepto South Hub", "Blinkit Central DCs", "Instamart (Swiggy)"]
+  },
+  {
+    tierNumber: 39,
+    name: "Grain-Based Bio-Ethanol Distilleries & Industrial Breweries",
+    region: "Nelamangala, Sangareddy, Dharwad, Belagavi, Kadapa & Kurnool",
+    buyerCount: 30,
+    distanceKm: "45 - 340 km",
+    transitHours: "50 min - 5.5 hrs",
+    highway: "Interstate Heavy Industrial Grid",
+    dominantCommodities: "Industrial Broken Rice (Starch Mash - 2,500 MT/mo), Coarse Yellow Maize, Distilling Grains",
+    keyBuyers: ["United Breweries (Heineken - Mallya Brewery)", "Radico Khaitan Grain Distillery", "Pioneer Distilleries (Diageo)", "Rayalaseema Bio-Ethanol Consortium", "Carlsberg India Brewery", "AB InBev (Crown Beers)", "Godavari Bio-Refineries"]
   }
 ];
