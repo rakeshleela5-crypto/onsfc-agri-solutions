@@ -22,7 +22,7 @@ import datetime
 DATA_DIR = r"C:\Users\rakes\.gemini\antigravity\scratch\onsfc-agri-solutions\data"
 DB_PATH = os.path.join(DATA_DIR, "onsfc_database.db")
 SQL_DUMP_PATH = os.path.join(DATA_DIR, "onsfc_supabase_seed.sql")
-BUYERS_CSV = os.path.join(DATA_DIR, "ONSFC_Master_Consolidated_1860_B2B_Buyers.csv")
+BUYERS_CSV = os.path.join(DATA_DIR, "ONSFC_Master_Consolidated_2000_B2B_Buyers.csv")
 
 VILLAGES_DATA = [
     (1, "Gooty Rural", "గుత్తి రూరల్", 0.0, 340, "Red Sandy Loam & Black Cotton", "Sona Masoori Paddy, Groundnut, Toor Dal", "ONSFC Central Hub, NH-44"),
@@ -120,7 +120,13 @@ TIERS_DATA = [
     (51, "MDF, Particle Board, Laminate & Plywood Resin Extenders", "Srikalahasti (Chittoor), Visakhapatnam, Gummidipoondi, Peenya & Dobbaspet", 20, "80 - 450 km", "1.5 - 7.0 hrs", "Timber & Engineered Panel Belts", "Ultra-Fine Broken Rice Flour Resin Extender (800 MT/mo), Native Yellow Maize Starch, Cold-Water Soluble Binders"),
     (52, "Apex State Milk Federations & Cooperative Cattle Feed Compounders", "Rajankunte (BLR), Vadlamudi (Guntur), Dharwad, Lalapet & Erode", 20, "70 - 420 km", "1.2 - 6.5 hrs", "Interstate Cooperative Dairy Network", "Coarse Yellow Feed Maize (3,000 MT/mo), High-Protein Cottonseed Cake, De-Oiled Groundnut Meal DOC, Pulse Milling Chaff"),
     (53, "Industrial Biomass Pelletizers & Thermal Power Co-Firing Plants", "Muddanur, Pamidi (18 km from Gooty), Tadipatri, Ballari & NTPC Kudgi", 20, "18 - 360 km", "25 min - 5.5 hrs", "Decarbonization Bio-Energy Arteries", "Groundnut Shells / Hulls (3,000 MT/mo, GCV 4,000 kcal/kg), Dry Cotton Stalks, Pulse Husk, Compressed 8mm Agro-Pellets"),
-    (54, "Mining Slurry Explosives & Technical Pyrotechnic Starch Consortia", "Singareni Coalfields, Sandur Iron Ore, Peddakandukuru & Sivakasi", 20, "90 - 480 km", "1.5 - 8.0 hrs", "Mining & Pyrotechnic Heavy Belts", "Technical-Grade Broken Rice Starch Protective Colloid, High-Viscosity Yellow Corn Starch, Combustible Green Pyrotechnic Dextrin")
+    (54, "Mining Slurry Explosives & Technical Pyrotechnic Starch Consortia", "Singareni Coalfields, Sandur Iron Ore, Peddakandukuru & Sivakasi", 20, "90 - 480 km", "1.5 - 8.0 hrs", "Mining & Pyrotechnic Heavy Belts", "Technical-Grade Broken Rice Starch Protective Colloid, High-Viscosity Yellow Corn Starch, Combustible Green Pyrotechnic Dextrin"),
+    (55, "Automotive Tyre, Rubber & Green Silica Conglomerates", "Chennai, Sangareddy (Medak), Arakkonam, Mysuru & Madurai", 24, "80 - 450 km", "1.5 - 7.5 hrs", "Automotive & Tyre Manufacturing Hubs", "Rice Husk Ash Reactive Amorphous Silica (Green Tyres), Ultra-Fine Yellow Corn Starch & Broken Rice Anti-Tack Agent"),
+    (56, "Oil & Gas Deep Drilling Fluids & Lost Circulation Material Consortia", "Kakinada Deepwater Port, Rajahmundry, KG Basin & Chennai", 24, "180 - 460 km", "3.5 - 8.0 hrs", "Offshore & Onshore Petroleum Bases", "Coarsely Crushed Groundnut Shell Lost Circulation Material (LCM), Drilling-Grade Broken Rice Starch, Pre-Gelatinized Maize Starch"),
+    (57, "Textile Warp Sizing Mills, Denim Finishing & Powerloom Clusters", "Rayadurgam (42 km from Gooty), Tiruppur, Erode, Salem, Belagavi & Siricilla", 24, "42 - 380 km", "45 min - 6.5 hrs", "Powerloom & Denim Weaving Arteries", "High-Viscosity Yellow Corn Starch (1,200 MT/mo), Broken Rice Sizing Flour, Pure Filtered Groundnut Oil Yarn Lubricant"),
+    (58, "Mosquito Coils, Incense & Pyrotechnic Agarbatti Manufacturers", "Malur, Mysuru, Dobbaspet, Chamarajpet (BLR), Hyderabad & Pamidi", 24, "18 - 340 km", "25 min - 5.5 hrs", "Perfumery & Pest Control Clusters", "Finely Pulverized Groundnut Shell Powder (1,500 MT/mo), Corn Cob Fluff, Broken Rice Starch Adhesive Binding Paste"),
+    (59, "Steel Continuous Casting Refractories & High-Alumina Tundish Flux", "Ranipet, Hosur, Toranagallu (JSW Steel), Visakhapatnam & Ballari", 22, "60 - 480 km", "1.0 - 8.0 hrs", "Steel Refractory Freight Belts", "Rice Husk Ash High-Silica Tundish Insulating Powder (1,000 MT/mo, >1,400°C Melting Point), Groundnut Shell Burnout Pore Additive"),
+    (60, "Industrial Liquid Glucose, Sorbitol & Starch Sweetener Refineries", "Gokak, Shiggaon, Patancheru, Sri City (Colgate), Hosur (HUL) & Gooty Hub", 22, "0 - 360 km", "Instant - 6.0 hrs", "Agro-Biochemical Refining Grid", "Coarse Yellow Food Maize (3,500 MT/mo), High-Amylose Broken Rice, USP-Grade Sorbitol 70% & Liquid Glucose Feedstock")
 ]
 
 def main():
@@ -354,7 +360,13 @@ def main():
                 elif idx <= 1800: tier_num = 51
                 elif idx <= 1820: tier_num = 52
                 elif idx <= 1840: tier_num = 53
-                else: tier_num = 54
+                elif idx <= 1860: tier_num = 54
+                elif idx <= 1884: tier_num = 55
+                elif idx <= 1908: tier_num = 56
+                elif idx <= 1932: tier_num = 57
+                elif idx <= 1956: tier_num = 58
+                elif idx <= 1978: tier_num = 59
+                else: tier_num = 60
 
                 cursor.execute("""
                 INSERT INTO b2b_buyers (id, buyer_code, business_name, tier_number, category, town, region, key_crops_demanded, procurement_profile, address_landmark, contact_channel)

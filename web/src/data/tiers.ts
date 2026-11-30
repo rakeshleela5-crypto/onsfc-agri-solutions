@@ -604,5 +604,71 @@ export const MARKET_TIERS: MarketTier[] = [
     highway: "Mining & Pyrotechnic Heavy Belts",
     dominantCommodities: "Technical-Grade Broken Rice Starch Protective Colloid, High-Viscosity Yellow Corn Starch, Combustible Green Pyrotechnic Dextrin",
     keyBuyers: ["Solar Industries India (Singareni & Ballari Mining Depots)", "Premier Explosives (Peddakandukuru Plant)", "Keltech Energies (Belagavi)", "IDL Explosives (Gulf Oil Sanathnagar)", "Sivakasi Green Fireworks Consortium", "Standard Fireworks", "Sri Kaliswari Fireworks"]
+  },
+  {
+    tierNumber: 55,
+    name: "Automotive Tyre, Rubber & Green Silica Conglomerates",
+    region: "Chennai, Sangareddy (Medak), Arakkonam, Mysuru & Madurai",
+    buyerCount: 24,
+    distanceKm: "80 - 450 km",
+    transitHours: "1.5 - 7.5 hrs",
+    highway: "Automotive & Tyre Manufacturing Hubs",
+    dominantCommodities: "Rice Husk Ash Reactive Amorphous Silica (Green Tyres), Ultra-Fine Yellow Corn Starch & Broken Rice Anti-Tack Agent",
+    keyBuyers: ["MRF Limited (Tiruvottiyur & Ankanpally Mega Plants)", "Apollo Tyres (Oragadam & Perambra)", "JK Tyre & Industries (Mysuru Plants)", "CEAT Limited (Sriperumbudur)", "TVS Srichakra (Madurai)", "Michelin India", "Bridgestone India"]
+  },
+  {
+    tierNumber: 56,
+    name: "Oil & Gas Deep Drilling Fluids & Lost Circulation Material (LCM) Consortia",
+    region: "Kakinada Deepwater Port, Rajahmundry, KG Basin & Chennai",
+    buyerCount: 24,
+    distanceKm: "180 - 460 km",
+    transitHours: "3.5 - 8.0 hrs",
+    highway: "Offshore & Onshore Petroleum Bases",
+    dominantCommodities: "Coarsely Crushed Groundnut Shell Lost Circulation Material (LCM), Drilling-Grade Broken Rice Starch, Pre-Gelatinized Maize Starch",
+    keyBuyers: ["ONGC (Rajahmundry Asset Mud Base & Kakinada Offshore Base)", "Halliburton Offshore Services", "Baker Hughes India", "SLB (Schlumberger KG Mud Center)", "Cairn Oil & Gas / Vedanta (Ravva Base)", "Reliance Industries (KG-D6 Gadimoga)"]
+  },
+  {
+    tierNumber: 57,
+    name: "Textile Warp Sizing Mills, Denim Finishing & Powerloom Clusters",
+    region: "Rayadurgam (42 km from Gooty), Tiruppur, Erode, Salem, Belagavi & Siricilla",
+    buyerCount: 24,
+    distanceKm: "42 - 380 km",
+    transitHours: "45 min - 6.5 hrs",
+    highway: "Powerloom & Denim Weaving Arteries",
+    dominantCommodities: "High-Viscosity Yellow Corn Starch (1,200 MT/mo), Broken Rice Sizing Flour, Pure Filtered Groundnut Oil Yarn Lubricant",
+    keyBuyers: ["Rayadurgam Denim & Powerloom Consortium (42 km from Gooty)", "Rayadurgam Jeans Washing Association", "Tiruppur Export Sizing Mills", "Somanur Modern Sizing Cluster", "Pallipalayam Sizing Association", "Siricilla Mega Textile Park", "Surat of South Weaving Hub"]
+  },
+  {
+    tierNumber: 58,
+    name: "Mosquito Coils, Incense & Pyrotechnic Agarbatti Manufacturers",
+    region: "Malur, Mysuru, Dobbaspet, Chamarajpet (BLR), Hyderabad & Pamidi",
+    buyerCount: 24,
+    distanceKm: "18 - 340 km",
+    transitHours: "25 min - 5.5 hrs",
+    highway: "Perfumery & Pest Control Clusters",
+    dominantCommodities: "Finely Pulverized Groundnut Shell Powder (1,500 MT/mo), Corn Cob Fluff, Broken Rice Starch Adhesive Binding Paste",
+    keyBuyers: ["Godrej Consumer Products (GoodKnight Mosquito Coils, Malur & Cherlapally)", "Reckitt Benckiser (Mortein Coils)", "N. Ranga Rao & Sons (Cycle Pure Agarbatti Global HQ & Hebbal, Mysuru)", "Moksh Agarbatti (Peenya)", "Zed Black (Kattedan)", "TTD SV Agarbatti Works"]
+  },
+  {
+    tierNumber: 59,
+    name: "Steel Continuous Casting Refractories & High-Alumina Tundish Flux",
+    region: "Ranipet, Hosur, Toranagallu (JSW Steel), Visakhapatnam & Ballari",
+    buyerCount: 22,
+    distanceKm: "60 - 480 km",
+    transitHours: "1.0 - 8.0 hrs",
+    highway: "Steel Refractory Freight Belts",
+    dominantCommodities: "Rice Husk Ash High-Silica Tundish Insulating Powder (1,000 MT/mo, >1,400°C Melting Point), Groundnut Shell Burnout Pore Additive",
+    keyBuyers: ["Carborundum Universal (CUMI Murugappa Group, Ranipet & Hosur)", "Vesuvius India (Vizag & JSW Vijayanagar Onsite)", "RHI Magnesita India", "IFGL Refractories (Toranagallu)", "Dalmia Bharat Refractories", "RINL Vizag Steel Refractory Auxiliaries"]
+  },
+  {
+    tierNumber: 60,
+    name: "Industrial Liquid Glucose, Sorbitol & Starch Sweetener Refineries",
+    region: "Gokak, Shiggaon, Patancheru, Sri City (Colgate), Hosur (HUL) & Gooty Hub",
+    buyerCount: 22,
+    distanceKm: "0 - 360 km",
+    transitHours: "Instant - 6.0 hrs",
+    highway: "Agro-Biochemical Refining Grid",
+    dominantCommodities: "Coarse Yellow Food Maize (3,500 MT/mo), High-Amylose Broken Rice, USP-Grade Sorbitol 70% & Liquid Glucose Feedstock",
+    keyBuyers: ["Roquette India (Gokak Refining Complex & Peenya Hub)", "Gulshan Polyols (Dobbaspet)", "Gujarat Ambuja Exports (Shiggaon Sweetener Refinery)", "Gayatri Bio-Organics", "Colgate-Palmolive (Sri City Oral Care)", "Hindustan Unilever (Hosur)", "GSK Consumer (Rajahmundry)"]
   }
 ];
