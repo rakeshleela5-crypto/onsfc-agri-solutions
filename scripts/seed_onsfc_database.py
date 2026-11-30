@@ -22,7 +22,7 @@ import datetime
 DATA_DIR = r"C:\Users\rakes\.gemini\antigravity\scratch\onsfc-agri-solutions\data"
 DB_PATH = os.path.join(DATA_DIR, "onsfc_database.db")
 SQL_DUMP_PATH = os.path.join(DATA_DIR, "onsfc_supabase_seed.sql")
-BUYERS_CSV = os.path.join(DATA_DIR, "ONSFC_Master_Consolidated_1500_B2B_Buyers.csv")
+BUYERS_CSV = os.path.join(DATA_DIR, "ONSFC_Master_Consolidated_1620_B2B_Buyers.csv")
 
 VILLAGES_DATA = [
     (1, "Gooty Rural", "గుత్తి రూరల్", 0.0, 340, "Red Sandy Loam & Black Cotton", "Sona Masoori Paddy, Groundnut, Toor Dal", "ONSFC Central Hub, NH-44"),
@@ -105,7 +105,11 @@ TIERS_DATA = [
     (36, "Packaged Batter, Ready-To-Eat (RTE) & Papad Giants", "Bengaluru, Hyderabad, Chennai, Hosur & Chittoor", 30, "65 - 370 km", "1.0 - 6.5 hrs", "NH-44 & NH-40 Express Belts", "High-Gelatinization Idli Broken Rice, Whole White Urad Gota, Sortex Toor Dal, Desi Chana"),
     (37, "Commercial Poultry Integrators & Compound Cattle Feed Mills", "Anantapur, Chittoor, Jadcherla, Ballari, Hyderabad & Namakkal", 30, "25 - 320 km", "30 min - 5.0 hrs", "NH-44, NH-67 & Regional Highway Grid", "Yellow Feed Maize (4,500 MT/mo), Cottonseed Meal, De-Oiled Groundnut Cake (DOC)"),
     (38, "Modern Trade Private-Label Aggregators & Quick-Commerce Hubs", "Shamshabad, Nelamangala, Medchal, Whitefield & Electronic City", 30, "75 - 310 km", "1.2 - 4.5 hrs", "Expressway Hub to National DCs", "100% De-stoned Sona Masoori Rice, Sortex Toor Dal, Low-GI Rice, Desi Chana"),
-    (39, "Grain-Based Bio-Ethanol Distilleries & Industrial Breweries", "Nelamangala, Sangareddy, Dharwad, Belagavi, Kadapa & Kurnool", 30, "45 - 340 km", "50 min - 5.5 hrs", "Interstate Heavy Industrial Grid", "Industrial Broken Rice (Starch Mash), Coarse Yellow Maize, Distilling Grains")
+    (39, "Grain-Based Bio-Ethanol Distilleries & Industrial Breweries", "Nelamangala, Sangareddy, Dharwad, Belagavi, Kadapa & Kurnool", 30, "45 - 340 km", "50 min - 5.5 hrs", "Interstate Heavy Industrial Grid", "Industrial Broken Rice (Starch Mash), Coarse Yellow Maize, Distilling Grains"),
+    (40, "Sovereign Midday Meal (PM-POSHAN) & Centralized Feeding Foundations", "Ballari, Hyderabad, Bengaluru, Hubli, Tirupati & Nacharam", 30, "75 - 310 km", "1.2 - 4.5 hrs", "NH-67 & NH-44 Express Grid", "Naturally Aged Sona Masoori Rice (1,500 MT/mo), Sortex Toor Dal, Ragi, Roasted Chana"),
+    (41, "Corn Wet-Milling, Starch Refineries & Pharmaceutical Excipients", "Haveri, Gokak, Jadcherla, Hyderabad, Bengaluru & Chennai", 30, "140 - 350 km", "2.0 - 6.0 hrs", "Industrial High-Speed Transport Belts", "Yellow Feed Maize (3,000 MT/mo), High-Starch Broken Rice, Pharma-Grade Corn Starch"),
+    (42, "In-Flight Airline Flight Kitchens & Super-Specialty Medical Health Cities", "Kempegowda (BLR), Rajiv Gandhi (HYD), Bommasandra, Vellore & Jubilee Hills", 30, "65 - 300 km", "1.0 - 4.5 hrs", "Airport Expressways & Medical Corridors", "100% Zero-Stone Sona Masoori, Low-GI Telangana Sona (RNR 15048), Triple-Cleaned Dals"),
+    (43, "Export Ring-Spinning Mills & Composite Denim Weaving Conglomerates", "Hindupur, Guntur, Mahbubnagar, Coimbatore, Dindigul & Ballari", 30, "45 - 360 km", "50 min - 6.0 hrs", "NH-44 & NH-544D Textile Corridors", "29-31mm Machine-Cleaned Raw Cotton Bales (2,000 Bales/mo), High-Strength Shankar-6 Kapas")
 ]
 
 def main():
@@ -324,7 +328,11 @@ def main():
                 elif idx <= 1410: tier_num = 36
                 elif idx <= 1440: tier_num = 37
                 elif idx <= 1470: tier_num = 38
-                else: tier_num = 39
+                elif idx <= 1500: tier_num = 39
+                elif idx <= 1530: tier_num = 40
+                elif idx <= 1560: tier_num = 41
+                elif idx <= 1590: tier_num = 42
+                else: tier_num = 43
 
                 cursor.execute("""
                 INSERT INTO b2b_buyers (id, buyer_code, business_name, tier_number, category, town, region, key_crops_demanded, procurement_profile, address_landmark, contact_channel)

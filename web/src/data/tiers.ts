@@ -439,5 +439,49 @@ export const MARKET_TIERS: MarketTier[] = [
     highway: "Interstate Heavy Industrial Grid",
     dominantCommodities: "Industrial Broken Rice (Starch Mash - 2,500 MT/mo), Coarse Yellow Maize, Distilling Grains",
     keyBuyers: ["United Breweries (Heineken - Mallya Brewery)", "Radico Khaitan Grain Distillery", "Pioneer Distilleries (Diageo)", "Rayalaseema Bio-Ethanol Consortium", "Carlsberg India Brewery", "AB InBev (Crown Beers)", "Godavari Bio-Refineries"]
+  },
+  {
+    tierNumber: 40,
+    name: "Sovereign Midday Meal (PM-POSHAN) & Centralized Feeding Foundations",
+    region: "Ballari, Hyderabad, Bengaluru, Hubli, Tirupati & Nacharam",
+    buyerCount: 30,
+    distanceKm: "75 - 310 km",
+    transitHours: "1.2 - 4.5 hrs",
+    highway: "NH-67 & NH-44 Express Grid",
+    dominantCommodities: "Naturally Aged Sona Masoori Rice (1,500 MT/mo), Sortex Toor Dal, Ragi, Roasted Chana",
+    keyBuyers: ["The Akshaya Patra Foundation (Ballari Mega Kitchen)", "Akshaya Patra (Hyderabad & Bengaluru)", "The Adamya Chetana Trust", "AP Foods (Balamrutham Corporation)", "Naandi Foundation", "Annamrita Foundation", "Sri Sathya Sai Central Kitchen (Puttaparthi)"]
+  },
+  {
+    tierNumber: 41,
+    name: "Corn Wet-Milling, Starch Refineries & Pharmaceutical Excipients",
+    region: "Haveri, Gokak, Jadcherla, Hyderabad, Bengaluru & Chennai",
+    buyerCount: 30,
+    distanceKm: "140 - 350 km",
+    transitHours: "2.0 - 6.0 hrs",
+    highway: "Industrial High-Speed Transport Belts",
+    dominantCommodities: "Yellow Feed Maize (3,000 MT/mo), High-Starch Broken Rice, Pharma-Grade Corn Starch",
+    keyBuyers: ["Gujarat Ambuja Exports (Shiggaon Corn Wet-Milling)", "Roquette India (Riddhi Siddhi)", "Dr. Reddy's Laboratories (Bachupally)", "Aurobindo Pharma (Jadcherla SEZ)", "Granules India", "Micro Labs (Dolo 650)", "Hetero Drugs"]
+  },
+  {
+    tierNumber: 42,
+    name: "In-Flight Airline Flight Kitchens & Super-Specialty Medical Health Cities",
+    region: "Kempegowda (BLR), Rajiv Gandhi (HYD), Bommasandra, Vellore & Jubilee Hills",
+    buyerCount: 30,
+    distanceKm: "65 - 300 km",
+    transitHours: "1.0 - 4.5 hrs",
+    highway: "Airport Expressways & Medical Corridors",
+    dominantCommodities: "100% Zero-Stone Sona Masoori, Low-GI Telangana Sona (RNR 15048), Triple-Cleaned Dals",
+    keyBuyers: ["TajSATS Air Catering (BLR & HYD Airports)", "Oberoi Flight Services", "Narayana Health City (5,000 beds)", "CMC Vellore Central Dietary", "Manipal Hospitals Commissary", "Apollo Hospitals Jubilee Hills", "Yashoda Hospitals Hitec City"]
+  },
+  {
+    tierNumber: 43,
+    name: "Export Ring-Spinning Mills & Composite Denim Weaving Conglomerates",
+    region: "Hindupur, Guntur, Mahbubnagar, Coimbatore, Dindigul & Ballari",
+    buyerCount: 30,
+    distanceKm: "45 - 360 km",
+    transitHours: "50 min - 6.0 hrs",
+    highway: "NH-44 & NH-544D Textile Corridors",
+    dominantCommodities: "29-31mm Machine-Cleaned Raw Cotton Bales (2,000 Bales/mo), High-Strength Shankar-6 Kapas",
+    keyBuyers: ["Precot Meridian (Hindupur Cotton Complex)", "Super Spinning Mills (Hindupur)", "Kallam Textiles (Guntur)", "Suryalakshmi Cotton Mills (Mahbubnagar Denim)", "Arvind Limited", "Raymond Silver Spark (Gauribidanur)", "KPR Mill Limited"]
   }
 ];
