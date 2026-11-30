@@ -384,5 +384,16 @@ export const MARKET_TIERS: MarketTier[] = [
     highway: "Rayalaseema & North Karnataka Grid",
     dominantCommodities: "Naturally Aged Sona Masoori (BPT 5204 - 600 MT/mo), Sortex Toor Dal, Filtered Groundnut Oil",
     keyBuyers: ["APSWREIS Dr. B.R. Ambedkar Gurukulam Gooty", "KREIS Morarji Desai Residential School Ballari", "AP BC Welfare Residential College Kurnool", "Kasturba Gandhi Balika Vidyalaya (KGBV) Anantapur", "Tribal Welfare Residential School Ahobilam"]
+  },
+  {
+    tierNumber: 35,
+    name: "Sovereign & Industrial Fertilizer, Biochar & Soil Amendment Manufacturers",
+    region: "Kakinada, Visakhapatnam, Bengaluru, Ballari, Hyderabad & Chennai",
+    buyerCount: 30,
+    distanceKm: "75 - 450 km",
+    transitHours: "1.2 - 8.0 hrs",
+    highway: "Interstate Industrial Highway Grid",
+    dominantCommodities: "Groundnut Shells (150 MT/mo), Rice Husk Ash (90% Silica), De-Oiled Oilseed Cakes, Pulse Chaff",
+    keyBuyers: ["Coromandel International (Kakinada / Vizag)", "Paradeep Phosphates / Zuari Agro", "Multiplex Group Bio-Tech (Peenya / Ballari)", "Madras Fertilizers Limited (MFL)", "T.Stanes & Co", "IPL Biologicals", "National Fertilizers Limited (NFL)"]
   }
 ];

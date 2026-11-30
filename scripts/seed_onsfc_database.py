@@ -22,7 +22,7 @@ import datetime
 DATA_DIR = r"C:\Users\rakes\.gemini\antigravity\scratch\onsfc-agri-solutions\data"
 DB_PATH = os.path.join(DATA_DIR, "onsfc_database.db")
 SQL_DUMP_PATH = os.path.join(DATA_DIR, "onsfc_supabase_seed.sql")
-BUYERS_CSV = os.path.join(DATA_DIR, "ONSFC_Master_Consolidated_1350_B2B_Buyers.csv")
+BUYERS_CSV = os.path.join(DATA_DIR, "ONSFC_Master_Consolidated_1380_B2B_Buyers.csv")
 
 VILLAGES_DATA = [
     (1, "Gooty Rural", "గుత్తి రూరల్", 0.0, 340, "Red Sandy Loam & Black Cotton", "Sona Masoori Paddy, Groundnut, Toor Dal", "ONSFC Central Hub, NH-44"),
@@ -100,7 +100,8 @@ TIERS_DATA = [
     (31, "Adoni Cotton Ginning, Pressing & Solvent Extraction Hub", "Adoni Industrial Area, Yemmiganur & Alur Roads (AP)", 30, "70 km", "1.0 hr", "SH-Pattikonda Corridor", "Raw Seed Cotton (Kapas - 1,200 MT/mo), 29-31mm Cotton Bales, Groundnut Pods"),
     (32, "Ballari & Davanagere Mandakki (Puffed Rice) Bhattis", "Cowl Bazaar Ballari & Davanagere Industrial Area (KA)", 30, "75 - 180 km", "1.2 - 2.8 hrs", "NH-67 & NH-48 Corridor", "High-Gelatinization Coarse Paddy (450 MT/mo), High-Starch Idli Broken Rice"),
     (33, "Guntur & Rayalaseema Spice Oleoresins & Masala Blenders", "Guntur Mirchi Yard, Autonagar & Tenali Highway (AP)", 30, "120 - 320 km", "2.0 - 4.5 hrs", "NH-544D & Grand Trunk Road", "Sun-Dried Red Chillies (Teja & Byadgi - 350 MT/mo), Black Sesame Seeds"),
-    (34, "Sovereign Social Welfare Residential Gurukulams (AP & KA)", "Anantapur, Kurnool, Nandyal, Kadapa & Ballari (AP/KA)", 30, "15 - 120 km", "20 min - 2.0 hrs", "Rayalaseema & North Karnataka Grid", "Naturally Aged Sona Masoori (BPT 5204 - 600 MT/mo), Sortex Toor Dal, Filtered Groundnut Oil")
+    (34, "Sovereign Social Welfare Residential Gurukulams (AP & KA)", "Anantapur, Kurnool, Nandyal, Kadapa & Ballari (AP/KA)", 30, "15 - 120 km", "20 min - 2.0 hrs", "Rayalaseema & North Karnataka Grid", "Naturally Aged Sona Masoori (BPT 5204 - 600 MT/mo), Sortex Toor Dal, Filtered Groundnut Oil"),
+    (35, "Sovereign & Industrial Fertilizer, Biochar & Soil Amendment Manufacturers", "Kakinada, Visakhapatnam, Bengaluru, Ballari, Hyderabad & Chennai", 30, "75 - 450 km", "1.2 - 8.0 hrs", "Interstate Industrial Highway Grid", "Groundnut Shells, Rice Husk Ash (85-95% Silica), De-Oiled Oilseed Cakes, Pulse Chaff")
 ]
 
 def main():
@@ -314,7 +315,8 @@ def main():
                 elif idx <= 1260: tier_num = 31
                 elif idx <= 1290: tier_num = 32
                 elif idx <= 1320: tier_num = 33
-                else: tier_num = 34
+                elif idx <= 1350: tier_num = 34
+                else: tier_num = 35
 
                 cursor.execute("""
                 INSERT INTO b2b_buyers (id, buyer_code, business_name, tier_number, category, town, region, key_crops_demanded, procurement_profile, address_landmark, contact_channel)
