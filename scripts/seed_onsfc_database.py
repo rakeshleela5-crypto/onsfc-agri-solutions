@@ -22,7 +22,7 @@ import datetime
 DATA_DIR = r"C:\Users\rakes\.gemini\antigravity\scratch\onsfc-agri-solutions\data"
 DB_PATH = os.path.join(DATA_DIR, "onsfc_database.db")
 SQL_DUMP_PATH = os.path.join(DATA_DIR, "onsfc_supabase_seed.sql")
-BUYERS_CSV = os.path.join(DATA_DIR, "ONSFC_Master_Consolidated_1040_B2B_Buyers.csv")
+BUYERS_CSV = os.path.join(DATA_DIR, "ONSFC_Master_Consolidated_1350_B2B_Buyers.csv")
 
 VILLAGES_DATA = [
     (1, "Gooty Rural", "గుత్తి రూరల్", 0.0, 340, "Red Sandy Loam & Black Cotton", "Sona Masoori Paddy, Groundnut, Toor Dal", "ONSFC Central Hub, NH-44"),
@@ -95,7 +95,12 @@ TIERS_DATA = [
     (26, "Rayalaseema Cement Triangle, RTPP & Academic Hub", "Jammalamadugu, Yerraguntla, Muddanur, Proddatur & Kadapa (AP)", 35, "45 - 140 km", "50 min - 2.5 hrs", "SH-Corridor & NH-40", "Naturally Aged Sona Masoori, Sortex Toor Dal, Desi Chana, High-Starch Broken Rice, Cottonseed"),
     (27, "Penukonda Kia Ancillaries, Puttaparthi Ashram & Hindupur Garment Hub", "Penukonda, Puttaparthi, Hindupur & Devanahalli (AP/KA)", 40, "75 - 165 km", "1.2 - 2.8 hrs", "NH-44 Expressway South", "Certified Stone-Free Sona Masoori, Low-Moisture Sortex Pulses, Pure White Urad Gota, Export Bales"),
     (28, "Mega Pilgrimage Annadhanam Trusts & Sovereign Correctional Tenders", "Srisailam, Ahobilam, Mahanandi, Yaganti & Central Jails (AP/KA)", 25, "20 - 180 km", "25 min - 3.5 hrs", "NH-44, NH-40 & Pilgrimage Arteries", "Sacred Nitya Annadhanam Sona Masoori (100 MT/mo), High-Protein Toor Dal, Black Sesame, Jaggery"),
-    (29, "Institutional Facility Management & Contract Catering Giants", "Bengaluru, Hyderabad, Penukonda & Toranagallu Corporate Hubs", 15, "75 - 310 km", "1.2 - 4.5 hrs", "NH-44 Express Haul & IT Corridors", "Naturally Aged Sona Masoori (200+ MT/mo contract lines), Triple-Cleaned Sortex Toor Dal, Desi Chana")
+    (29, "Institutional Facility Management & Contract Catering Giants", "Bengaluru, Hyderabad, Penukonda & Toranagallu Corporate Hubs", 15, "75 - 310 km", "1.2 - 4.5 hrs", "NH-44 Express Haul & IT Corridors", "Naturally Aged Sona Masoori (200+ MT/mo contract lines), Triple-Cleaned Sortex Toor Dal, Desi Chana"),
+    (30, "Nandyal Putnalu (Roasted Gram) Mega Processing Hub", "Sanjeeva Nagar Industrial Area & Bypass, Nandyal (AP)", 30, "75 km", "1.1 hrs", "NH-544D Express Artery", "Raw Desi Bengal Gram (Chana / Senagalu - 750 MT/mo), High-Density Chana"),
+    (31, "Adoni Cotton Ginning, Pressing & Solvent Extraction Hub", "Adoni Industrial Area, Yemmiganur & Alur Roads (AP)", 30, "70 km", "1.0 hr", "SH-Pattikonda Corridor", "Raw Seed Cotton (Kapas - 1,200 MT/mo), 29-31mm Cotton Bales, Groundnut Pods"),
+    (32, "Ballari & Davanagere Mandakki (Puffed Rice) Bhattis", "Cowl Bazaar Ballari & Davanagere Industrial Area (KA)", 30, "75 - 180 km", "1.2 - 2.8 hrs", "NH-67 & NH-48 Corridor", "High-Gelatinization Coarse Paddy (450 MT/mo), High-Starch Idli Broken Rice"),
+    (33, "Guntur & Rayalaseema Spice Oleoresins & Masala Blenders", "Guntur Mirchi Yard, Autonagar & Tenali Highway (AP)", 30, "120 - 320 km", "2.0 - 4.5 hrs", "NH-544D & Grand Trunk Road", "Sun-Dried Red Chillies (Teja & Byadgi - 350 MT/mo), Black Sesame Seeds"),
+    (34, "Sovereign Social Welfare Residential Gurukulams (AP & KA)", "Anantapur, Kurnool, Nandyal, Kadapa & Ballari (AP/KA)", 30, "15 - 120 km", "20 min - 2.0 hrs", "Rayalaseema & North Karnataka Grid", "Naturally Aged Sona Masoori (BPT 5204 - 600 MT/mo), Sortex Toor Dal, Filtered Groundnut Oil")
 ]
 
 def main():
@@ -304,7 +309,12 @@ def main():
                 elif idx <= 1120: tier_num = 26
                 elif idx <= 1160: tier_num = 27
                 elif idx <= 1185: tier_num = 28
-                else: tier_num = 29
+                elif idx <= 1200: tier_num = 29
+                elif idx <= 1230: tier_num = 30
+                elif idx <= 1260: tier_num = 31
+                elif idx <= 1290: tier_num = 32
+                elif idx <= 1320: tier_num = 33
+                else: tier_num = 34
 
                 cursor.execute("""
                 INSERT INTO b2b_buyers (id, buyer_code, business_name, tier_number, category, town, region, key_crops_demanded, procurement_profile, address_landmark, contact_channel)

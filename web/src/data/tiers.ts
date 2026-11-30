@@ -329,5 +329,60 @@ export const MARKET_TIERS: MarketTier[] = [
     highway: "NH-44 Express Haul & IT Corridors",
     dominantCommodities: "Naturally Aged Sona Masoori (200+ MT/mo contract lines), Triple-Cleaned Sortex Toor Dal, Desi Chana",
     keyBuyers: ["Sodexo India (South Division)", "Compass Group India (Foodies / Eurest)", "Elior India (Megabite)", "Nagarjuna Institutional Catering", "HungerBox Supply Network", "FreshMenu Central Commissary"]
+  },
+  {
+    tierNumber: 30,
+    name: "Nandyal Putnalu (Roasted Gram) Mega Processing Hub",
+    region: "Sanjeeva Nagar Industrial Area & Bypass, Nandyal (AP)",
+    buyerCount: 30,
+    distanceKm: "75 km",
+    transitHours: "1.1 hrs",
+    highway: "NH-544D Express Artery",
+    dominantCommodities: "Raw Desi Bengal Gram (Chana / Senagalu - 750 MT/mo), High-Density Chana, Whole Toor",
+    keyBuyers: ["Sri Srinivasa Fried Gram & Dal Mill", "Sri Balaji Putnalu Industries", "Sri Gayathri Dal & Fried Gram Mill", "Shanti Dal & Putnalu Works", "Sri Venkateswara Agro Industries", "Nandyal Daria Dal Millers Association"]
+  },
+  {
+    tierNumber: 31,
+    name: "Adoni Cotton Ginning, Pressing & Solvent Extraction Hub",
+    region: "Adoni Industrial Area, Yemmiganur & Alur Roads (AP)",
+    buyerCount: 30,
+    distanceKm: "70 km",
+    transitHours: "1.0 hr",
+    highway: "SH-Pattikonda Corridor",
+    dominantCommodities: "Raw Seed Cotton (Kapas - 1,200 MT/mo), 29-31mm Cotton Bales, Groundnut Pods, De-oiled Cake",
+    keyBuyers: ["Adoni Ginning & Pressing Works", "Sri Venkateswara Cotton Mills", "Rayalaseema Cotton & Oil Mills", "Kishan Agro Industries Adoni", "Adoni Industrial Ginning Syndicate"]
+  },
+  {
+    tierNumber: 32,
+    name: "Ballari & Davanagere Mandakki (Puffed Rice) Bhattis",
+    region: "Cowl Bazaar Ballari & Davanagere Industrial Area (KA)",
+    buyerCount: 30,
+    distanceKm: "75 - 180 km",
+    transitHours: "1.2 - 2.8 hrs",
+    highway: "NH-67 & NH-48 Corridor",
+    dominantCommodities: "High-Gelatinization Coarse Paddy (450 MT/mo), High-Starch Idli Broken Rice, Yellow Maize",
+    keyBuyers: ["Sri Raghavendra Mandakki Bhatti", "Karnataka Puffed Rice Roasteries", "Cowl Bazaar Murmura Manufacturers", "Davanagere Benne Mandakki Works", "Ballari Puffed Rice Guild"]
+  },
+  {
+    tierNumber: 33,
+    name: "Guntur & Rayalaseema Spice Oleoresins & Masala Blenders",
+    region: "Guntur Mirchi Yard, Autonagar & Tenali Highway (AP)",
+    buyerCount: 30,
+    distanceKm: "120 - 320 km",
+    transitHours: "2.0 - 4.5 hrs",
+    highway: "NH-544D & Grand Trunk Road",
+    dominantCommodities: "Sun-Dried Red Chillies (Teja & Byadgi - 350 MT/mo), Black Sesame Seeds, Coriander",
+    keyBuyers: ["ITC Spices Division Guntur", "Vasant Masala Processing", "Rayalaseema Spice Blenders", "Guntur Mirchi Yard Consortium", "Priya Foods Processing Hub"]
+  },
+  {
+    tierNumber: 34,
+    name: "Sovereign Social Welfare Residential Gurukulams (AP & KA)",
+    region: "Anantapur, Kurnool, Nandyal, Kadapa & Ballari (AP/KA)",
+    buyerCount: 30,
+    distanceKm: "15 - 120 km",
+    transitHours: "20 min - 2.0 hrs",
+    highway: "Rayalaseema & North Karnataka Grid",
+    dominantCommodities: "Naturally Aged Sona Masoori (BPT 5204 - 600 MT/mo), Sortex Toor Dal, Filtered Groundnut Oil",
+    keyBuyers: ["APSWREIS Dr. B.R. Ambedkar Gurukulam Gooty", "KREIS Morarji Desai Residential School Ballari", "AP BC Welfare Residential College Kurnool", "Kasturba Gandhi Balika Vidyalaya (KGBV) Anantapur", "Tribal Welfare Residential School Ahobilam"]
   }
 ];
