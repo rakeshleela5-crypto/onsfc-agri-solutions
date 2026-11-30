@@ -538,5 +538,71 @@ export const MARKET_TIERS: MarketTier[] = [
     highway: "NH-44 & Heritage Ayurvedic Hubs",
     dominantCommodities: "Pesticide-Free Naturally Aged Sona Masoori Rice (>12 Months Aged), Pure Cold-Pressed / Wood-Pressed Groundnut Oil, Pure White Urad Dal Gota, Desi Bengal Gram, Sun-Dried Red Chillies",
     keyBuyers: ["The Himalaya Drug Company (Makali Global HQ)", "Kottakkal Arya Vaidya Sala (Bengaluru & Hyderabad)", "The Arya Vaidya Pharmacy (AVP Coimbatore)", "Dabur India (Nanjangud Plant)", "Patanjali Mega Food & Herbal Park (Kurnool)", "Cholayil (Medimix Tada)", "Sri Sri Tattva"]
+  },
+  {
+    tierNumber: 49,
+    name: "Pet Food & Companion Animal Nutrition Conglomerates",
+    region: "Jadcherla (NH-44), Dobbaspet, Shamshabad, Tumkur & Bengaluru",
+    buyerCount: 20,
+    distanceKm: "90 - 320 km",
+    transitHours: "1.5 - 5.0 hrs",
+    highway: "NH-44 Expressway & Industrial Parks",
+    dominantCommodities: "Coarse Yellow Feed Maize (2,500 MT/mo), High-Gelatinization Broken Rice, De-Oiled Groundnut Meal DOC",
+    keyBuyers: ["Mars Petcare India (Pedigree & Whiskas Mega Plant, Jadcherla NH-44)", "Drools Pet Food (Dobbaspet & Medchal)", "The Himalaya Drug Company (Animal Health)", "Royal Canin South Logistics", "IB Group (ABIS Pet Food)", "Petvigo Nutritional Products", "Gnawlers South Hub"]
+  },
+  {
+    tierNumber: 50,
+    name: "Ferrous & Non-Ferrous Foundries & Green Sand Casting Core Binders",
+    region: "Coimbatore, Belagavi, Ballari, Gudur, Sholinghur & Chennai",
+    buyerCount: 20,
+    distanceKm: "80 - 460 km",
+    transitHours: "1.5 - 7.5 hrs",
+    highway: "Heavy Industrial Foundry Corridors",
+    dominantCommodities: "Pre-Gelatinized Yellow Corn Flour Core Binder, Broken Rice Starch Dextrin, Pulverized Groundnut Shell Carbon Additive",
+    keyBuyers: ["Lakshmi Machine Works (LMW Foundry, Coimbatore)", "Craftsman Automation", "Indo Shell Mould", "Belgaum Ferrocast", "Ashok Iron Works (Belagavi)", "Nelcast Limited (Gudur & Ponneri)", "Brakes India (Sholinghur)", "Kirloskar Ferrous (Koppal)"]
+  },
+  {
+    tierNumber: 51,
+    name: "MDF, Particle Board, Laminate & Plywood Resin Extenders",
+    region: "Srikalahasti (Chittoor), Visakhapatnam, Gummidipoondi, Peenya & Dobbaspet",
+    buyerCount: 20,
+    distanceKm: "80 - 450 km",
+    transitHours: "1.5 - 7.0 hrs",
+    highway: "Timber & Engineered Panel Belts",
+    dominantCommodities: "Ultra-Fine Broken Rice Flour Resin Extender (800 MT/mo), Native Yellow Maize Starch, Cold-Water Soluble Binders",
+    keyBuyers: ["Greenpanel Industries (India's Largest MDF Mega Plant, Srikalahasti)", "Rushil Decor (VIR Laminates & MDF, Visakhapatnam)", "Century Plyboards (Gummidipoondi)", "Greenply Industries (Sri City)", "Action TESA (Peenya)", "Merino Industries", "Archidply"]
+  },
+  {
+    tierNumber: 52,
+    name: "Apex State Milk Federations & Cooperative Cattle Feed Compounders",
+    region: "Rajankunte (BLR), Vadlamudi (Guntur), Dharwad, Lalapet & Erode",
+    buyerCount: 20,
+    distanceKm: "70 - 420 km",
+    transitHours: "1.2 - 6.5 hrs",
+    highway: "Interstate Cooperative Dairy Network",
+    dominantCommodities: "Coarse Yellow Feed Maize (3,000 MT/mo), High-Protein Cottonseed Cake, De-Oiled Groundnut Meal DOC, Pulse Milling Chaff",
+    keyBuyers: ["Karnataka Milk Federation (KMF Nandini Mega Plants: Rajankunte, Dharwad, Hassan, Gubbi)", "AP Dairy Development Federation (Vijaya Dairy Vadlamudi)", "TSDDCF (Vijaya Dairy Lalapet)", "Aavin Feed Plants (Erode & Ambur)", "Sangam Dairy (Vadlamudi)", "Mulukanoor Dairy"]
+  },
+  {
+    tierNumber: 53,
+    name: "Industrial Biomass Pelletizers & Thermal Power Co-Firing Plants",
+    region: "Muddanur, Pamidi (18 km from Gooty), Tadipatri, Ballari & NTPC Kudgi",
+    buyerCount: 20,
+    distanceKm: "18 - 360 km",
+    transitHours: "25 min - 5.5 hrs",
+    highway: "Decarbonization Bio-Energy Arteries",
+    dominantCommodities: "Groundnut Shells / Hulls (3,000 MT/mo, GCV 4,000 kcal/kg), Dry Cotton Stalks, Pulse Husk, Compressed 8mm Agro-Pellets",
+    keyBuyers: ["Rayalaseema Bio-Energy Briquette Consortium", "Anantapur Biomass Pellets Cluster (Pamidi NH-44)", "Sri Balaji Biomass (Tadipatri)", "NTPC Kudgi (2,400 MW Biomass Cell)", "NTPC Ramagundam", "APGENCO RTPS Muddanur", "UltraTech Cement (Tadipatri)", "Dalmia Cement"]
+  },
+  {
+    tierNumber: 54,
+    name: "Mining Slurry Explosives & Technical Pyrotechnic Starch Consortia",
+    region: "Singareni Coalfields, Sandur Iron Ore, Peddakandukuru & Sivakasi",
+    buyerCount: 20,
+    distanceKm: "90 - 480 km",
+    transitHours: "1.5 - 8.0 hrs",
+    highway: "Mining & Pyrotechnic Heavy Belts",
+    dominantCommodities: "Technical-Grade Broken Rice Starch Protective Colloid, High-Viscosity Yellow Corn Starch, Combustible Green Pyrotechnic Dextrin",
+    keyBuyers: ["Solar Industries India (Singareni & Ballari Mining Depots)", "Premier Explosives (Peddakandukuru Plant)", "Keltech Energies (Belagavi)", "IDL Explosives (Gulf Oil Sanathnagar)", "Sivakasi Green Fireworks Consortium", "Standard Fireworks", "Sri Kaliswari Fireworks"]
   }
 ];

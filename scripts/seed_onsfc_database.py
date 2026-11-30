@@ -22,7 +22,7 @@ import datetime
 DATA_DIR = r"C:\Users\rakes\.gemini\antigravity\scratch\onsfc-agri-solutions\data"
 DB_PATH = os.path.join(DATA_DIR, "onsfc_database.db")
 SQL_DUMP_PATH = os.path.join(DATA_DIR, "onsfc_supabase_seed.sql")
-BUYERS_CSV = os.path.join(DATA_DIR, "ONSFC_Master_Consolidated_1740_B2B_Buyers.csv")
+BUYERS_CSV = os.path.join(DATA_DIR, "ONSFC_Master_Consolidated_1860_B2B_Buyers.csv")
 
 VILLAGES_DATA = [
     (1, "Gooty Rural", "గుత్తి రూరల్", 0.0, 340, "Red Sandy Loam & Black Cotton", "Sona Masoori Paddy, Groundnut, Toor Dal", "ONSFC Central Hub, NH-44"),
@@ -114,7 +114,13 @@ TIERS_DATA = [
     (45, "Global Biscuit, Confectionery & FMCG Food Parks", "Bidadi, Nelamangala, Malur, Sri City, Harohalli & Tumkur", 24, "95 - 340 km", "1.5 - 5.0 hrs", "Mega Food Park High-Speed Belts", "High-Gelatinization Broken Rice (800 MT/mo), Yellow Food Maize Starch (1,200 MT/mo), Refined Groundnut Oil, Desi Besan"),
     (46, "Mega Coastal Aquaculture & Shrimp Feed Conglomerates", "Kovvur, Ravulapalem, Nellore, Singarayakonda, Bhimavaram & Gudivada", 24, "180 - 420 km", "3.5 - 7.0 hrs", "NH-67 / NH-40 / NH-16 Coastal Trunks", "High-Protein De-Oiled Groundnut Cake (48-52% Protein), High-Gel Broken Rice Starch Pellet Binder, Cottonseed Meal, Maize Grits"),
     (47, "Industrial Paperboard, Packaging & Fluting Adhesive Mills", "Bhadrachalam, Bollaram, Dandeli, Nanjangud, Erode, Sivakasi & Rajahmundry", 24, "60 - 480 km", "1.0 - 8.0 hrs", "Industrial Rail & Highway Grid", "High-Viscosity Broken Rice Starch Slurry, Native Yellow Maize Starch, High-Silica Rice Husk Ash (85-95% Amorphous Silica), Groundnut Shell Biomass Fuel"),
-    (48, "Traditional Ayurvedic & Herbal Nutraceutical Conglomerates", "Makali (Bengaluru), Nanjangud, Chinnatekur (Kurnool), Coimbatore, Udupi & Charminar", 24, "40 - 380 km", "45 min - 6.5 hrs", "NH-44 & Heritage Ayurvedic Hubs", "Pesticide-Free Naturally Aged Sona Masoori Rice (>12 Months Aged), Pure Cold-Pressed / Wood-Pressed Groundnut Oil, Pure White Urad Dal Gota, Desi Bengal Gram, Sun-Dried Red Chillies")
+    (48, "Traditional Ayurvedic & Herbal Nutraceutical Conglomerates", "Makali (Bengaluru), Nanjangud, Chinnatekur (Kurnool), Coimbatore, Udupi & Charminar", 24, "40 - 380 km", "45 min - 6.5 hrs", "NH-44 & Heritage Ayurvedic Hubs", "Pesticide-Free Naturally Aged Sona Masoori Rice (>12 Months Aged), Pure Cold-Pressed / Wood-Pressed Groundnut Oil, Pure White Urad Dal Gota, Desi Bengal Gram, Sun-Dried Red Chillies"),
+    (49, "Pet Food & Companion Animal Nutrition Conglomerates", "Jadcherla (NH-44), Dobbaspet, Shamshabad, Tumkur & Bengaluru", 20, "90 - 320 km", "1.5 - 5.0 hrs", "NH-44 Expressway & Industrial Parks", "Coarse Yellow Feed Maize (2,500 MT/mo), High-Gelatinization Broken Rice, De-Oiled Groundnut Meal DOC"),
+    (50, "Ferrous & Non-Ferrous Foundries & Green Sand Casting Core Binders", "Coimbatore, Belagavi, Ballari, Gudur, Sholinghur & Chennai", 20, "80 - 460 km", "1.5 - 7.5 hrs", "Heavy Industrial Foundry Corridors", "Pre-Gelatinized Yellow Corn Flour Core Binder, Broken Rice Starch Dextrin, Pulverized Groundnut Shell Carbon Additive"),
+    (51, "MDF, Particle Board, Laminate & Plywood Resin Extenders", "Srikalahasti (Chittoor), Visakhapatnam, Gummidipoondi, Peenya & Dobbaspet", 20, "80 - 450 km", "1.5 - 7.0 hrs", "Timber & Engineered Panel Belts", "Ultra-Fine Broken Rice Flour Resin Extender (800 MT/mo), Native Yellow Maize Starch, Cold-Water Soluble Binders"),
+    (52, "Apex State Milk Federations & Cooperative Cattle Feed Compounders", "Rajankunte (BLR), Vadlamudi (Guntur), Dharwad, Lalapet & Erode", 20, "70 - 420 km", "1.2 - 6.5 hrs", "Interstate Cooperative Dairy Network", "Coarse Yellow Feed Maize (3,000 MT/mo), High-Protein Cottonseed Cake, De-Oiled Groundnut Meal DOC, Pulse Milling Chaff"),
+    (53, "Industrial Biomass Pelletizers & Thermal Power Co-Firing Plants", "Muddanur, Pamidi (18 km from Gooty), Tadipatri, Ballari & NTPC Kudgi", 20, "18 - 360 km", "25 min - 5.5 hrs", "Decarbonization Bio-Energy Arteries", "Groundnut Shells / Hulls (3,000 MT/mo, GCV 4,000 kcal/kg), Dry Cotton Stalks, Pulse Husk, Compressed 8mm Agro-Pellets"),
+    (54, "Mining Slurry Explosives & Technical Pyrotechnic Starch Consortia", "Singareni Coalfields, Sandur Iron Ore, Peddakandukuru & Sivakasi", 20, "90 - 480 km", "1.5 - 8.0 hrs", "Mining & Pyrotechnic Heavy Belts", "Technical-Grade Broken Rice Starch Protective Colloid, High-Viscosity Yellow Corn Starch, Combustible Green Pyrotechnic Dextrin")
 ]
 
 def main():
@@ -342,7 +348,13 @@ def main():
                 elif idx <= 1668: tier_num = 45
                 elif idx <= 1692: tier_num = 46
                 elif idx <= 1716: tier_num = 47
-                else: tier_num = 48
+                elif idx <= 1740: tier_num = 48
+                elif idx <= 1760: tier_num = 49
+                elif idx <= 1780: tier_num = 50
+                elif idx <= 1800: tier_num = 51
+                elif idx <= 1820: tier_num = 52
+                elif idx <= 1840: tier_num = 53
+                else: tier_num = 54
 
                 cursor.execute("""
                 INSERT INTO b2b_buyers (id, buyer_code, business_name, tier_number, category, town, region, key_crops_demanded, procurement_profile, address_landmark, contact_channel)

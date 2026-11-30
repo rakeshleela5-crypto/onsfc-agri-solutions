@@ -28,10 +28,10 @@ export const NetworkExplorer: React.FC = () => {
             <span>Audited Commercial Pipeline</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold font-serif text-white tracking-tight">
-            1,740 Verified Commercial Off-Takers
+            1,860 Verified Commercial Off-Takers
           </h2>
           <p className="text-slate-300 mt-3 text-base">
-            Exploring 48 strategic market tiers spanning automotive plants, heavy steel works, cement plant townships, thermal power stations, religious trusts, packaged batter giants, poultry compound feed mills, modern trade private labels, quick-commerce dark store hubs, grain bio-ethanol refineries, PM-POSHAN mega kitchens, corn wet-milling starch refineries, in-flight airline caterers, export ring-spinning mills, armed forces ASC depots, global biscuit food parks, mega coastal shrimp aquafeed plants, industrial paperboard fluting adhesive mills, and traditional Ayurvedic herbal medicine conglomerates across South India.
+            Exploring 54 strategic market tiers spanning automotive plants, heavy steel works, cement plant townships, thermal power stations, religious trusts, packaged batter giants, poultry compound feed mills, modern trade private labels, quick-commerce dark store hubs, grain bio-ethanol refineries, PM-POSHAN mega kitchens, corn wet-milling starch refineries, in-flight airline caterers, export ring-spinning mills, armed forces ASC depots, global biscuit food parks, mega coastal shrimp aquafeed plants, industrial paperboard fluting adhesive mills, traditional Ayurvedic medicine conglomerates, pet food extrusion giants, metallurgical foundries green-sand core binders, MDF particle board resin extenders, apex state dairy federations compound cattle feed mills, industrial biomass power co-firing pelletizers, and mining slurry explosives pyrotechnic starch consortia across South India.
           </p>
 
           {/* Search Input */}
