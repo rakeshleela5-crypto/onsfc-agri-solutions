@@ -9,13 +9,17 @@ and tags each lead into the 4 high-velocity commercial buyer groups.
 """
 
 import os
+import re
 import sqlite3
 import pandas as pd
 
 DATA_DIR = r"C:\Users\rakes\.gemini\antigravity\scratch\onsfc-agri-solutions\data"
 RAW_CSV = os.path.join(DATA_DIR, "onsfc_5000_live_gmaps_verified.csv")
 CALL_READY_CSV = os.path.join(DATA_DIR, "ONSFC_CallReady_Phone_Verified_Buyers.csv")
+MOBILE_ONLY_CSV = os.path.join(DATA_DIR, "ONSFC_Mobile_Only_Buyers.csv")
 DB_PATH = os.path.join(DATA_DIR, "onsfc_database.db")
+
+MOBILE_RE = re.compile(r"^(?:\+91[\s-]*)?(?:0)?([6-9]\d{4})\s(\d{5})$|^(?:\+91[\s-]*)?([6-9]\d{9})$")
 
 EXCLUDE_KEYWORDS = ["tomato", "vegetable", "fruit", "chicken center", "mutton", "fish market", "flower"]
 
@@ -76,6 +80,21 @@ def main():
     out_df.to_csv(CALL_READY_CSV, index=False, encoding="utf-8-sig")
     print(f"✓ Excluded {excluded} perishable/noise rows.")
     print(f"✓ Saved {len(out_df)} unique dry-commodity live leads ({phone_count} with phone numbers) -> {CALL_READY_CSV}")
+
+    # Export clean Mobile-Only WhatsApp/Telecalling CSV
+    def extract_mobile_10(raw):
+        s = str(raw or "").strip()
+        if MOBILE_RE.match(s):
+            return re.sub(r"\D", "", s)[-10:]
+        return ""
+
+    out_df["mobile_10_digit"] = out_df["phone"].apply(extract_mobile_10) if "phone" in out_df.columns else ""
+    mob_df = out_df[out_df["mobile_10_digit"].ne("")].copy()
+    mob_df["whatsapp_e164"] = "+91" + mob_df["mobile_10_digit"]
+    mob_cols = [c for c in ["whatsapp_e164", "mobile_10_digit", "phone", "onsfc_buyer_group", "title", "category", "address", "website", "emails", "review_rating", "review_count", "link"] if c in mob_df.columns]
+    mob_df[mob_cols].to_csv(MOBILE_ONLY_CSV, index=False, encoding="utf-8-sig")
+    uniq_mobs = mob_df["mobile_10_digit"].nunique()
+    print(f"✓ Exported {len(mob_df)} mobile-verified buyer rows ({uniq_mobs} unique 10-digit Indian mobiles) -> {MOBILE_ONLY_CSV}")
     print("\nBreakdown by Buyer Group:")
     print(out_df["onsfc_buyer_group"].value_counts().to_string())
 
