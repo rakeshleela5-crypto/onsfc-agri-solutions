@@ -802,5 +802,115 @@ export const MARKET_TIERS: MarketTier[] = [
     highway: "Chennai-Tiruppur Maritime & Textile Spine",
     dominantCommodities: "Vacuum-Packed Moisture-Controlled Aged Rice, Machine-Cleaned Cotton Bales (29-31mm), Unpolished Dals, Long-Voyage Maritime Dry Provisions",
     keyBuyers: ["Tiruppur Exporters Association (TEA) Mill Canteens", "KPR Mill Limited (Coimbatore Hostels & Spinning)", "Chennai Port & Ennore Ocean Vessel Ship-Chandlers", "Kattupalli & Krishnapatnam Deepwater Chandlers", "Sriperumbudur Hyundai & Foxconn Dormitories", "VIT Vellore & SRM Kattankulathur Hostels", "Erode Spice Grinders & Salem SAGOSERVE"]
+  },
+  {
+    tierNumber: 73,
+    name: "Wood-Pressed (Chekku) Oil Retail Franchises & Organic Cold-Pressed Oil Bottlers",
+    region: "Chennai (Standard Oil), Hyderabad (24 Mantra/Freedom), Bengaluru (Phalada), Anantapur & Kurnool",
+    buyerCount: 20,
+    distanceKm: "0 - 400 km",
+    transitHours: "Instant - 6.5 hrs",
+    highway: "Cold-Pressed & Organic D2C Pantry Belt",
+    dominantCommodities: "Wood-Pressed Virgin Groundnut Oil (<45°C Pressed), High-Oil Bold Groundnut Kernels (HPS), Unpolished Organic Millets & Pulses",
+    keyBuyers: ["Standard Cold Pressed Oil (Chennai Franchise HQ)", "24 Mantra Organic / Sresta Natural (Hyderabad)", "Phalada Pure & Sure (Jigani Bengaluru)", "Sri Sri Tattva (Kanakapura Rd)", "Kaleesuwari Gold Winner Refinery", "Gemini Freedom Oils", "Idhayam Group Mantra Oil (Virudhunagar)"]
+  },
+  {
+    tierNumber: 74,
+    name: "Heritage Mithai (Sweets) Empires, Namkeen Producers & Kalyana Mandapam Caterers",
+    region: "Kurnool (Pulla Reddy), Chennai (A2B/Saravana Bhavan), Hyderabad (Dadus), Bengaluru (Anand) & Tirupati",
+    buyerCount: 20,
+    distanceKm: "0 - 400 km",
+    transitHours: "Instant - 6.5 hrs",
+    highway: "Festive Confectionery & Banquet Arteries",
+    dominantCommodities: "Sortex Desi Bengal Gram Besan Grade (Mysore Pak & Boondi Laddu), Pure White Urad Dal Gota, 12-Month Aged Sona Masoori, Pure Groundnut Oil",
+    keyBuyers: ["G. Pulla Reddy Sweets (Kurnool HQ & Hyderabad)", "Adyar Ananda Bhavan A2B (Chennai & Hosur)", "Anand Sweets & Savouries (Bengaluru)", "Dadus Mithai Vatika (Hyderabad)", "Sri Krishna Sweets (Coimbatore & Chennai)", "Hotel Saravana Bhavan Mega Commissaries", "Tirupati Kalyana Mandapam Catering Guild"]
+  },
+  {
+    tierNumber: 75,
+    name: "Commercial Vermicelli (Semiya), Healthy Millet Pasta & Extruded Dry Noodle Giants",
+    region: "Hyderabad (Bambino), Dindigul (Anil/Naga), Bengaluru (MTR/SlurpFarm), Malur (ITC) & Chennai",
+    buyerCount: 20,
+    distanceKm: "0 - 450 km",
+    transitHours: "Instant - 7.5 hrs",
+    highway: "Millet Pasta & Vermicelli Extrusion Grid",
+    dominantCommodities: "High-Amylose Broken Rice Semiya Starch, Karnataka Ragi, Foxtail Millet Korra & Jowar Flour, Yellow Maize Extrusion Grits",
+    keyBuyers: ["Bambino Agro Industries (Bibinagar Hyderabad)", "Anil Foods / Anil Semiya (Dindigul)", "Naga Limited Extruded Foods (Dindigul)", "MTR Foods Vermicelli & Instant Sevai", "ITC Sunfeast Pasta Division (Malur Food Park)", "Wholsum Foods / SlurpFarm Millets", "Double Horse & Manna Health Foods"]
+  },
+  {
+    tierNumber: 76,
+    name: "Thoroughbred Stud Farms, Turf Racecourses, Zoological Parks & Sacred Gaushalas",
+    region: "Kunigal Stud Farm, Bengaluru Turf Club, Hyderabad Race Club, Tirupati SV Zoo & TTD SV Gosala",
+    buyerCount: 20,
+    distanceKm: "0 - 380 km",
+    transitHours: "Instant - 6.0 hrs",
+    highway: "Equine Breeding & Wildlife Nutrition Axis",
+    dominantCommodities: "Mycotoxin-Free Whole Desi Bengal Gram (Chana), Yellow Maize, Groundnut DOC 50% Protein, Cottonseed Cake & Pulse Chaff Fiber",
+    keyBuyers: ["Kunigal Stud Farm (Oldest Stud Farm in India)", "Bangalore Turf Club (Race Course Rd)", "Hyderabad Race Club (Malakpet Stables)", "Madras Race Club (Guindy)", "Sri Venkateswara Zoological Park & TTD SV Gosala (Tirupati)", "Bannerghatta Biological Park (Bengaluru)", "Nehru Zoo (HYD) & Vandalur Zoo (Chennai)"]
+  },
+  {
+    tierNumber: 77,
+    name: "Dry-Mix Construction Mortars, Tile Adhesives & AAC Block Starch Ethers",
+    region: "Sriperumbudur (Weber), Hyderabad (MYK Laticrete/Birla Aerocon), Bengaluru (Fosroc) & Tadipatri",
+    buyerCount: 20,
+    distanceKm: "0 - 400 km",
+    transitHours: "Instant - 6.5 hrs",
+    highway: "Construction Chemicals & AAC Block Grid",
+    dominantCommodities: "Pre-Gelatinized Modified Corn & Broken Rice Starch Ethers (Anti-Sag Water Retention), Reactive Rice Husk Ash Micro-Silica (<10 Micron)",
+    keyBuyers: ["Saint-Gobain Weber India (Sriperumbudur)", "MYK LATICRETE India (Patancheru Hyderabad)", "Pidilite Industries Roff & Dr. Fixit", "UltraTech Building Products Dry-Mix (Tadipatri)", "HIL Limited Birla Aerocon AAC Blocks", "Fosroc Chemicals India (Devanahalli)", "Ardex Endura, Sika India & JK Wall Putty"]
+  },
+  {
+    tierNumber: 78,
+    name: "Export Telugu/Tamil Pickle Oil, Podi & Ethnic Condiment Manufacturers",
+    region: "Hyderabad (Priya/Vellanki), Chennai (Grand Sweets/Aachi), Bengaluru (Maiyas), Guntur & Kurnool",
+    buyerCount: 20,
+    distanceKm: "0 - 400 km",
+    transitHours: "Instant - 6.5 hrs",
+    highway: "Global Ethnic Condiments Export Corridor",
+    dominantCommodities: "100% Pure Cold-Pressed Groundnut Oil (Natural Pickle Preservative), Sun-Dried Guntur Teja & Byadgi Chillies, Sortex Urad/Chana Podi Dals",
+    keyBuyers: ["Priya Foods Ushodaya Enterprises (Hyderabad & Vijayawada)", "Telugu Foods (IDA Nacharam)", "Grand Sweets & Snacks (Adyar Podi Empire)", "Maiyas Beverages & Foods (Jigani)", "Swagruha & Vasireddy Foods (Guntur)", "Aachi Masala Pickles & Podis", "777 Foods Madurai & Ballari Shenga Podi"]
+  },
+  {
+    tierNumber: 79,
+    name: "Silk & Fine Handloom Weaver Warp Sizing Cooperatives (Natural Rice Kanji Starch)",
+    region: "Dharmavaram (85 km), Yemmiganur, Gadwal, Pochampally, Kanchipuram (TN), Arni & Salem",
+    buyerCount: 20,
+    distanceKm: "0 - 420 km",
+    transitHours: "Instant - 7.0 hrs",
+    highway: "Heritage Silk & Cotton Handloom Corridors",
+    dominantCommodities: "High-Gelatinization Idli Broken Rice Kanji Sizing Flour, Yellow Corn Warp Sizing Starch, Wood-Pressed Groundnut Oil Yarn Polish",
+    keyBuyers: ["Dharmavaram Handloom Silk Weavers Union (85 km)", "Yemmiganur Handloom Weavers Society (Kurnool)", "Gadwal Zari Cotton-Silk Consortium", "Pochampally Ikat Handloom Park", "Kanchipuram Arignar Anna Silk Societies", "Arni Silk Handloom Guild", "Co-optex (TN) & APCO (AP) Loom Depots"]
+  },
+  {
+    tierNumber: 80,
+    name: "Peanut Butter Export Co-Packers & Commercial Chikki (Peanut Brittle) Hubs",
+    region: "Kovilpatti (GI Chikki), Kadiri, Ananthapuramu, Bengaluru (Pintola/Yoga Bar) & Hyderabad (Sundrop)",
+    buyerCount: 20,
+    distanceKm: "0 - 480 km",
+    transitHours: "Instant - 8.0 hrs",
+    highway: "Protein Nut-Butter & Peanut Brittle Belt",
+    dominantCommodities: "Optical-Sorted Blanched Bold Groundnut Splits (<2 ppb Aflatoxin Tested), Jumbo Roasted Groundnut Kernels, Wood-Pressed Oil Stabilizer",
+    keyBuyers: ["Kovilpatti Traditional Kadalai Mittai (GI Chikki) Guild", "Bengaluru Peanut Butter Co-Packers (Peenya/Attibele)", "Ananthapuramu & Kadiri Groundnut Blanching Hub", "Yoga Bar & True Elements (Jigani)", "Sundrop Agro Tech Foods (Hyderabad)", "Happilo International (Yeshwanthpur)", "Challakere Groundnut Blanching Hub"]
+  },
+  {
+    tierNumber: 81,
+    name: "Quarry, Slab Polishing, Granite Gang-Saw Slurry Thickeners & Mess Consortia",
+    region: "Bethamcherla (55 km), Tadipatri (50 km), Dhone (25 km), Chimakurthy, Krishnagiri & Jigani",
+    buyerCount: 20,
+    distanceKm: "0 - 380 km",
+    transitHours: "Instant - 6.0 hrs",
+    highway: "Stone Slab, Lime Kiln & Granite Belt",
+    dominantCommodities: "De-Oiled Corn/Broken Rice Starch Slurry Flocculants, Rice Husk Ash Epoxy Resin Stone Filler, Groundnut Hulls Kiln Fuel & Mess Staples",
+    keyBuyers: ["Bethamcherla Black Stone Slab & Kiln Consortium (55 km)", "Tadipatri Stone Slab Factories (50 km)", "Chimakurthy Black Galaxy Granite Consortium", "Krishnagiri & Bargur Export Granite Hub", "Jigani Granite Processing Zone (Bengaluru)", "Ilkal Red Granite & Ballari Crushers", "Pokarna Engineered Quartz & Granite (Hyderabad)"]
+  },
+  {
+    tierNumber: 82,
+    name: "Commercial Mushroom Spawn Media & Biotech Nursery Substrate Blenders",
+    region: "Bengaluru (Hessarghatta), Hyderabad (Moinabad), Coimbatore, Kadiyam, Hosur & Adoni (55 km)",
+    buyerCount: 20,
+    distanceKm: "0 - 420 km",
+    transitHours: "Instant - 7.0 hrs",
+    highway: "Agro-Mycology Spawn & Floriculture Grid",
+    dominantCommodities: "Autoclave-Grade Whole Jowar & Bajra Mother-Spawn Grains, Cottonseed Hulls & Groundnut Shell Substrate, Groundnut DOC Nitrogen Booster",
+    keyBuyers: ["IIHR & Hessarghatta Mushroom Park (Bengaluru)", "Moinabad Button Mushroom Mega Tunnels (Hyderabad)", "Coimbatore & Pollachi Mushroom Spawn Co-ops", "Kadiyam Mega Commercial Nursery Compounders", "Ugaoo / TrustBasket Soil Media (Hoskote)", "Hosur Export Floriculture Polyhouses", "Adoni Cottonseed Hull Mushroom Compost Guild (55 km)"]
   }
 ];

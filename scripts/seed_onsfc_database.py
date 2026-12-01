@@ -22,7 +22,7 @@ import datetime
 DATA_DIR = r"C:\Users\rakes\.gemini\antigravity\scratch\onsfc-agri-solutions\data"
 DB_PATH = os.path.join(DATA_DIR, "onsfc_database.db")
 SQL_DUMP_PATH = os.path.join(DATA_DIR, "onsfc_supabase_seed.sql")
-BUYERS_CSV = os.path.join(DATA_DIR, "ONSFC_Master_Consolidated_2240_B2B_Buyers.csv")
+BUYERS_CSV = os.path.join(DATA_DIR, "ONSFC_Master_Consolidated_2440_B2B_Buyers.csv")
 
 VILLAGES_DATA = [
     (1, "Gooty Rural", "గుత్తి రూరల్", 0.0, 340, "Red Sandy Loam & Black Cotton", "Sona Masoori Paddy, Groundnut, Toor Dal", "ONSFC Central Hub, NH-44"),
@@ -138,7 +138,17 @@ TIERS_DATA = [
     (69, "Heavy Steel Industrial Canteens, Sponge Iron & Mandakki Roasting Clusters", "Ballari (85 km - JSW Steel & Cowl Bazaar), Guntakal Railway HQ (20 km) & Ananthapuramu", 20, "0 - 100 km", "Instant - 1.5 hrs", "NH-67 / NH-44 Steel, Mining & Railway Corridor", "Aged Sona Masoori Rice, High-Expansion Broken Rice & Paddy (Mandakki), Desi Bengal Gram Whole (Ballari Putnalu), Unpolished Toor Dal"),
     (70, "Certified Hybrid Seed Processing, Crop Conditioning & Foundation Centers", "Nandyala Seed Capital (78 km), Kurnool, Kadiri, Patancheru (ICRISAT) & Gooty Hub", 20, "0 - 300 km", "Instant - 4.5 hrs", "NH-40 Rayalaseema Certified Seed Artery", "Foundation Seed Cotton Kapas, Bold Groundnut Pods (K-6/Kadiri Lepakshi), Yellow Maize Foundation Seeds, Dry Red Chilli Seed Pods"),
     (71, "Corporate IT Park Centralized Commissaries & Cloud Kitchen Consortia", "Bengaluru (Manyata, Ecospace, E-City) & Hyderabad (HITEC, Genome Valley)", 20, "280 - 310 km", "4.5 hrs Express", "NH-44 Dual Mega-Metro Tech & Pharma Trunk", "Aged Sona Masoori Rice, Low-GI RNR 15048, Pharmaceutical Excipient Maize Starch, Grain Spirits Fermentation Maize & Broken Rice"),
-    (72, "Export Textile Workforce Canteens & Ocean-Going Port Ship-Chandlers", "Tiruppur, Coimbatore, Chennai Port, Ennore Port, Hosur, Sriperumbudur & Vellore", 20, "250 - 450 km", "4.5 - 7.5 hrs", "Chennai-Tiruppur Maritime & Textile Spine", "Vacuum-Packed Moisture-Controlled Aged Rice, Machine-Cleaned Cotton Bales (29-31mm), Unpolished Dals, Long-Voyage Maritime Dry Provisions")
+    (72, "Export Textile Workforce Canteens & Ocean-Going Port Ship-Chandlers", "Tiruppur, Coimbatore, Chennai Port, Ennore Port, Hosur, Sriperumbudur & Vellore", 20, "250 - 450 km", "4.5 - 7.5 hrs", "Chennai-Tiruppur Maritime & Textile Spine", "Vacuum-Packed Moisture-Controlled Aged Rice, Machine-Cleaned Cotton Bales (29-31mm), Unpolished Dals, Long-Voyage Maritime Dry Provisions"),
+    (73, "Wood-Pressed (Chekku) Oil Retail Franchises & Organic Cold-Pressed Oil Bottlers", "Chennai (Standard Oil), Hyderabad (24 Mantra/Freedom), Bengaluru (Phalada), Anantapur & Kurnool", 20, "0 - 400 km", "Instant - 6.5 hrs", "Cold-Pressed & Organic D2C Pantry Belt", "Wood-Pressed Virgin Groundnut Oil (<45°C Pressed), High-Oil Bold Groundnut Kernels (HPS), Unpolished Organic Millets & Pulses"),
+    (74, "Heritage Mithai (Sweets) Empires, Namkeen Producers & Kalyana Mandapam Caterers", "Kurnool (Pulla Reddy), Chennai (A2B/Saravana Bhavan), Hyderabad (Dadus), Bengaluru (Anand) & Tirupati", 20, "0 - 400 km", "Instant - 6.5 hrs", "Festive Confectionery & Banquet Arteries", "Sortex Desi Bengal Gram Besan Grade (Mysore Pak & Boondi Laddu), Pure White Urad Dal Gota, 12-Month Aged Sona Masoori, Pure Groundnut Oil"),
+    (75, "Commercial Vermicelli (Semiya), Healthy Millet Pasta & Extruded Dry Noodle Giants", "Hyderabad (Bambino), Dindigul (Anil/Naga), Bengaluru (MTR/SlurpFarm), Malur (ITC) & Chennai", 20, "0 - 450 km", "Instant - 7.5 hrs", "Millet Pasta & Vermicelli Extrusion Grid", "High-Amylose Broken Rice Semiya Starch, Karnataka Ragi, Foxtail Millet Korra & Jowar Flour, Yellow Maize Extrusion Grits"),
+    (76, "Thoroughbred Stud Farms, Turf Racecourses, Zoological Parks & Sacred Gaushalas", "Kunigal Stud Farm, Bengaluru Turf Club, Hyderabad Race Club, Tirupati SV Zoo & TTD SV Gosala", 20, "0 - 380 km", "Instant - 6.0 hrs", "Equine Breeding & Wildlife Nutrition Axis", "Mycotoxin-Free Whole Desi Bengal Gram (Chana), Yellow Maize, Groundnut DOC 50% Protein, Cottonseed Cake & Pulse Chaff Fiber"),
+    (77, "Dry-Mix Construction Mortars, Tile Adhesives & AAC Block Starch Ethers", "Sriperumbudur (Weber), Hyderabad (MYK Laticrete/Birla Aerocon), Bengaluru (Fosroc) & Tadipatri", 20, "0 - 400 km", "Instant - 6.5 hrs", "Construction Chemicals & AAC Block Grid", "Pre-Gelatinized Modified Corn & Broken Rice Starch Ethers (Anti-Sag Water Retention), Reactive Rice Husk Ash Micro-Silica (<10 Micron)"),
+    (78, "Export Telugu/Tamil Pickle Oil, Podi & Ethnic Condiment Manufacturers", "Hyderabad (Priya/Vellanki), Chennai (Grand Sweets/Aachi), Bengaluru (Maiyas), Guntur & Kurnool", 20, "0 - 400 km", "Instant - 6.5 hrs", "Global Ethnic Condiments Export Corridor", "100% Pure Cold-Pressed Groundnut Oil (Natural Pickle Preservative), Sun-Dried Guntur Teja & Byadgi Chillies, Sortex Urad/Chana Podi Dals"),
+    (79, "Silk & Fine Handloom Weaver Warp Sizing Cooperatives (Natural Rice Kanji Starch)", "Dharmavaram (85 km), Yemmiganur, Gadwal, Pochampally, Kanchipuram (TN), Arni & Salem", 20, "0 - 420 km", "Instant - 7.0 hrs", "Heritage Silk & Cotton Handloom Corridors", "High-Gelatinization Idli Broken Rice Kanji Sizing Flour, Yellow Corn Warp Sizing Starch, Wood-Pressed Groundnut Oil Yarn Polish"),
+    (80, "Peanut Butter Export Co-Packers & Commercial Chikki (Peanut Brittle) Hubs", "Kovilpatti (GI Chikki), Kadiri, Ananthapuramu, Bengaluru (Pintola/Yoga Bar) & Hyderabad (Sundrop)", 20, "0 - 480 km", "Instant - 8.0 hrs", "Protein Nut-Butter & Peanut Brittle Belt", "Optical-Sorted Blanched Bold Groundnut Splits (<2 ppb Aflatoxin Tested), Jumbo Roasted Groundnut Kernels, Wood-Pressed Oil Stabilizer"),
+    (81, "Quarry, Slab Polishing, Granite Gang-Saw Slurry Thickeners & Mess Consortia", "Bethamcherla (55 km), Tadipatri (50 km), Dhone (25 km), Chimakurthy, Krishnagiri & Jigani", 20, "0 - 380 km", "Instant - 6.0 hrs", "Stone Slab, Lime Kiln & Granite Belt", "De-Oiled Corn/Broken Rice Starch Slurry Flocculants, Rice Husk Ash Epoxy Resin Stone Filler, Groundnut Hulls Kiln Fuel & Mess Staples"),
+    (82, "Commercial Mushroom Spawn Media & Biotech Nursery Substrate Blenders", "Bengaluru (Hessarghatta), Hyderabad (Moinabad), Coimbatore, Kadiyam, Hosur & Adoni (55 km)", 20, "0 - 420 km", "Instant - 7.0 hrs", "Agro-Mycology Spawn & Floriculture Grid", "Autoclave-Grade Whole Jowar & Bajra Mother-Spawn Grains, Cottonseed Hulls & Groundnut Shell Substrate, Groundnut DOC Nitrogen Booster")
 ]
 
 def main():
@@ -390,7 +400,17 @@ def main():
                 elif idx <= 2180: tier_num = 69
                 elif idx <= 2200: tier_num = 70
                 elif idx <= 2220: tier_num = 71
-                else: tier_num = 72
+                elif idx <= 2240: tier_num = 72
+                elif idx <= 2260: tier_num = 73
+                elif idx <= 2280: tier_num = 74
+                elif idx <= 2300: tier_num = 75
+                elif idx <= 2320: tier_num = 76
+                elif idx <= 2340: tier_num = 77
+                elif idx <= 2360: tier_num = 78
+                elif idx <= 2380: tier_num = 79
+                elif idx <= 2400: tier_num = 80
+                elif idx <= 2420: tier_num = 81
+                else: tier_num = 82
 
                 cursor.execute("""
                 INSERT INTO b2b_buyers (id, buyer_code, business_name, tier_number, category, town, region, key_crops_demanded, procurement_profile, address_landmark, contact_channel)
