@@ -22,7 +22,7 @@ import datetime
 DATA_DIR = r"C:\Users\rakes\.gemini\antigravity\scratch\onsfc-agri-solutions\data"
 DB_PATH = os.path.join(DATA_DIR, "onsfc_database.db")
 SQL_DUMP_PATH = os.path.join(DATA_DIR, "onsfc_supabase_seed.sql")
-BUYERS_CSV = os.path.join(DATA_DIR, "ONSFC_Master_Consolidated_2560_B2B_Buyers.csv")
+BUYERS_CSV = os.path.join(DATA_DIR, "ONSFC_Master_Consolidated_2680_B2B_Buyers.csv")
 
 VILLAGES_DATA = [
     (1, "Gooty Rural", "గుత్తి రూరల్", 0.0, 340, "Red Sandy Loam & Black Cotton", "Sona Masoori Paddy, Groundnut, Toor Dal", "ONSFC Central Hub, NH-44"),
@@ -154,7 +154,13 @@ TIERS_DATA = [
     (85, "Millet Breakfast Cereals, Ragi Malt & Instant Nutri-Porridge Health Giants", "Bengaluru (Tata Soulfull), Malur (Aashirvaad), Ananthapuramu, Kurnool, Hyderabad (IIMR) & Chennai", 20, "0 - 420 km", "Instant - 7.0 hrs", "Clean-Label Ancient Millet Cereal Grid", "Karnataka Ragi Finger Millet, Foxtail Millet Korra, Jowar & Bajra Flakes, Broken Rice Puffs & Sprouted Health Malts"),
     (86, "Automotive Disc Brake Pads, Clutch Facings & Asbestos-Free Friction Material Plants", "Chennai (Brakes India, Rane, Sundaram), Madurai, Hyderabad (Rane), Hosur & Tadipatri", 20, "0 - 420 km", "Instant - 7.0 hrs", "Automotive & Railway NAO Friction Corridor", "Micronized Rice Husk Ash Amorphous Silica (90% SiO2 Friction Modifier), Pulverized Groundnut Shell Bio-Filler 200-Mesh, Cotton Cords"),
     (87, "Pharma API Activated Carbon & Gold-Mining Carbon-in-Leach (CIL) Decolorizing Reactors", "Hutti Gold Mines (Ballari Belt), Jonnagiri Gold (18 km), Hyderabad Pharma API, Coimbatore & Tuticorin", 20, "0 - 480 km", "Instant - 8.0 hrs", "Gold Metallurgy & Pharma Purification Axis", "High-Hardness Dense Groundnut Shells & Biochar Precursors (1,000+ mg/g Iodine Number), Corn Cob Pyrolysis Carbon, RHA Reductant"),
-    (88, "WDRA Collateral Silo Banks, NCDEX Arbitrage Houses & Agri-Fintech Procurement Giants", "Guntakal CWC Rail-Head (20 km), Kurnool, Nandyala, Adoni, Ananthapuramu, Ballari & Tirupati", 20, "0 - 380 km", "Instant - 6.0 hrs", "Institutional Silo & Peak Off-Season Arbitrage Grid", "e-NWR Collateralized Graded Dry Staples (Aged Sona Masoori, Toor Dal, Bengal Gram, Bold Groundnuts, Guntur Teja Chillies, Cotton)")
+    (88, "WDRA Collateral Silo Banks, NCDEX Arbitrage Houses & Agri-Fintech Procurement Giants", "Guntakal CWC Rail-Head (20 km), Kurnool, Nandyala, Adoni, Ananthapuramu, Ballari & Tirupati", 20, "0 - 380 km", "Instant - 6.0 hrs", "Institutional Silo & Peak Off-Season Arbitrage Grid", "e-NWR Collateralized Graded Dry Staples (Aged Sona Masoori, Toor Dal, Bengal Gram, Bold Groundnuts, Guntur Teja Chillies, Cotton)"),
+    (89, "Natural Cosmetics, Herbal Ubtan, Bath Oils & Ayurvedic Soap Makers", "Hindupur (Wipro Santoor), Bengaluru (Himalaya), Chennai (Medimix/CavinKare), Puducherry & Tirupati", 20, "0 - 420 km", "Instant - 7.0 hrs", "Botanical Skincare & Personal Care Corridor", "Wood-Pressed Virgin Groundnut Oil Soap Emollient, 300-Mesh Chana/Urad Nalangu Maavu Ubtan Powder, Talc-Free USP Corn/Rice Starch"),
+    (90, "Aerospace/CNC Soft Abrasive Blast Grit & Precision Hardware Polishing Media", "Bengaluru (HAL/Peenya), Chennai (Ennore Shipyards/Padi), Coimbatore, Hosur & Guntakal", 20, "0 - 400 km", "Instant - 6.5 hrs", "Aviation & Precision Machining Finishing Belt", "Calibrated 12/20/40/60 Mesh Groundnut Shell Soft Abrasive Blast Grit, Densified Corn Cob Vibratory Mirror-Tumbling Media"),
+    (91, "Space (ISRO), Nuclear, Defense & Ordnance Factory Township Consumer Co-op Messes", "Kadapa (UCIL Tummalapalle), Sriharikota (ISRO), Avadi (HVF Chennai), Medak (OFM), HAL (BLR) & Trichy", 20, "0 - 480 km", "Instant - 8.0 hrs", "Strategic National Defence & Space Townships", "FSSAI/NABL-Certified Aged Sona Masoori Rice, Low-GI RNR 15048, Sortex Unpolished Pulses & Pure Groundnut Oil on Annual Co-op Tenders"),
+    (92, "Multiplex Cinema Popping Corn, Tortilla Chips & Nacho Masa Harina Extruders", "Hyderabad (AMB/PVR/Asian), Bengaluru, Chennai (Sathyam), Sri City (Doritos) & Malur (Bingo)", 20, "0 - 400 km", "Instant - 6.5 hrs", "Multiplex F&B & Tortilla Extrusion Corridors", "Moisture-Calibrated Popping Yellow Maize (13.5%), De-Germinated Masa Harina Tortilla Cornmeal, Neutral Pure Groundnut Oil & Chillies"),
+    (93, "Cotton-Rag Archival Paper, Currency Cellulose & Security Starch Sizing", "Mysuru (RBI Note Press), Hyderabad (Security Press), Puducherry (AuroPaper), Adoni (55 km) & TNPL", 20, "0 - 420 km", "Instant - 7.0 hrs", "Sovereign Banknote & Archival Paper Axis", "100% Pure Delinted First-Cut Cotton Linters & Comber Noil Alpha-Cellulose, Cationic & Oxidized Yellow Corn Surface Sizing Starch"),
+    (94, "Ornamental Aquarium Koi Feeds & Exotic Avian Birdseed Breeders (Korra Exports)", "Chennai (Kolathur Hub), Bengaluru (Hebbal/Chickpet), Hyderabad (Begum Bazaar), Anantapur & Coimbatore", 20, "0 - 400 km", "Instant - 6.5 hrs", "Aquarium & Exotic Avian Pet Nutrition Grid", "Zero-Dust Golden Foxtail Millet Korra Whole Seed (Setaria italica), Floating Rice-Starch/Groundnut DOC Koi Pellets & Byadgi Pigment")
 ]
 
 def main():
@@ -422,7 +428,13 @@ def main():
                 elif idx <= 2500: tier_num = 85
                 elif idx <= 2520: tier_num = 86
                 elif idx <= 2540: tier_num = 87
-                else: tier_num = 88
+                elif idx <= 2560: tier_num = 88
+                elif idx <= 2580: tier_num = 89
+                elif idx <= 2600: tier_num = 90
+                elif idx <= 2620: tier_num = 91
+                elif idx <= 2640: tier_num = 92
+                elif idx <= 2660: tier_num = 93
+                else: tier_num = 94
 
                 cursor.execute("""
                 INSERT INTO b2b_buyers (id, buyer_code, business_name, tier_number, category, town, region, key_crops_demanded, procurement_profile, address_landmark, contact_channel)

@@ -978,5 +978,71 @@ export const MARKET_TIERS: MarketTier[] = [
     highway: "Institutional Silo & Peak Off-Season Arbitrage Grid",
     dominantCommodities: "e-NWR Collateralized Graded Dry Staples (Aged Sona Masoori, Toor Dal, Bengal Gram, Bold Groundnuts, Guntur Teja Chillies, Cotton)",
     keyBuyers: ["CWC Guntakal Mega Rail-Siding Godown (20 km)", "Arya.ag Agri-Fintech Smart Silos (Rayalaseema)", "NCML Collateral Silos (Ballari, Kurnool & Adoni)", "Origo Commodities & StarAgri Warehousing (Nandyala)", "WayCool Foods / Jumbotail & Udaan B2B Exchanges", "NAFED & AP MARKFED Institutional Buffer Stocks", "ONSFC Gooty WDRA Silos & Off-Season Arbitrage Vault"]
+  },
+  {
+    tierNumber: 89,
+    name: "Natural Cosmetics, Herbal Ubtan, Bath Oils & Ayurvedic Soap Makers",
+    region: "Hindupur (Wipro Santoor), Bengaluru (Himalaya), Chennai (Medimix/CavinKare), Puducherry & Tirupati",
+    buyerCount: 20,
+    distanceKm: "0 - 420 km",
+    transitHours: "Instant - 7.0 hrs",
+    highway: "Botanical Skincare & Personal Care Corridor",
+    dominantCommodities: "Wood-Pressed Virgin Groundnut Oil Soap Emollient, 300-Mesh Chana/Urad Nalangu Maavu Ubtan Powder, Talc-Free USP Corn/Rice Starch",
+    keyBuyers: ["Wipro Consumer Care (Hindupur Santoor Soap Plant)", "Himalaya Wellness Company (Makali Bengaluru)", "Cholayil Medimix (Chennai & Sri City)", "CavinKare Meera Nalangu Maavu (Chennai/Erode)", "Auroville Maroma Botanical Soaps (Puducherry)", "Mamaearth / Honasa Co-Packers (Bommasandra)", "KS&DL Mysore Sandalwood Soap Factory"]
+  },
+  {
+    tierNumber: 90,
+    name: "Aerospace/CNC Soft Abrasive Blast Grit & Precision Hardware Polishing Media",
+    region: "Bengaluru (HAL/Peenya), Chennai (Ennore Shipyards/Padi), Coimbatore, Hosur & Guntakal",
+    buyerCount: 20,
+    distanceKm: "0 - 400 km",
+    transitHours: "Instant - 6.5 hrs",
+    highway: "Aviation & Precision Machining Finishing Belt",
+    dominantCommodities: "Calibrated 12/20/40/60 Mesh Groundnut Shell Soft Abrasive Blast Grit, Densified Corn Cob Vibratory Mirror-Tumbling Media",
+    keyBuyers: ["HAL (Hindustan Aeronautics) Engine Blasting Shop", "Peenya Aerospace & CNC Tumbling Guild (300+ Shops)", "L&T Shipbuilding Ennore & Kattupalli Dry-Docks", "Coimbatore CNC Pump & Brass Polishing Media Guild", "Tata Advanced Systems / Aequs Aerospace SEZ", "Titan Watch-Case & TVS Hosur Polishers", "Kumbakonam Heritage Brass Mirror Polishing Guild"]
+  },
+  {
+    tierNumber: 91,
+    name: "Space (ISRO), Nuclear, Defense & Ordnance Factory Township Consumer Co-op Messes",
+    region: "Kadapa (UCIL Tummalapalle), Sriharikota (ISRO), Avadi (HVF Chennai), Medak (OFM), HAL (BLR) & Trichy",
+    buyerCount: 20,
+    distanceKm: "0 - 480 km",
+    transitHours: "Instant - 8.0 hrs",
+    highway: "Strategic National Defence & Space Townships",
+    dominantCommodities: "FSSAI/NABL-Certified Aged Sona Masoori Rice, Low-GI RNR 15048, Sortex Unpolished Pulses & Pure Groundnut Oil on Annual Co-op Tenders",
+    keyBuyers: ["UCIL Tummalapalle Uranium Project Township (Kadapa)", "ISRO SDSC SHAR Space Township (Sriharikota/Tirupati)", "Heavy Vehicles Factory HVF Tank Colony (Avadi)", "MAPS / IGCAR Kalpakkam Nuclear Township (ECR)", "Ordnance Factory Medak Township (Yeddumailaram)", "DRDO Missile Complex Kanchanbagh & HAL Messes", "Kudankulam Nuclear Anuvijay Township & OFT Trichy"]
+  },
+  {
+    tierNumber: 92,
+    name: "Multiplex Cinema Popping Corn, Tortilla Chips & Nacho Masa Harina Extruders",
+    region: "Hyderabad (AMB/PVR/Asian), Bengaluru, Chennai (Sathyam), Sri City (Doritos) & Malur (Bingo)",
+    buyerCount: 20,
+    distanceKm: "0 - 400 km",
+    transitHours: "Instant - 6.5 hrs",
+    highway: "Multiplex F&B & Tortilla Extrusion Corridors",
+    dominantCommodities: "Moisture-Calibrated Popping Yellow Maize (13.5%), De-Germinated Masa Harina Tortilla Cornmeal, Neutral Pure Groundnut Oil & Chillies",
+    keyBuyers: ["PVR INOX Multiplex Commissaries (BLR/HYD/CHN)", "Asian Cinemas, AMB & Prasad's IMAX (Hyderabad)", "PepsiCo Doritos & Kurkure Masa Line (Sri City)", "Makino & Cornitos South Nacho Factories", "ITC Bingo! Mad Angles Extruders (Malur)", "Yellow Diamond Prataap Snacks (Bengaluru)", "4700BC Gourmet Popcorn & Wonderla Concessions"]
+  },
+  {
+    tierNumber: 93,
+    name: "Cotton-Rag Archival Paper, Currency Cellulose & Security Starch Sizing",
+    region: "Mysuru (RBI Note Press), Hyderabad (Security Press), Puducherry (AuroPaper), Adoni (55 km) & TNPL",
+    buyerCount: 20,
+    distanceKm: "0 - 420 km",
+    transitHours: "Instant - 7.0 hrs",
+    highway: "Sovereign Banknote & Archival Paper Axis",
+    dominantCommodities: "100% Pure Delinted First-Cut Cotton Linters & Comber Noil Alpha-Cellulose, Cationic & Oxidized Yellow Corn Surface Sizing Starch",
+    keyBuyers: ["BRBNMPL Reserve Bank Note Press & Mill (Mysuru)", "SPMCIL Security Printing Press (Saifabad HYD)", "Sri Aurobindo Handmade Cotton Paper (Puducherry)", "ITC PSPD Specialty Boards (Bhadrachalam/HYD)", "TNPL Karur & Seshasayee Erode Security Papers", "Adoni First-Cut Cotton Linter Cellulose (55 km)", "TTD Press Archival Bookbinding & Sivakasi Printers"]
+  },
+  {
+    tierNumber: 94,
+    name: "Ornamental Aquarium Koi Feeds & Exotic Avian Birdseed Breeders (Korra Exports)",
+    region: "Chennai (Kolathur Hub), Bengaluru (Hebbal/Chickpet), Hyderabad (Begum Bazaar), Anantapur & Coimbatore",
+    buyerCount: 20,
+    distanceKm: "0 - 400 km",
+    transitHours: "Instant - 6.5 hrs",
+    highway: "Aquarium & Exotic Avian Pet Nutrition Grid",
+    dominantCommodities: "Zero-Dust Golden Foxtail Millet Korra Whole Seed (Setaria italica), Floating Rice-Starch/Groundnut DOC Koi Pellets & Byadgi Pigment",
+    keyBuyers: ["Kolathur Ornamental Koi & Fish Hatcheries (Chennai)", "Kolathur Exotic Birdseed & Korra Wholesalers", "Ananthapuramu & Gooty Dryland Korra Exporters", "Bengaluru Hebbal Avian & Racing Pigeon Guild", "Hyderabad Begum Bazaar Pet/Aqua Feed Hub", "Taiyo Pluss Aquarium Fish Food Co-Packers (Chennai)", "Petslife / Boltz & Heads Up For Tails Fulfillment"]
   }
 ];
