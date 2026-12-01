@@ -1165,5 +1165,115 @@ export const MARKET_TIERS: MarketTier[] = [
     highway: "Marine Anti-Fouling & Cable Bio-Repellent Belt",
     dominantCommodities: "High-SHU Guntur Teja Capsaicin Oleoresin Extract (Ship Barnacle & Cable Rodent Repellent), Micronized White RHA Paint Matte Silica",
     keyBuyers: ["AkzoNobel Marine Coatings (Hoskote Bengaluru)", "Asian Paints PPG Marine Coatings (Sriperumbudur)", "Jotun & Hempel Ennore Harbour Anti-Fouling Depots", "Coromandel International & T. Stanes Bio-Pesticides", "EV & Optical-Fiber Chilli Rodent-Proof Cable Makers", "Kansai Nerolac & Berger Paints (Hindupur, Anantapur)", "Sterlite Telecom Anti-Termite Sheath Compounders"]
+  },
+  {
+    tierNumber: 106,
+    name: "Ring 1A Anantapur Feeder Mandis: Tadipatri, Rayadurgam, Dharmavaram, Uravakonda & Kalyandurg",
+    region: "Tadipatri (50 km), Rayadurgam (68 km), Dharmavaram (85 km), Uravakonda (42 km) & Kalyandurg (88 km)",
+    buyerCount: 20,
+    distanceKm: "35 - 95 km",
+    transitHours: "1.0 - 2.0 hrs",
+    highway: "Immediate Rayalaseema Cement, Silk & Apparel Feeder Ring",
+    dominantCommodities: "Bold Groundnut Pods & Kernels, Aged Sona Masoori Rice, Sortex Toor Dal, Corn Sizing Starch, Rice Husk Biomass",
+    keyBuyers: ["Tadipatri APMC Wholesale Grain & Groundnut Merchants Association", "Tadipatri Sri Lakshmi Venkateswara Dal & Modern Rice Millers Guild", "Rayadurgam APMC Grain Wholesale, Kirana & Sizing Hub", "Rayadurgam Denim & Jeans Garment Factory Worker Canteens", "Dharmavaram Sri Lakshmi Narasimha Wholesale Rice & Silk Colony Mandis", "Uravakonda & Kalyandurg Dryland Groundnut & Millet Mandis"]
+  },
+  {
+    tierNumber: 107,
+    name: "Ring 1B Anantapur NH-44 Border Belt: Kadiri, Hindupur, Penukonda, Madakasira & Guntakal",
+    region: "Kadiri (120 km), Hindupur (135 km), Penukonda Kia Belt (105 km), Madakasira (145 km), Pamidi (24 km) & Guntakal (28 km)",
+    buyerCount: 20,
+    distanceKm: "24 - 145 km",
+    transitHours: "0.5 - 2.5 hrs",
+    highway: "NH-44 Industrial, Oil & Railway Junction Feeder Belt",
+    dominantCommodities: "Dryland Groundnut Kernels & Cake, Ragi, Sona Masoori Rice, Toor Dal, Dry Chillies, Groundnut Shells Boiler Fuel",
+    keyBuyers: ["Kadiri APMC Mega Groundnut Kernel & Oil Expelling Chamber", "Hindupur Chillies, Tamarind & Grain Wholesale Merchants Association", "Hindupur Gollapuram & Thumakunta Industrial Estate Workforce Canteens", "Penukonda & Somandepalli Kia Vendor Park Industrial Messes & Hostels", "Madakasira & Pamidi Dairy Cattle Feed & Textile Canteens", "Guntakal Railway Junction Commissaries & Wholesale Kirana Mandis"]
+  },
+  {
+    tierNumber: 108,
+    name: "Ring 2A Kurnool West Cotton, Oil & Slab Towns: Dhone, Bethamcherla, Adoni & Yemmiganur",
+    region: "Dhone (25 km), Bethamcherla (48 km), Adoni (55 km), Yemmiganur (78 km) & Mantralayam Corridor",
+    buyerCount: 20,
+    distanceKm: "25 - 95 km",
+    transitHours: "0.5 - 1.8 hrs",
+    highway: "NH-44 Kurnool Cotton, Oil Expelling & Quarry Canteen Corridor",
+    dominantCommodities: "Raw Cotton Bales, Groundnut Kernels & Cake, Aged Sona Masoori Rice, Toor Dal, Chana Besan, Yellow Maize",
+    keyBuyers: ["Adoni APMC Mega Cotton & Oilseed Traders Chamber (55 km)", "Adoni Groundnut Solvent Extraction & Cattle Feed Export Refineries", "Adoni Wholesale Rice, Kirana & Retail Supermarkets Guild", "Yemmiganur Handloom Town Rice, Dal & Groundnut Oil Wholesale Mandi", "Dhone NH-44 Wholesale Grain, Dal & Transport Hub Merchants (25 km)", "Bethamcherla Stone Slab Polishing Colonies & Masala Grinders"]
+  },
+  {
+    tierNumber: 109,
+    name: "Ring 2B Nandyala-Kundu Basin: Allagadda, Banaganapalle, Koilkuntla, Nandikotkur & Atmakur",
+    region: "Allagadda (125 km), Banaganapalle (80 km), Koilkuntla (95 km), Nandikotkur (110 km) & Atmakur (135 km)",
+    buyerCount: 20,
+    distanceKm: "80 - 135 km",
+    transitHours: "1.5 - 2.5 hrs",
+    highway: "Kundu Valley Pulse, Seed & Srisailam Grain Hub",
+    dominantCommodities: "Desi Chickpea (Bengal Gram), BPT 5204 Sona Masoori Paddy/Rice, Yellow Corn, Red Chillies, Toor Dal, Millet Seeds",
+    keyBuyers: ["Allagadda Wholesale Rice, Chickpea & Red Gram Traders Association", "Allagadda Dal Mills & Bengal Gram Besan/Chana Split Processors", "Banaganapalle Slab Quarries, Wholesale Mandis & Groundnut Oil Mills", "Koilkuntla APMC Bengal Gram, Red Chilli & Cotton Trading Guild", "Nandikotkur & Midthur Maize, Cotton & Rice Wholesale Traders", "Atmakur & Velgode Srisailam-Fringe Forest Produce & Grain Merchants"]
+  },
+  {
+    tierNumber: 110,
+    name: "Ring 3A Tungabhadra Rice & Thermal Belt: Hospet, Siruguppa, Kampli, Gangavathi, Sindhanur, Koppal & Raichur",
+    region: "Hospet (110 km), Siruguppa (75 km), Kampli (90 km), Gangavathi (130 km), Sindhanur (140 km), Koppal & Raichur (175 km)",
+    buyerCount: 20,
+    distanceKm: "75 - 180 km",
+    transitHours: "1.5 - 3.5 hrs",
+    highway: "Tungabhadra Command Canal Grain, Dal & Power Belt",
+    dominantCommodities: "Sona Masoori Paddy/Rice, Rice Husk & RHA Silica, Toor Dal, Cottonseed, Groundnut Cake, Yellow Maize",
+    keyBuyers: ["Gangavathi Asia-Famous Rice Millers & Poha/Rice Husk Ash Federation", "Sindhanur Tungabhadra Left-Bank Rice, Cotton & Poultry Feed Mandis", "Raichur APMC Mega Cotton, Toor Dal, Groundnut & Rice Oil Chamber", "Raichur Thermal Power Station (RTPS & YTPS) Township & Biomass Plants", "Siruguppa-Kampli Tungabhadra Right-Bank Grain, Sugar-Biomass & Dairy Hubs", "Hospet Mining Colony Supermarkets, Tourist Resorts & Koppal Dal Mills"]
+  },
+  {
+    tierNumber: 111,
+    name: "Ring 3B Central Karnataka Oil & Maize Belt: Challakere, Chitradurga, Hiriyur, Sira, Pavagada & Tumakuru",
+    region: "Challakere (130 km), Chitradurga (165 km), Hiriyur (185 km), Sira (215 km), Pavagada (140 km) & Tumakuru (265 km)",
+    buyerCount: 20,
+    distanceKm: "130 - 265 km",
+    transitHours: "2.5 - 4.5 hrs",
+    highway: "NH-48 / NH-150A Karnataka Oil City & Solar Park Corridor",
+    dominantCommodities: "Blanched & Raw Groundnut Kernels, Groundnut Oil Cake, Ragi, Yellow Maize, Broken Rice, Poultry & Sheep Feed Mix",
+    keyBuyers: ["Challakere Oil City Groundnut Oil Mills & Blanching Chamber", "Chitradurga APMC Wholesale Ragi, Maize, Cotton & Grain Mandis", "Challakere DRDO / BARC / ISRO Science City Campus Canteens", "Hiriyur Wholesale Groundnut, Coconut/Oilseed & Maize Traders Guild", "Sira APMC Poultry Feed, Sheep Feed & Wholesale Grain Merchants", "Pavagada Mega Solar Park O&M Teams & Tumakuru Food Park Units"]
+  },
+  {
+    tierNumber: 112,
+    name: "Ring 4A Kadapa Penna-Basin Hubs: Proddatur, Jammalamadugu, Mydukur, Pulivendula, Rayachoty, Rajampet & Kodur",
+    region: "Proddatur (95 km), Jammalamadugu (75 km), Mydukur (115 km), Pulivendula (110 km), Rayachoty (195 km), Rajampet & Kodur",
+    buyerCount: 20,
+    distanceKm: "75 - 245 km",
+    transitHours: "1.5 - 4.5 hrs",
+    highway: "NH-67 / NH-40 Penna Valley Gold-Belt Mandi & Hostel Grid",
+    dominantCommodities: "Aged Sona Masoori Rice, Groundnut Kernels & Oil Cake, Turmeric, Dry Red Chillies, Cotton, Toor Dal, Campus Mess Rice",
+    keyBuyers: ["Proddatur APMC Gold-Belt Rice, Cotton & Groundnut Oil Chamber", "Proddatur Korrapadu Road Cotton Ginning, Oil Expellers & Turmeric Traders", "Jammalamadugu Penna-Basin Cement, Slab & Cotton Wholesale Yard", "Mydukur NH-40 Crossroads Wholesale Rice, Chillies & Groundnut Hub", "Pulivendula Model Agro-Mandi, IIIT RK Valley Hostels & Food Parks", "Rayachoty, Rajampet & Kodur Annamayya Wholesale Grain & Cattle Feed Guilds"]
+  },
+  {
+    tierNumber: 113,
+    name: "Ring 4B Chittoor-Tirupati-Nellore Corridor: Madanapalle, Palamaner, Chittoor, Puttur, Srikalahasti, Sullurpeta, Naidupeta, Gudur & Nellore",
+    region: "Madanapalle (215 km), Palamaner (230 km), Chittoor (260 km), Puttur (295 km), Srikalahasti (290 km), Sullurpeta, Naidupeta, Gudur & Nellore",
+    buyerCount: 20,
+    distanceKm: "215 - 340 km",
+    transitHours: "4.0 - 6.0 hrs",
+    highway: "Rayalaseema-to-Coastal Dairy, Aquafeed & Sri City Corridor",
+    dominantCommodities: "De-Oiled Groundnut & Cottonseed Cake, Broken Rice, Yellow Maize, Aged Sona Masoori, Rice Bran, Industrial Canteen Pulses",
+    keyBuyers: ["Madanapalle Plateau Wholesale Rice, Poultry Maize & Groundnut Traders", "Palamaner Crossbred Dairy & Cattle Feed Mega-Consortium", "Chittoor Wholesale Mandi, Poultry Integrators & Heritage Dairy Complex", "Puttur & Nagari Powerloom Textile Sizing & Wholesale Rice Traders", "Srikalahasti Steel/Pipe Industries Canteens & Pilgrim Grocery Guild", "Sullurpeta, Naidupeta Sri City SEZ Canteens, Gudur & Nellore Rice/Aqua Hubs"]
+  },
+  {
+    tierNumber: 114,
+    name: "Ring 5A TN North & Namakkal Egg Capital: Hosur, Krishnagiri, Dharmapuri, Vellore, Ranipet, Ambur, Vaniyambadi, Kanchipuram, Tiruvallur, Arakkonam & Namakkal",
+    region: "Hosur (290 km), Krishnagiri (330 km), Dharmapuri (375 km), Vellore (350 km), Ranipet-Ambur-Vaniyambadi, Kanchipuram, Tiruvallur, Arakkonam & Namakkal (460 km)",
+    buyerCount: 20,
+    distanceKm: "290 - 465 km",
+    transitHours: "5.0 - 8.0 hrs",
+    highway: "NH-44 / NH-48 Tamil Nadu Layer Poultry, SIPCOT & Leather Mess Belt",
+    dominantCommodities: "Feed-Grade Yellow Maize, Layer Broken Rice, Groundnut DOC, Dry Ragi, Toor Dal, Tannery & Auto Canteen Aged Rice",
+    keyBuyers: ["Namakkal National Egg Coordination Committee (NECC) & Layer Feed Mega-Mills", "Namakkal SKM Animal Feeds & Suguna Layer Integration Hubs", "Hosur SIPCOT Wholesale Rice, Ragi, Dal & Industrial Canteen Guild", "Krishnagiri & Dharmapuri Dryland Ragi, Jowar & Poultry Feed Hubs", "Vellore Long Bazaar & VIT Campus Wholesale Rice, Dal & Peanut Mandis", "Ranipet, Ambur, Vaniyambadi, Kanchipuram, Tiruvallur & Arakkonam Hubs"]
+  },
+  {
+    tierNumber: 115,
+    name: "Ring 5B TN West-South Capitals: Palladam (Broiler Capital), Erode, Salem, Tiruppur, Coimbatore, Madurai, Dindigul & Trichy",
+    region: "Palladam (515 km), Erode (475 km), Salem (420 km), Tiruppur (510 km), Coimbatore (535 km), Madurai (610 km), Dindigul (560 km) & Trichy (525 km)",
+    buyerCount: 20,
+    distanceKm: "420 - 615 km",
+    transitHours: "7.0 - 10.5 hrs",
+    highway: "NH-44 / NH-544 Kongu Broiler, Apparel, Spice & Textile Corridor",
+    dominantCommodities: "Broiler Yellow Maize & Feed Broken Rice, Groundnut Oil Cake, Sizing Corn Starch, Guntur Teja Dry Chillies, Export Idli & Sona Rice",
+    keyBuyers: ["Palladam Broiler Coordination Committee & Mega Poultry Feed Mills", "Suguna Foods Private Limited (Coimbatore-Palladam-Udumalpet Feed HQ)", "Erode Perundurai Turmeric, Chilli & Spinning Textile Sizing Chamber", "Salem Leigh Bazaar Mega Wholesale Rice, Dal, Sago & Chilli Mandi", "Tiruppur Palladam Road Spinning Mills & 400k Garment Worker Provisions", "Coimbatore, Madurai, Dindigul & Trichy Mega Grocery & Appalam Clusters"]
   }
 ];

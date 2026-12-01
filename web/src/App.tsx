@@ -40,7 +40,7 @@ export function App() {
         {/* 1-Acre First Mile Processing Hub at Gooty */}
         <FirstMileHub />
 
-        {/* 2,900 Verified Commercial Off-Takers Explorer (105 Strategic Tiers) */}
+        {/* 3,100 Verified Commercial Off-Takers Explorer (115 Strategic Tiers) */}
         <NetworkExplorer />
 
         {/* Highway Arteries & Logistics Advantage */}

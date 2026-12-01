@@ -22,7 +22,7 @@ import datetime
 DATA_DIR = r"C:\Users\rakes\.gemini\antigravity\scratch\onsfc-agri-solutions\data"
 DB_PATH = os.path.join(DATA_DIR, "onsfc_database.db")
 SQL_DUMP_PATH = os.path.join(DATA_DIR, "onsfc_supabase_seed.sql")
-BUYERS_CSV = os.path.join(DATA_DIR, "ONSFC_Master_Consolidated_2900_B2B_Buyers.csv")
+BUYERS_CSV = os.path.join(DATA_DIR, "ONSFC_Master_Consolidated_3100_B2B_Buyers.csv")
 
 VILLAGES_DATA = [
     (1, "Gooty Rural", "గుత్తి రూరల్", 0.0, 340, "Red Sandy Loam & Black Cotton", "Sona Masoori Paddy, Groundnut, Toor Dal", "ONSFC Central Hub, NH-44"),
@@ -171,7 +171,17 @@ TIERS_DATA = [
     (102, "100% Vegetarian Pharma Softgel & Pullulan Capsule Shell Starch Manufacturers", "Hyderabad (ACG/Aurobindo/Laurus), Bengaluru (Natural Capsules/Strides) & Chennai (Lonza/Softgel HC)", 20, "0 - 420 km", "Instant - 7.0 hrs", "Plant-Based Biopharma Encapsulation Grid", "Hydroxypropyl Modified Yellow Corn Softgel Polymer, Fermented Broken Rice Pullulan Film Hydrolysate & USP Corn Sorbitol"),
     (103, "EV Battery Gigafactory Nano-Silica Anodes & Solar Panel Silica Glass Synthesizers", "Tirupati/Mahbubnagar (Amara Raja), Krishnagiri (Ola), Devanahalli (Exide), Hyderabad (Premier Solar) & CHN", 20, "0 - 420 km", "Instant - 7.0 hrs", "NH-44 EV Gigafactory & Solar Silica Corridor", "Acid-Leached 95%-98% Ultra-Pure White Rice Husk Ash Bio-Nano-Silica Anodes, Groundnut Shell Hard-Carbon Anode Biochar"),
     (104, "Plant-Based Sports Protein Isolates & Vegan Mock-Meat / Chana Protein Extruders", "Hyderabad (Imagine Meats/ICRISAT), Bengaluru (GoodDot/OZiva/Whole Truth), Adoni (55 km) & Nandyal", 20, "0 - 380 km", "Instant - 6.0 hrs", "Clean-Label Plant Protein & Vegan Nutrition Hub", "Food-Grade Cold-Pressed Edible Groundnut Protein Flour 52%, Air-Classified Desi Chickpea Concentrate & Rice Protein Isolate 80%"),
-    (105, "Marine Ship-Hull Bio-Anti-Fouling Coatings & Organic Bio-Pesticide Chilli Sprays", "Bengaluru (AkzoNobel/Wire Cable), Chennai Harbour (Asian PPG/Jotun), Hindupur (Berger/Nerolac) & HYD", 20, "0 - 420 km", "Instant - 7.0 hrs", "Marine Anti-Fouling & Cable Bio-Repellent Belt", "High-SHU Guntur Teja Capsaicin Oleoresin Extract (Ship Barnacle & Cable Rodent Repellent), Micronized White RHA Paint Matte Silica")
+    (105, "Marine Ship-Hull Bio-Anti-Fouling Coatings & Organic Bio-Pesticide Chilli Sprays", "Bengaluru (AkzoNobel/Wire Cable), Chennai Harbour (Asian PPG/Jotun), Hindupur (Berger/Nerolac) & HYD", 20, "0 - 420 km", "Instant - 7.0 hrs", "Marine Anti-Fouling & Cable Bio-Repellent Belt", "High-SHU Guntur Teja Capsaicin Oleoresin Extract (Ship Barnacle & Cable Rodent Repellent), Micronized White RHA Paint Matte Silica"),
+    (106, "Ring 1A Anantapur Feeder Mandis: Tadipatri, Rayadurgam, Dharmavaram, Uravakonda & Kalyandurg", "Tadipatri (50 km), Rayadurgam (68 km), Dharmavaram (85 km), Uravakonda (42 km) & Kalyandurg (88 km)", 20, "35 - 95 km", "1.0 - 2.0 hrs", "Immediate Rayalaseema Cement, Silk & Apparel Feeder Ring", "Bold Groundnut Pods & Kernels, Aged Sona Masoori Rice, Sortex Toor Dal, Corn Sizing Starch, Rice Husk Biomass"),
+    (107, "Ring 1B Anantapur NH-44 Border Belt: Kadiri, Hindupur, Penukonda, Madakasira & Guntakal", "Kadiri (120 km), Hindupur (135 km), Penukonda Kia Belt (105 km), Madakasira (145 km), Pamidi (24 km) & Guntakal (28 km)", 20, "24 - 145 km", "0.5 - 2.5 hrs", "NH-44 Industrial, Oil & Railway Junction Feeder Belt", "Dryland Groundnut Kernels & Cake, Ragi, Sona Masoori Rice, Toor Dal, Dry Chillies, Groundnut Shells Boiler Fuel"),
+    (108, "Ring 2A Kurnool West Cotton, Oil & Slab Towns: Dhone, Bethamcherla, Adoni & Yemmiganur", "Dhone (25 km), Bethamcherla (48 km), Adoni (55 km), Yemmiganur (78 km) & Mantralayam Corridor", 20, "25 - 95 km", "0.5 - 1.8 hrs", "NH-44 Kurnool Cotton, Oil Expelling & Quarry Canteen Corridor", "Raw Cotton Bales, Groundnut Kernels & Cake, Aged Sona Masoori Rice, Toor Dal, Chana Besan, Yellow Maize"),
+    (109, "Ring 2B Nandyala-Kundu Basin: Allagadda, Banaganapalle, Koilkuntla, Nandikotkur & Atmakur", "Allagadda (125 km), Banaganapalle (80 km), Koilkuntla (95 km), Nandikotkur (110 km) & Atmakur (135 km)", 20, "80 - 135 km", "1.5 - 2.5 hrs", "Kundu Valley Pulse, Seed & Srisailam Grain Hub", "Desi Chickpea (Bengal Gram), BPT 5204 Sona Masoori Paddy/Rice, Yellow Corn, Red Chillies, Toor Dal, Millet Seeds"),
+    (110, "Ring 3A Tungabhadra Rice & Thermal Belt: Hospet, Siruguppa, Kampli, Gangavathi, Sindhanur, Koppal & Raichur", "Hospet (110 km), Siruguppa (75 km), Kampli (90 km), Gangavathi (130 km), Sindhanur (140 km), Koppal & Raichur (175 km)", 20, "75 - 180 km", "1.5 - 3.5 hrs", "Tungabhadra Command Canal Grain, Dal & Power Belt", "Sona Masoori Paddy/Rice, Rice Husk & RHA Silica, Toor Dal, Cottonseed, Groundnut Cake, Yellow Maize"),
+    (111, "Ring 3B Central Karnataka Oil & Maize Belt: Challakere, Chitradurga, Hiriyur, Sira, Pavagada & Tumakuru", "Challakere (130 km), Chitradurga (165 km), Hiriyur (185 km), Sira (215 km), Pavagada (140 km) & Tumakuru (265 km)", 20, "130 - 265 km", "2.5 - 4.5 hrs", "NH-48 / NH-150A Karnataka Oil City & Solar Park Corridor", "Blanched & Raw Groundnut Kernels, Groundnut Oil Cake, Ragi, Yellow Maize, Broken Rice, Poultry & Sheep Feed Mix"),
+    (112, "Ring 4A Kadapa Penna-Basin Hubs: Proddatur, Jammalamadugu, Mydukur, Pulivendula, Rayachoty, Rajampet & Kodur", "Proddatur (95 km), Jammalamadugu (75 km), Mydukur (115 km), Pulivendula (110 km), Rayachoty (195 km), Rajampet & Kodur", 20, "75 - 245 km", "1.5 - 4.5 hrs", "NH-67 / NH-40 Penna Valley Gold-Belt Mandi & Hostel Grid", "Aged Sona Masoori Rice, Groundnut Kernels & Oil Cake, Turmeric, Dry Red Chillies, Cotton, Toor Dal, Campus Mess Rice"),
+    (113, "Ring 4B Chittoor-Tirupati-Nellore Corridor: Madanapalle, Palamaner, Chittoor, Puttur, Srikalahasti, Sullurpeta, Naidupeta, Gudur & Nellore", "Madanapalle (215 km), Palamaner (230 km), Chittoor (260 km), Puttur (295 km), Srikalahasti (290 km), Sullurpeta, Naidupeta, Gudur & Nellore", 20, "215 - 340 km", "4.0 - 6.0 hrs", "Rayalaseema-to-Coastal Dairy, Aquafeed & Sri City Corridor", "De-Oiled Groundnut & Cottonseed Cake, Broken Rice, Yellow Maize, Aged Sona Masoori, Rice Bran, Industrial Canteen Pulses"),
+    (114, "Ring 5A TN North & Namakkal Egg Capital: Hosur, Krishnagiri, Dharmapuri, Vellore, Ranipet, Ambur, Vaniyambadi, Kanchipuram, Tiruvallur, Arakkonam & Namakkal", "Hosur (290 km), Krishnagiri (330 km), Dharmapuri (375 km), Vellore (350 km), Ranipet-Ambur-Vaniyambadi, Kanchipuram, Tiruvallur, Arakkonam & Namakkal (460 km)", 20, "290 - 465 km", "5.0 - 8.0 hrs", "NH-44 / NH-48 Tamil Nadu Layer Poultry, SIPCOT & Leather Mess Belt", "Feed-Grade Yellow Maize, Layer Broken Rice, Groundnut DOC, Dry Ragi, Toor Dal, Tannery & Auto Canteen Aged Rice"),
+    (115, "Ring 5B TN West-South Capitals: Palladam (Broiler Capital), Erode, Salem, Tiruppur, Coimbatore, Madurai, Dindigul & Trichy", "Palladam (515 km), Erode (475 km), Salem (420 km), Tiruppur (510 km), Coimbatore (535 km), Madurai (610 km), Dindigul (560 km) & Trichy (525 km)", 20, "420 - 615 km", "7.0 - 10.5 hrs", "NH-44 / NH-544 Kongu Broiler, Apparel, Spice & Textile Corridor", "Broiler Yellow Maize & Feed Broken Rice, Groundnut Oil Cake, Sizing Corn Starch, Guntur Teja Dry Chillies, Export Idli & Sona Rice")
 ]
 
 def main():
@@ -456,7 +466,17 @@ def main():
                 elif idx <= 2840: tier_num = 102
                 elif idx <= 2860: tier_num = 103
                 elif idx <= 2880: tier_num = 104
-                else: tier_num = 105
+                elif idx <= 2900: tier_num = 105
+                elif idx <= 2920: tier_num = 106
+                elif idx <= 2940: tier_num = 107
+                elif idx <= 2960: tier_num = 108
+                elif idx <= 2980: tier_num = 109
+                elif idx <= 3000: tier_num = 110
+                elif idx <= 3020: tier_num = 111
+                elif idx <= 3040: tier_num = 112
+                elif idx <= 3060: tier_num = 113
+                elif idx <= 3080: tier_num = 114
+                else: tier_num = 115
 
                 cursor.execute("""
                 INSERT INTO b2b_buyers (id, buyer_code, business_name, tier_number, category, town, region, key_crops_demanded, procurement_profile, address_landmark, contact_channel)
