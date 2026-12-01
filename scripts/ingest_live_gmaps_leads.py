@@ -21,18 +21,18 @@ DB_PATH = os.path.join(DATA_DIR, "onsfc_database.db")
 
 MOBILE_RE = re.compile(r"^(?:\+91[\s-]*)?(?:0)?([6-9]\d{4})\s(\d{5})$|^(?:\+91[\s-]*)?([6-9]\d{9})$")
 
-EXCLUDE_KEYWORDS = ["tomato", "vegetable", "fruit", "chicken center", "mutton", "fish market", "flower"]
+EXCLUDE_KEYWORDS = ["tomato", "vegetable", "fruit market", "fruits", "chicken center", "mutton stall", "fish market", "flower shop", "florist"]
 
 
 def classify_group(row):
     text = f"{row.get('title', '')} {row.get('category', '')}".lower()
-    if any(k in text for k in ["rice mill", "dal mill", "oil mill", "bakery", "roasting", "flour mill", "poha", "chakki", "expeller"]):
-        return "Group C: Rice/Dal/Oil Mill, Bhatti & Bakery"
-    if any(k in text for k in ["poultry feed", "cattle feed", "animal feed", "feed", "brick", "cement", "kiln", "biomass"]):
-        return "Group D: Poultry/Cattle Feed & Brick/Cement Biomass"
-    if any(k in text for k in ["hostel", "pg", "paying guest", "mess", "boarding", "cater", "mandapam", "vedika", "kalyana", "wedding", "convention", "banquet", "function hall", "choultry", "hotel"]):
-        return "Group B: Hostel, PG Mess, School & Wedding Caterer"
-    return "Group A: Wholesale Rice, Dal, Grain & Kirana Stockist"
+    if any(k in text for k in ["rice mill", "dal mill", "oil mill", "bakery", "roasting", "flour mill", "poha", "chakki", "expeller", "masala", "spice mill", "chikki", "sweets", "mithai", "namkeen", "snacks", "batter", "vermicelli", "sago", "ayurved", "corrugated", "box"]):
+        return "Group C: Rice/Dal/Oil/Spice Mill, Snacks, Bhatti & Bakery"
+    if any(k in text for k in ["poultry", "cattle feed", "animal feed", "feed", "brick", "cement", "kiln", "biomass", "briquette", "pellet", "dairy farm", "hatchery", "aqua feed", "aquafeed"]):
+        return "Group D: Poultry/Cattle/Dairy Feed, Hatchery & Biomass"
+    if any(k in text for k in ["hostel", "pg", "paying guest", "mess", "boarding", "cater", "mandapam", "vedika", "kalyana", "wedding", "convention", "banquet", "function hall", "choultry", "hotel", "canteen"]):
+        return "Group B: Hostel, PG Mess, School, Hotel & Wedding Caterer"
+    return "Group A: Wholesale Rice, Dal, Grain, Spice, Seeds & Kirana Stockist"
 
 
 def main():

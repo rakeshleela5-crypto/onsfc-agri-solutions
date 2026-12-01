@@ -100,6 +100,23 @@ def main():
     email_df.to_csv(EMAIL_CSV, index=False, encoding="utf-8-sig")
     print(f"✓ Saved {len(email_df)} email-enriched buyer records -> {EMAIL_CSV}")
 
+    # Keep Mobile-Only WhatsApp/Calling CSV synced with newly extracted emails
+    mobile_only_csv = os.path.join(DATA_DIR, "ONSFC_Mobile_Only_Buyers.csv")
+    mob_re = re.compile(r"^(?:\+91[\s-]*)?(?:0)?([6-9]\d{4})\s(\d{5})$|^(?:\+91[\s-]*)?([6-9]\d{9})$")
+    df["mobile_10_digit"] = df["phone"].apply(lambda s: re.sub(r"\D", "", str(s).strip())[-10:] if mob_re.match(str(s).strip()) else "")
+    mob_df = df[df["mobile_10_digit"].ne("")].copy()
+    mob_df["whatsapp_e164"] = "+91" + mob_df["mobile_10_digit"]
+    mob_cols = [c for c in ["whatsapp_e164", "mobile_10_digit", "phone", "onsfc_buyer_group", "title", "category", "address", "website", "emails", "review_rating", "review_count", "link"] if c in mob_df.columns]
+    mob_df[mob_cols].to_csv(mobile_only_csv, index=False, encoding="utf-8-sig")
+    print(f"✓ Synced {len(mob_df)} mobile rows ({mob_df['mobile_10_digit'].nunique()} unique 10-digit mobiles) with emails -> {mobile_only_csv}")
+
+    # Export slim GitHub-friendly full 15k+ verified buyer CSV (drops bulky review/image JSON blobs)
+    slim_csv = os.path.join(DATA_DIR, "ONSFC_CallReady_Slim_Verified.csv")
+    df["whatsapp_e164"] = df["mobile_10_digit"].apply(lambda m: "+91" + m if m else "")
+    slim_cols = [c for c in ["whatsapp_e164", "mobile_10_digit", "phone", "emails", "onsfc_buyer_group", "title", "category", "address", "website", "review_rating", "review_count", "latitude", "longitude", "link"] if c in df.columns]
+    df[slim_cols].to_csv(slim_csv, index=False, encoding="utf-8-sig")
+    print(f"✓ Exported {len(df)} slim full-network records -> {slim_csv}")
+
     conn = sqlite3.connect(DB_PATH)
     df.to_sql("live_verified_leads", conn, if_exists="replace", index=False)
     conn.close()
