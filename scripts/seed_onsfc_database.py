@@ -22,7 +22,7 @@ import datetime
 DATA_DIR = r"C:\Users\rakes\.gemini\antigravity\scratch\onsfc-agri-solutions\data"
 DB_PATH = os.path.join(DATA_DIR, "onsfc_database.db")
 SQL_DUMP_PATH = os.path.join(DATA_DIR, "onsfc_supabase_seed.sql")
-BUYERS_CSV = os.path.join(DATA_DIR, "ONSFC_Master_Consolidated_2800_B2B_Buyers.csv")
+BUYERS_CSV = os.path.join(DATA_DIR, "ONSFC_Master_Consolidated_2900_B2B_Buyers.csv")
 
 VILLAGES_DATA = [
     (1, "Gooty Rural", "గుత్తి రూరల్", 0.0, 340, "Red Sandy Loam & Black Cotton", "Sona Masoori Paddy, Groundnut, Toor Dal", "ONSFC Central Hub, NH-44"),
@@ -166,7 +166,12 @@ TIERS_DATA = [
     (97, "Chocolate Crackle Rice-Crisps, Candy Starch Molding & Wafer Confectionery Co-Packers", "Sri City (Cadbury/Mars), Chennai (Lotte/Parry's), Mysuru (Nestle), Puttur (CAMPCO) & Hyderabad (Dukes)", 20, "0 - 450 km", "Instant - 7.5 hrs", "Confectionery Mogul Starch & Crackle Crunch Corridor", "Extruded Puffed Broken Rice Crackle Crispies, Aflatoxin-Zero Roasted Peanut Praline Splits (<2 ppb), <5% Moisture Mogul Molding Corn Starch"),
     (98, "Eco-Detergent Builders, Bio-Surfactants & Alkaline Rice-Silicate Cleaning Plants", "Hyderabad (P&G Kothur), Puducherry (HUL/Jyothy Exo), Chennai (BornGood), Bengaluru (3M) & Erode", 20, "0 - 420 km", "Instant - 7.0 hrs", "Hydrothermal Green Silicate & Detergent Builder Axis", "High-Purity Rice Husk Ash >90% Silica Sodium Silicate Feedstock, Corn Glucose APG Bio-Surfactants, Dishwash Scouring Micro-Silica"),
     (99, "Commercial Stall-Fed Sheep/Goat Fattening Ranches & Pulse-Chunni Concentrates", "Ananthapuramu, Gooty (0-25 km), Kurnool, Nandyala, Kadapa, Ballari, Shadnagar (HYD) & Erode", 20, "0 - 380 km", "Instant - 6.0 hrs", "Deccan Small-Ruminant Meat Fattening Feedlot Belt", "Toor & Bengal Gram Chunni Hulls, Groundnut Haulms & DOC 50% Protein, Cottonseed Cake & Crushed Maize TMR Fattening Pellets"),
-    (100, "Molded Biodegradable Tableware, Cups, Trays & Straws (Plastic-Ban Packaging Converters)", "Tirupati (TTD Eco-Cups), Bengaluru (Chuk/Bambrew), Hyderabad (Pappco), Chennai (Dinearth) & Gooty Hub", 20, "0 - 400 km", "Instant - 6.5 hrs", "Century Capstone 100% Circular Agro-Packaging Loop", "Pressed Groundnut Shell & Cotton Stalk Fiber Pulp, Broken Rice Drinking-Straw Flour, Hydrophobic Corn-Rice Barrier Glaze")
+    (100, "Molded Biodegradable Tableware, Cups, Trays & Straws (Plastic-Ban Packaging Converters)", "Tirupati (TTD Eco-Cups), Bengaluru (Chuk/Bambrew), Hyderabad (Pappco), Chennai (Dinearth) & Gooty Hub", 20, "0 - 400 km", "Instant - 6.5 hrs", "Century Capstone 100% Circular Agro-Packaging Loop", "Pressed Groundnut Shell & Cotton Stalk Fiber Pulp, Broken Rice Drinking-Straw Flour, Hydrophobic Corn-Rice Barrier Glaze"),
+    (101, "Temple Brass Deepam Lamp Oils & Yagna/Homa Compressed Biomass Samidha Briquettes", "Tirumala (TTD Sanctum), Srisailam, Mantralayam, Kanchipuram, Madurai & Mysuru (Cycle Pure)", 20, "0 - 400 km", "Instant - 6.5 hrs", "Sanctum Sacred Deepam & Yagashala Artery", "100% Soot-Free Cold-Pressed Groundnut Deepam Lamp Oil, High-Density 90mm Groundnut Shell Smokeless Yagna Briquettes & Navadhanya"),
+    (102, "100% Vegetarian Pharma Softgel & Pullulan Capsule Shell Starch Manufacturers", "Hyderabad (ACG/Aurobindo/Laurus), Bengaluru (Natural Capsules/Strides) & Chennai (Lonza/Softgel HC)", 20, "0 - 420 km", "Instant - 7.0 hrs", "Plant-Based Biopharma Encapsulation Grid", "Hydroxypropyl Modified Yellow Corn Softgel Polymer, Fermented Broken Rice Pullulan Film Hydrolysate & USP Corn Sorbitol"),
+    (103, "EV Battery Gigafactory Nano-Silica Anodes & Solar Panel Silica Glass Synthesizers", "Tirupati/Mahbubnagar (Amara Raja), Krishnagiri (Ola), Devanahalli (Exide), Hyderabad (Premier Solar) & CHN", 20, "0 - 420 km", "Instant - 7.0 hrs", "NH-44 EV Gigafactory & Solar Silica Corridor", "Acid-Leached 95%-98% Ultra-Pure White Rice Husk Ash Bio-Nano-Silica Anodes, Groundnut Shell Hard-Carbon Anode Biochar"),
+    (104, "Plant-Based Sports Protein Isolates & Vegan Mock-Meat / Chana Protein Extruders", "Hyderabad (Imagine Meats/ICRISAT), Bengaluru (GoodDot/OZiva/Whole Truth), Adoni (55 km) & Nandyal", 20, "0 - 380 km", "Instant - 6.0 hrs", "Clean-Label Plant Protein & Vegan Nutrition Hub", "Food-Grade Cold-Pressed Edible Groundnut Protein Flour 52%, Air-Classified Desi Chickpea Concentrate & Rice Protein Isolate 80%"),
+    (105, "Marine Ship-Hull Bio-Anti-Fouling Coatings & Organic Bio-Pesticide Chilli Sprays", "Bengaluru (AkzoNobel/Wire Cable), Chennai Harbour (Asian PPG/Jotun), Hindupur (Berger/Nerolac) & HYD", 20, "0 - 420 km", "Instant - 7.0 hrs", "Marine Anti-Fouling & Cable Bio-Repellent Belt", "High-SHU Guntur Teja Capsaicin Oleoresin Extract (Ship Barnacle & Cable Rodent Repellent), Micronized White RHA Paint Matte Silica")
 ]
 
 def main():
@@ -446,7 +451,12 @@ def main():
                 elif idx <= 2740: tier_num = 97
                 elif idx <= 2760: tier_num = 98
                 elif idx <= 2780: tier_num = 99
-                else: tier_num = 100
+                elif idx <= 2800: tier_num = 100
+                elif idx <= 2820: tier_num = 101
+                elif idx <= 2840: tier_num = 102
+                elif idx <= 2860: tier_num = 103
+                elif idx <= 2880: tier_num = 104
+                else: tier_num = 105
 
                 cursor.execute("""
                 INSERT INTO b2b_buyers (id, buyer_code, business_name, tier_number, category, town, region, key_crops_demanded, procurement_profile, address_landmark, contact_channel)

@@ -1110,5 +1110,60 @@ export const MARKET_TIERS: MarketTier[] = [
     highway: "Century Capstone 100% Circular Agro-Packaging Loop",
     dominantCommodities: "Pressed Groundnut Shell & Cotton Stalk Fiber Pulp, Broken Rice Drinking-Straw Flour, Hydrophobic Corn-Rice Barrier Glaze",
     keyBuyers: ["Chuk / Yash Pakka Agro-Tableware (Bengaluru)", "Dinearth & Ecoware Thermo-Molders (Sriperumbudur)", "Pappco Greenware Clamshell Boxes (Hyderabad)", "Bambrew Edible Broken-Rice Straws (Bengaluru)", "Tirupati Zero-Plastic Temple Prasadam Cup Molders", "IRCTC & Indigo Eco-Meal Tray Converters", "ONSFC Century Circular Agro-Fiber Tableware Complex"]
+  },
+  {
+    tierNumber: 101,
+    name: "Temple Brass Deepam Lamp Oils & Yagna/Homa Compressed Biomass Samidha Briquettes",
+    region: "Tirumala (TTD Sanctum), Srisailam, Mantralayam, Kanchipuram, Madurai & Mysuru (Cycle Pure)",
+    buyerCount: 20,
+    distanceKm: "0 - 400 km",
+    transitHours: "Instant - 6.5 hrs",
+    highway: "Sanctum Sacred Deepam & Yagashala Artery",
+    dominantCommodities: "100% Soot-Free Cold-Pressed Groundnut Deepam Lamp Oil, High-Density 90mm Groundnut Shell Smokeless Yagna Briquettes & Navadhanya",
+    keyBuyers: ["TTD Tirumala Srivari Sanctum & Alipiri Stores", "Cycle Pure Spiritual Deepam Oil & Homa Kit (Mysuru)", "Srisailam Jyotirlinga & Mantralayam Yagashala Trusts", "ITC Mangaldeep Pooja Oils (Chennai/Tiruvallur)", "Kanchipuram & Mylapore Temple Deepam Trusts", "Art of Living & Isha Foundation Yagashala Centers", "Giri Trading Agency Mylapore (Chennai/BLR/Coimbatore)"]
+  },
+  {
+    tierNumber: 102,
+    name: "100% Vegetarian Pharma Softgel & Pullulan Capsule Shell Starch Manufacturers",
+    region: "Hyderabad (ACG/Aurobindo/Laurus), Bengaluru (Natural Capsules/Strides) & Chennai (Lonza/Softgel HC)",
+    buyerCount: 20,
+    distanceKm: "0 - 420 km",
+    transitHours: "Instant - 7.0 hrs",
+    highway: "Plant-Based Biopharma Encapsulation Grid",
+    dominantCommodities: "Hydroxypropyl Modified Yellow Corn Softgel Polymer, Fermented Broken Rice Pullulan Film Hydrolysate & USP Corn Sorbitol",
+    keyBuyers: ["ACG Associated Capsules (Hyderabad Pharma Hub)", "Natural Capsules Limited (Attibele BLR & Pondy)", "Capsugel / Lonza Vegan Polymer Center (Alathur TN)", "Strides Pharma Science & Universal Softgels (BLR)", "Softgel Healthcare (Kelambakkam Chennai)", "Dr. Reddy's & Laurus Labs Pullulan Capsules", "Orvakal Kurnool Pharma Maize Excipient Refinery"]
+  },
+  {
+    tierNumber: 103,
+    name: "EV Battery Gigafactory Nano-Silica Anodes & Solar Panel Silica Glass Synthesizers",
+    region: "Tirupati/Mahbubnagar (Amara Raja), Krishnagiri (Ola), Devanahalli (Exide), Hyderabad (Premier Solar) & CHN",
+    buyerCount: 20,
+    distanceKm: "0 - 420 km",
+    transitHours: "Instant - 7.0 hrs",
+    highway: "NH-44 EV Gigafactory & Solar Silica Corridor",
+    dominantCommodities: "Acid-Leached 95%-98% Ultra-Pure White Rice Husk Ash Bio-Nano-Silica Anodes, Groundnut Shell Hard-Carbon Anode Biochar",
+    keyBuyers: ["Amara Raja EV Gigafactory (Mahbubnagar NH-44 & Tirupati)", "Ola Electric Futurefactory Cell R&D (Krishnagiri)", "Exide Energy Solutions 12-GWh Gigafactory (Devanahalli)", "Premier Energies & ARCI EV Silicon Lab (Hyderabad)", "Saint-Gobain Flat Glass & Borosil Solar (Sriperumbudur)", "Ananthapuramu & Kurnool Solar Glass Coating Hubs", "Carborundum Universal CUMI EV SiC Wafers (Hosur)"]
+  },
+  {
+    tierNumber: 104,
+    name: "Plant-Based Sports Protein Isolates & Vegan Mock-Meat / Chana Protein Extruders",
+    region: "Hyderabad (Imagine Meats/ICRISAT), Bengaluru (GoodDot/OZiva/Whole Truth), Adoni (55 km) & Nandyal",
+    buyerCount: 20,
+    distanceKm: "0 - 380 km",
+    transitHours: "Instant - 6.0 hrs",
+    highway: "Clean-Label Plant Protein & Vegan Nutrition Hub",
+    dominantCommodities: "Food-Grade Cold-Pressed Edible Groundnut Protein Flour 52%, Air-Classified Desi Chickpea Concentrate & Rice Protein Isolate 80%",
+    keyBuyers: ["Imagine Meats & Tata Simply Better (Hyderabad/BLR)", "GoodDot & Blue Tribe Protein Extruders (Bengaluru)", "OZiva, Cosmix & Origin Nutrition (BLR/Chennai)", "The Whole Truth Foods & MuscleBlaze South (BLR)", "Adoni Edible Groundnut Protein Flour Mills (55 km)", "Nandyal Chickpea Air-Classification Protein Mills", "Evo Foods Vegan Analog Incubator (ICRISAT HYD)"]
+  },
+  {
+    tierNumber: 105,
+    name: "Marine Ship-Hull Bio-Anti-Fouling Coatings & Organic Bio-Pesticide Chilli Sprays",
+    region: "Bengaluru (AkzoNobel/Wire Cable), Chennai Harbour (Asian PPG/Jotun), Hindupur (Berger/Nerolac) & HYD",
+    buyerCount: 20,
+    distanceKm: "0 - 420 km",
+    transitHours: "Instant - 7.0 hrs",
+    highway: "Marine Anti-Fouling & Cable Bio-Repellent Belt",
+    dominantCommodities: "High-SHU Guntur Teja Capsaicin Oleoresin Extract (Ship Barnacle & Cable Rodent Repellent), Micronized White RHA Paint Matte Silica",
+    keyBuyers: ["AkzoNobel Marine Coatings (Hoskote Bengaluru)", "Asian Paints PPG Marine Coatings (Sriperumbudur)", "Jotun & Hempel Ennore Harbour Anti-Fouling Depots", "Coromandel International & T. Stanes Bio-Pesticides", "EV & Optical-Fiber Chilli Rodent-Proof Cable Makers", "Kansai Nerolac & Berger Paints (Hindupur, Anantapur)", "Sterlite Telecom Anti-Termite Sheath Compounders"]
   }
 ];
