@@ -22,7 +22,7 @@ import datetime
 DATA_DIR = r"C:\Users\rakes\.gemini\antigravity\scratch\onsfc-agri-solutions\data"
 DB_PATH = os.path.join(DATA_DIR, "onsfc_database.db")
 SQL_DUMP_PATH = os.path.join(DATA_DIR, "onsfc_supabase_seed.sql")
-BUYERS_CSV = os.path.join(DATA_DIR, "ONSFC_Master_Consolidated_2680_B2B_Buyers.csv")
+BUYERS_CSV = os.path.join(DATA_DIR, "ONSFC_Master_Consolidated_2800_B2B_Buyers.csv")
 
 VILLAGES_DATA = [
     (1, "Gooty Rural", "గుత్తి రూరల్", 0.0, 340, "Red Sandy Loam & Black Cotton", "Sona Masoori Paddy, Groundnut, Toor Dal", "ONSFC Central Hub, NH-44"),
@@ -160,7 +160,13 @@ TIERS_DATA = [
     (91, "Space (ISRO), Nuclear, Defense & Ordnance Factory Township Consumer Co-op Messes", "Kadapa (UCIL Tummalapalle), Sriharikota (ISRO), Avadi (HVF Chennai), Medak (OFM), HAL (BLR) & Trichy", 20, "0 - 480 km", "Instant - 8.0 hrs", "Strategic National Defence & Space Townships", "FSSAI/NABL-Certified Aged Sona Masoori Rice, Low-GI RNR 15048, Sortex Unpolished Pulses & Pure Groundnut Oil on Annual Co-op Tenders"),
     (92, "Multiplex Cinema Popping Corn, Tortilla Chips & Nacho Masa Harina Extruders", "Hyderabad (AMB/PVR/Asian), Bengaluru, Chennai (Sathyam), Sri City (Doritos) & Malur (Bingo)", 20, "0 - 400 km", "Instant - 6.5 hrs", "Multiplex F&B & Tortilla Extrusion Corridors", "Moisture-Calibrated Popping Yellow Maize (13.5%), De-Germinated Masa Harina Tortilla Cornmeal, Neutral Pure Groundnut Oil & Chillies"),
     (93, "Cotton-Rag Archival Paper, Currency Cellulose & Security Starch Sizing", "Mysuru (RBI Note Press), Hyderabad (Security Press), Puducherry (AuroPaper), Adoni (55 km) & TNPL", 20, "0 - 420 km", "Instant - 7.0 hrs", "Sovereign Banknote & Archival Paper Axis", "100% Pure Delinted First-Cut Cotton Linters & Comber Noil Alpha-Cellulose, Cationic & Oxidized Yellow Corn Surface Sizing Starch"),
-    (94, "Ornamental Aquarium Koi Feeds & Exotic Avian Birdseed Breeders (Korra Exports)", "Chennai (Kolathur Hub), Bengaluru (Hebbal/Chickpet), Hyderabad (Begum Bazaar), Anantapur & Coimbatore", 20, "0 - 400 km", "Instant - 6.5 hrs", "Aquarium & Exotic Avian Pet Nutrition Grid", "Zero-Dust Golden Foxtail Millet Korra Whole Seed (Setaria italica), Floating Rice-Starch/Groundnut DOC Koi Pellets & Byadgi Pigment")
+    (94, "Ornamental Aquarium Koi Feeds & Exotic Avian Birdseed Breeders (Korra Exports)", "Chennai (Kolathur Hub), Bengaluru (Hebbal/Chickpet), Hyderabad (Begum Bazaar), Anantapur & Coimbatore", 20, "0 - 400 km", "Instant - 6.5 hrs", "Aquarium & Exotic Avian Pet Nutrition Grid", "Zero-Dust Golden Foxtail Millet Korra Whole Seed (Setaria italica), Floating Rice-Starch/Groundnut DOC Koi Pellets & Byadgi Pigment"),
+    (95, "Craft Microbreweries, Millet Beer & Artisanal Rice Lager Adjuncts", "Bengaluru (100+ Breweries: Toit/Geist/Arbor), Hyderabad (Zero40/Ironhill), Mysuru (Bira) & Puducherry", 20, "0 - 420 km", "Instant - 7.0 hrs", "Craft Beer & Artisanal Grain Distilling Trunk", "Flaked High-Amylose Broken Rice & RNR 15048, Kiln-Malted Karnataka Ragi & Jowar, Yellow Maize Flakes & Teja Chilli Adjuncts"),
+    (96, "Mega Commercial Laundries, Railway Linen & 5-Star Hotel Shirt/Bedroll Starch Finishers", "Chennai (Basin Bridge Rail), Guntakal Railway (20 km), Bengaluru (Taj/ITC), Hyderabad & Tirupati", 20, "0 - 400 km", "Instant - 6.5 hrs", "Railways & Luxury Hospitality Linen Finish Grid", "Instant Cold-Soluble Pre-Gelatinized White Broken Rice Laundry Starch, Modified Yellow Corn Veshti/Shirt Crisp Sizing"),
+    (97, "Chocolate Crackle Rice-Crisps, Candy Starch Molding & Wafer Confectionery Co-Packers", "Sri City (Cadbury/Mars), Chennai (Lotte/Parry's), Mysuru (Nestle), Puttur (CAMPCO) & Hyderabad (Dukes)", 20, "0 - 450 km", "Instant - 7.5 hrs", "Confectionery Mogul Starch & Crackle Crunch Corridor", "Extruded Puffed Broken Rice Crackle Crispies, Aflatoxin-Zero Roasted Peanut Praline Splits (<2 ppb), <5% Moisture Mogul Molding Corn Starch"),
+    (98, "Eco-Detergent Builders, Bio-Surfactants & Alkaline Rice-Silicate Cleaning Plants", "Hyderabad (P&G Kothur), Puducherry (HUL/Jyothy Exo), Chennai (BornGood), Bengaluru (3M) & Erode", 20, "0 - 420 km", "Instant - 7.0 hrs", "Hydrothermal Green Silicate & Detergent Builder Axis", "High-Purity Rice Husk Ash >90% Silica Sodium Silicate Feedstock, Corn Glucose APG Bio-Surfactants, Dishwash Scouring Micro-Silica"),
+    (99, "Commercial Stall-Fed Sheep/Goat Fattening Ranches & Pulse-Chunni Concentrates", "Ananthapuramu, Gooty (0-25 km), Kurnool, Nandyala, Kadapa, Ballari, Shadnagar (HYD) & Erode", 20, "0 - 380 km", "Instant - 6.0 hrs", "Deccan Small-Ruminant Meat Fattening Feedlot Belt", "Toor & Bengal Gram Chunni Hulls, Groundnut Haulms & DOC 50% Protein, Cottonseed Cake & Crushed Maize TMR Fattening Pellets"),
+    (100, "Molded Biodegradable Tableware, Cups, Trays & Straws (Plastic-Ban Packaging Converters)", "Tirupati (TTD Eco-Cups), Bengaluru (Chuk/Bambrew), Hyderabad (Pappco), Chennai (Dinearth) & Gooty Hub", 20, "0 - 400 km", "Instant - 6.5 hrs", "Century Capstone 100% Circular Agro-Packaging Loop", "Pressed Groundnut Shell & Cotton Stalk Fiber Pulp, Broken Rice Drinking-Straw Flour, Hydrophobic Corn-Rice Barrier Glaze")
 ]
 
 def main():
@@ -434,7 +440,13 @@ def main():
                 elif idx <= 2620: tier_num = 91
                 elif idx <= 2640: tier_num = 92
                 elif idx <= 2660: tier_num = 93
-                else: tier_num = 94
+                elif idx <= 2680: tier_num = 94
+                elif idx <= 2700: tier_num = 95
+                elif idx <= 2720: tier_num = 96
+                elif idx <= 2740: tier_num = 97
+                elif idx <= 2760: tier_num = 98
+                elif idx <= 2780: tier_num = 99
+                else: tier_num = 100
 
                 cursor.execute("""
                 INSERT INTO b2b_buyers (id, buyer_code, business_name, tier_number, category, town, region, key_crops_demanded, procurement_profile, address_landmark, contact_channel)

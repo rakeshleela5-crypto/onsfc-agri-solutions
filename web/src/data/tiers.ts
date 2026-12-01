@@ -1044,5 +1044,71 @@ export const MARKET_TIERS: MarketTier[] = [
     highway: "Aquarium & Exotic Avian Pet Nutrition Grid",
     dominantCommodities: "Zero-Dust Golden Foxtail Millet Korra Whole Seed (Setaria italica), Floating Rice-Starch/Groundnut DOC Koi Pellets & Byadgi Pigment",
     keyBuyers: ["Kolathur Ornamental Koi & Fish Hatcheries (Chennai)", "Kolathur Exotic Birdseed & Korra Wholesalers", "Ananthapuramu & Gooty Dryland Korra Exporters", "Bengaluru Hebbal Avian & Racing Pigeon Guild", "Hyderabad Begum Bazaar Pet/Aqua Feed Hub", "Taiyo Pluss Aquarium Fish Food Co-Packers (Chennai)", "Petslife / Boltz & Heads Up For Tails Fulfillment"]
+  },
+  {
+    tierNumber: 95,
+    name: "Craft Microbreweries, Millet Beer & Artisanal Rice Lager Adjuncts",
+    region: "Bengaluru (100+ Breweries: Toit/Geist/Arbor), Hyderabad (Zero40/Ironhill), Mysuru (Bira) & Puducherry",
+    buyerCount: 20,
+    distanceKm: "0 - 420 km",
+    transitHours: "Instant - 7.0 hrs",
+    highway: "Craft Beer & Artisanal Grain Distilling Trunk",
+    dominantCommodities: "Flaked High-Amylose Broken Rice & RNR 15048, Kiln-Malted Karnataka Ragi & Jowar, Yellow Maize Flakes & Teja Chilli Adjuncts",
+    keyBuyers: ["Toit Brewpub (Indiranagar Bengaluru)", "Geist Brewing Factory (Ragi Ales, Bengaluru)", "Arbor Brewing & Windmills Craftworks", "Bira 91 (Mysuru Contract Craft Brewing)", "Zero40 Brewing (Chilli Porters & Rice Lagers, HYD)", "Ironhill & Byg Brewski Mega Brewpubs", "Paul John & Amrut Craft Malt Distillers"]
+  },
+  {
+    tierNumber: 96,
+    name: "Mega Commercial Laundries, Railway Linen & 5-Star Hotel Shirt/Bedroll Starch Finishers",
+    region: "Chennai (Basin Bridge Rail), Guntakal Railway (20 km), Bengaluru (Taj/ITC), Hyderabad & Tirupati",
+    buyerCount: 20,
+    distanceKm: "0 - 400 km",
+    transitHours: "Instant - 6.5 hrs",
+    highway: "Railways & Luxury Hospitality Linen Finish Grid",
+    dominantCommodities: "Instant Cold-Soluble Pre-Gelatinized White Broken Rice Laundry Starch, Modified Yellow Corn Veshti/Shirt Crisp Sizing",
+    keyBuyers: ["Southern Railway Basin Bridge Linen Laundries (Chennai)", "South Central Railway Laundries (Guntakal 20 km & HYD)", "SWR Yeshwanthpur & Mysuru Bedroll Laundries", "Taj Hotels IHCL & ITC Grand Chola Laundries", "Spin Cycles / Laundrokart / Tumbledry Dark-Laundries", "Apollo / Manipal / KIMS Barrier-Starch Laundries", "Madurai & Coimbatore Wedding Silk-Dhoti Finishers"]
+  },
+  {
+    tierNumber: 97,
+    name: "Chocolate Crackle Rice-Crisps, Candy Starch Molding & Wafer Confectionery Co-Packers",
+    region: "Sri City (Cadbury/Mars), Chennai (Lotte/Parry's), Mysuru (Nestle), Puttur (CAMPCO) & Hyderabad (Dukes)",
+    buyerCount: 20,
+    distanceKm: "0 - 450 km",
+    transitHours: "Instant - 7.5 hrs",
+    highway: "Confectionery Mogul Starch & Crackle Crunch Corridor",
+    dominantCommodities: "Extruded Puffed Broken Rice Crackle Crispies, Aflatoxin-Zero Roasted Peanut Praline Splits (<2 ppb), <5% Moisture Mogul Molding Corn Starch",
+    keyBuyers: ["Mondelez Cadbury Mega Plant (Sri City Crackle/5-Star)", "Mars Wrigley India (Snickers Peanut Line)", "Lotte India (Nemam Chennai Choco-Pie/Mogul Starch)", "Nestle India (Nanjangud KitKat/Wafer Crisps)", "CAMPCO Chocolate Factory (Puttur Krunch Bars)", "Dukes India Wafer Complex (Hyderabad)", "Hatsun Arun Icecreams Peanut/Cone Crunch (Chennai)"]
+  },
+  {
+    tierNumber: 98,
+    name: "Eco-Detergent Builders, Bio-Surfactants & Alkaline Rice-Silicate Cleaning Plants",
+    region: "Hyderabad (P&G Kothur), Puducherry (HUL/Jyothy Exo), Chennai (BornGood), Bengaluru (3M) & Erode",
+    buyerCount: 20,
+    distanceKm: "0 - 420 km",
+    transitHours: "Instant - 7.0 hrs",
+    highway: "Hydrothermal Green Silicate & Detergent Builder Axis",
+    dominantCommodities: "High-Purity Rice Husk Ash >90% Silica Sodium Silicate Feedstock, Corn Glucose APG Bio-Surfactants, Dishwash Scouring Micro-Silica",
+    keyBuyers: ["Procter & Gamble (Hyderabad Kothur Mega Detergent)", "Hindustan Unilever Clean Future (Pondy & Hosur)", "Jyothy Labs Exo/Pril (Puducherry)", "Erode & Ananthapuramu Hydrothermal Silicate Furnaces", "BornGood / Beco Green Dishwash Strips", "3M India Scotch-Brite Silica Scrubbers (Bengaluru)", "Rayalaseema Hydrothermal RHA Sodium Silicate Reactor"]
+  },
+  {
+    tierNumber: 99,
+    name: "Commercial Stall-Fed Sheep/Goat Fattening Ranches & Pulse-Chunni Concentrates",
+    region: "Ananthapuramu, Gooty (0-25 km), Kurnool, Nandyala, Kadapa, Ballari, Shadnagar (HYD) & Erode",
+    buyerCount: 20,
+    distanceKm: "0 - 380 km",
+    transitHours: "Instant - 6.0 hrs",
+    highway: "Deccan Small-Ruminant Meat Fattening Feedlot Belt",
+    dominantCommodities: "Toor & Bengal Gram Chunni Hulls, Groundnut Haulms & DOC 50% Protein, Cottonseed Cake & Crushed Maize TMR Fattening Pellets",
+    keyBuyers: ["Ananthapuramu Sheep/Goat Ranches Guild (Kalyandurg)", "Gooty & Pamidi Livestock Feedlots (0-25 km)", "Kurnool & Adoni Deccani Mutton Fattening Consortium", "Nandyala Nellore Jodipi Sheep Breeding Farms", "Allanasons Zaheerabad Export Quarantine Feedlots", "Licious & FreshToHome Contract Ranches", "Rayalaseema Toor Chunni & TMR Pellet Mill (Gooty)"]
+  },
+  {
+    tierNumber: 100,
+    name: "Molded Biodegradable Tableware, Cups, Trays & Straws (Plastic-Ban Packaging Converters)",
+    region: "Tirupati (TTD Eco-Cups), Bengaluru (Chuk/Bambrew), Hyderabad (Pappco), Chennai (Dinearth) & Gooty Hub",
+    buyerCount: 20,
+    distanceKm: "0 - 400 km",
+    transitHours: "Instant - 6.5 hrs",
+    highway: "Century Capstone 100% Circular Agro-Packaging Loop",
+    dominantCommodities: "Pressed Groundnut Shell & Cotton Stalk Fiber Pulp, Broken Rice Drinking-Straw Flour, Hydrophobic Corn-Rice Barrier Glaze",
+    keyBuyers: ["Chuk / Yash Pakka Agro-Tableware (Bengaluru)", "Dinearth & Ecoware Thermo-Molders (Sriperumbudur)", "Pappco Greenware Clamshell Boxes (Hyderabad)", "Bambrew Edible Broken-Rice Straws (Bengaluru)", "Tirupati Zero-Plastic Temple Prasadam Cup Molders", "IRCTC & Indigo Eco-Meal Tray Converters", "ONSFC Century Circular Agro-Fiber Tableware Complex"]
   }
 ];
