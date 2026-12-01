@@ -22,7 +22,7 @@ import datetime
 DATA_DIR = r"C:\Users\rakes\.gemini\antigravity\scratch\onsfc-agri-solutions\data"
 DB_PATH = os.path.join(DATA_DIR, "onsfc_database.db")
 SQL_DUMP_PATH = os.path.join(DATA_DIR, "onsfc_supabase_seed.sql")
-BUYERS_CSV = os.path.join(DATA_DIR, "ONSFC_Master_Consolidated_2120_B2B_Buyers.csv")
+BUYERS_CSV = os.path.join(DATA_DIR, "ONSFC_Master_Consolidated_2240_B2B_Buyers.csv")
 
 VILLAGES_DATA = [
     (1, "Gooty Rural", "గుత్తి రూరల్", 0.0, 340, "Red Sandy Loam & Black Cotton", "Sona Masoori Paddy, Groundnut, Toor Dal", "ONSFC Central Hub, NH-44"),
@@ -132,7 +132,13 @@ TIERS_DATA = [
     (63, "High-ASTA Natural Color & Ultra-High Capsaicin Oleoresin Extractors", "Kolenchery (Kochi), Karimnagar, Byadgi, Erode, Guntur Spices Park & Gooty Hub", 20, "0 - 480 km", "Instant - 8.0 hrs", "Global Spice Oleoresin & Pharma Extraction Grid", "Sun-Dried Guntur Teja Chillies (35,000-85,000 SHU Capsaicin), Byadgi Red Chillies (120-180 ASTA Natural Color), Stemless Chillies"),
     (64, "Vitrified Ceramic Tiles, Sanitaryware & Green Ceramic Body Binders", "Chittoor, Sriperumbudur, Samalkot (RAK Ceramics), Karaikal & Gooty Hub", 20, "0 - 420 km", "Instant - 6.5 hrs", "Vitrified Ceramic & Sanitaryware Freight Corridor", "Rice Husk Ash Reactive Amorphous Micro-Silica (88-95% SiO2 Body Densifier), Modified Yellow Corn Starch & Broken Rice Green Binders"),
     (65, "Traditional Chewing Tobacco, Curing & Specialty Snuff Formulation Hubs", "Nandyal (Snuff Capital), Chirala (ITC Leaf), Guntur, Chennai & Madurai", 20, "75 - 380 km", "1.2 - 6.0 hrs", "Historic Snuff & Tobacco Curing Arteries", "100% Filtered & Wood-Pressed Pure Groundnut Oil (Moisture Sealant & Aroma Carrier), Roasted Gram Putnalu Fine Flour, Broken Rice Dusting Flour"),
-    (66, "Compostable Bioplastics, Biodegradable Polymers & Biocomposite Compounders", "Sriperumbudur (Natur-Tec), Bengaluru, Sri City, Hyderabad & Gooty Hub", 20, "0 - 340 km", "Instant - 5.5 hrs", "Clean-Tech Biopolymer Compounding Grid", "Thermoplastic Yellow Corn Starch (TPS), High-Starch Broken Rice Flour (<1% Moisture), Micro-Milled Groundnut Shell Flour 100-Mesh")
+    (66, "Compostable Bioplastics, Biodegradable Polymers & Biocomposite Compounders", "Sriperumbudur (Natur-Tec), Bengaluru, Sri City, Hyderabad & Gooty Hub", 20, "0 - 340 km", "Instant - 5.5 hrs", "Clean-Tech Biopolymer Compounding Grid", "Thermoplastic Yellow Corn Starch (TPS), High-Starch Broken Rice Flour (<1% Moisture), Micro-Milled Groundnut Shell Flour 100-Mesh"),
+    (67, "Sacred Temple Trusts, Prasadam Units & Pilgrimage Annadhanam Mega-Kitchens", "Tirumala (TTD), Mantralayam, Ahobilam, Srisailam, Kasapuram (Guntakal) & Gooty", 20, "0 - 245 km", "Instant - 4.5 hrs", "Rayalaseema & Sanctum Sacred Provisioning Axis", "Naturally Aged Sona Masoori BPT 5204, Sortex Desi Bengal Gram (Tirupati Laddu Besan), Unpolished Toor Dal, Pure Groundnut Oil"),
+    (68, "Rayalaseema Cement Mega Plants & Captive Power Biomass Co-Firing", "Tadipatri (50 km), Kadapa, Yerraguntla, Nandyal (JSW Cement) & Gooty Hub", 20, "0 - 150 km", "Instant - 2.5 hrs", "NH-67 / SH-30 Rayalaseema Cement Kiln Grid", "Groundnut Shells / Hulls Biomass Fuel (GCV >4,000 kcal/kg for Kilns & CPPs), Rice Husk Ash Pozzolana, Colony Township Food Staples"),
+    (69, "Heavy Steel Industrial Canteens, Sponge Iron & Mandakki Roasting Clusters", "Ballari (85 km - JSW Steel & Cowl Bazaar), Guntakal Railway HQ (20 km) & Ananthapuramu", 20, "0 - 100 km", "Instant - 1.5 hrs", "NH-67 / NH-44 Steel, Mining & Railway Corridor", "Aged Sona Masoori Rice, High-Expansion Broken Rice & Paddy (Mandakki), Desi Bengal Gram Whole (Ballari Putnalu), Unpolished Toor Dal"),
+    (70, "Certified Hybrid Seed Processing, Crop Conditioning & Foundation Centers", "Nandyala Seed Capital (78 km), Kurnool, Kadiri, Patancheru (ICRISAT) & Gooty Hub", 20, "0 - 300 km", "Instant - 4.5 hrs", "NH-40 Rayalaseema Certified Seed Artery", "Foundation Seed Cotton Kapas, Bold Groundnut Pods (K-6/Kadiri Lepakshi), Yellow Maize Foundation Seeds, Dry Red Chilli Seed Pods"),
+    (71, "Corporate IT Park Centralized Commissaries & Cloud Kitchen Consortia", "Bengaluru (Manyata, Ecospace, E-City) & Hyderabad (HITEC, Genome Valley)", 20, "280 - 310 km", "4.5 hrs Express", "NH-44 Dual Mega-Metro Tech & Pharma Trunk", "Aged Sona Masoori Rice, Low-GI RNR 15048, Pharmaceutical Excipient Maize Starch, Grain Spirits Fermentation Maize & Broken Rice"),
+    (72, "Export Textile Workforce Canteens & Ocean-Going Port Ship-Chandlers", "Tiruppur, Coimbatore, Chennai Port, Ennore Port, Hosur, Sriperumbudur & Vellore", 20, "250 - 450 km", "4.5 - 7.5 hrs", "Chennai-Tiruppur Maritime & Textile Spine", "Vacuum-Packed Moisture-Controlled Aged Rice, Machine-Cleaned Cotton Bales (29-31mm), Unpolished Dals, Long-Voyage Maritime Dry Provisions")
 ]
 
 def main():
@@ -378,7 +384,13 @@ def main():
                 elif idx <= 2060: tier_num = 63
                 elif idx <= 2080: tier_num = 64
                 elif idx <= 2100: tier_num = 65
-                else: tier_num = 66
+                elif idx <= 2120: tier_num = 66
+                elif idx <= 2140: tier_num = 67
+                elif idx <= 2160: tier_num = 68
+                elif idx <= 2180: tier_num = 69
+                elif idx <= 2200: tier_num = 70
+                elif idx <= 2220: tier_num = 71
+                else: tier_num = 72
 
                 cursor.execute("""
                 INSERT INTO b2b_buyers (id, buyer_code, business_name, tier_number, category, town, region, key_crops_demanded, procurement_profile, address_landmark, contact_channel)

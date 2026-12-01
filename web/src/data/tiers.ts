@@ -736,5 +736,71 @@ export const MARKET_TIERS: MarketTier[] = [
     highway: "Clean-Tech Biopolymer Compounding Grid",
     dominantCommodities: "Thermoplastic Yellow Corn Starch (TPS), High-Starch Broken Rice Flour (<1% Moisture), Micro-Milled Groundnut Shell Flour 100-Mesh",
     keyBuyers: ["Natur-Tec India (Sriperumbudur Biopolymer Facility)", "Truegreen Luxus Bioplastics (Electronic City)", "Ecolife Biodegradables (Ambattur)", "Greendot Bioplastics India (Peenya)", "Bio-Tec Environmental India (Pashamylaram)", "Harita Fehrer (Automotive Shell Biocomposites)", "Plantic Eco-Films (Sri City SEZ)"]
+  },
+  {
+    tierNumber: 67,
+    name: "Sacred Temple Trusts, Prasadam Units & Pilgrimage Annadhanam Mega-Kitchens",
+    region: "Tirumala (TTD), Mantralayam, Ahobilam, Srisailam, Kasapuram (Guntakal) & Gooty",
+    buyerCount: 20,
+    distanceKm: "0 - 245 km",
+    transitHours: "Instant - 4.5 hrs",
+    highway: "Rayalaseema & Sanctum Sacred Provisioning Axis",
+    dominantCommodities: "Naturally Aged Sona Masoori BPT 5204, Sortex Desi Bengal Gram (Tirupati Laddu Besan), Unpolished Toor Dal, Pure Groundnut Oil",
+    keyBuyers: ["Tirumala Tirupati Devasthanams (TTD) Nitya Annaprasadam", "TTD Potu (Tirupati Laddu Prasadam)", "Sri Raghavendra Swamy Mutt (Mantralayam)", "Sri Ahobila Narasimha Swamy Devasthanam", "Sri Bhramaramba Mallikarjuna Swamy (Srisailam)", "Sri Kasapuram Nettikanti Anjaneya Trust", "ISKCON Bengaluru (Akshaya Patra)"]
+  },
+  {
+    tierNumber: 68,
+    name: "Rayalaseema Cement Mega Plants & Captive Power Biomass Co-Firing",
+    region: "Tadipatri (50 km), Kadapa, Yerraguntla, Nandyal (JSW Cement) & Gooty Hub",
+    buyerCount: 20,
+    distanceKm: "0 - 150 km",
+    transitHours: "Instant - 2.5 hrs",
+    highway: "NH-67 / SH-30 Rayalaseema Cement Kiln Grid",
+    dominantCommodities: "Groundnut Shells / Hulls Biomass Fuel (GCV >4,000 kcal/kg for Kilns & CPPs), Rice Husk Ash Pozzolana, Colony Township Food Staples",
+    keyBuyers: ["UltraTech Cement (AP Cement Works, Tadipatri)", "Penna Cement (Tadipatri & Talaricheruvu)", "Dalmia Bharat Cement (Kadapa)", "Bharathi Cement Vicat (Kadapa)", "Zuari Cement (Yerraguntla)", "JSW Cement (Nandyal)", "Ramco Cements (Kolimigundla)"]
+  },
+  {
+    tierNumber: 69,
+    name: "Heavy Steel Industrial Canteens, Sponge Iron & Mandakki Roasting Clusters",
+    region: "Ballari (85 km - JSW Steel & Cowl Bazaar), Guntakal Railway HQ (20 km) & Ananthapuramu",
+    buyerCount: 20,
+    distanceKm: "0 - 100 km",
+    transitHours: "Instant - 1.5 hrs",
+    highway: "NH-67 / NH-44 Steel, Mining & Railway Corridor",
+    dominantCommodities: "Aged Sona Masoori Rice, High-Expansion Broken Rice & Paddy (Mandakki), Desi Bengal Gram Whole (Ballari Putnalu), Unpolished Toor Dal",
+    keyBuyers: ["JSW Steel Vijayanagar Works Commissaries (Toranagallu)", "Ballari Cowl Bazaar Puffed Rice (Mandakki) Guild", "Ballari Putnalu Roasted Gram Cluster", "Guntakal South Central Railway (SCR) Division HQ", "Kia India & Vendor Townships (Penukonda)", "MSPL Baldota Pellet Plant (Hospet)", "Sri Sathya Sai Central Trust (Prasanthi Nilayam)"]
+  },
+  {
+    tierNumber: 70,
+    name: "Certified Hybrid Seed Processing, Crop Conditioning & Foundation Centers",
+    region: "Nandyala Seed Capital (78 km), Kurnool, Kadiri, Patancheru (ICRISAT) & Gooty Hub",
+    buyerCount: 20,
+    distanceKm: "0 - 300 km",
+    transitHours: "Instant - 4.5 hrs",
+    highway: "NH-40 Rayalaseema Certified Seed Artery",
+    dominantCommodities: "Foundation Seed Cotton Kapas, Bold Groundnut Pods (K-6/Kadiri Lepakshi), Yellow Maize Foundation Seeds, Dry Red Chilli Seed Pods",
+    keyBuyers: ["Nuziveedu Seeds (Nandyal Conditioning Base)", "Kaveri Seed Company (Nandyal)", "Ganga Kaveri Seeds (Orvakal Kurnool)", "Sri Rama Agri Genetics (Nandyal)", "Kadiri Lepakshi Groundnut Seed Union", "Bayer CropScience DeKalb (Medchal)", "Corteva Agriscience Pioneer"]
+  },
+  {
+    tierNumber: 71,
+    name: "Corporate IT Park Centralized Commissaries & Cloud Kitchen Consortia",
+    region: "Bengaluru (Manyata, Ecospace, E-City) & Hyderabad (HITEC, Genome Valley)",
+    buyerCount: 20,
+    distanceKm: "280 - 310 km",
+    transitHours: "4.5 hrs Express",
+    highway: "NH-44 Dual Mega-Metro Tech & Pharma Trunk",
+    dominantCommodities: "Aged Sona Masoori Rice, Low-GI RNR 15048, Pharmaceutical Excipient Maize Starch, Grain Spirits Fermentation Maize & Broken Rice",
+    keyBuyers: ["Compass Group India (Manyata & Ecospace)", "Sodexo India (Hyderabad HITEC City)", "HungerBox Corporate Food Tech", "Rebel Foods (Behrouz Biryani & LunchBox)", "Infosys Mega Food Courts (Electronic City & Mysuru)", "United Spirits Diageo (Grain Distilleries)", "Dr. Reddy's Laboratories (Pharma Starch Binders)"]
+  },
+  {
+    tierNumber: 72,
+    name: "Export Textile Workforce Canteens & Ocean-Going Port Ship-Chandlers",
+    region: "Tiruppur, Coimbatore, Chennai Port, Ennore Port, Hosur, Sriperumbudur & Vellore",
+    buyerCount: 20,
+    distanceKm: "250 - 450 km",
+    transitHours: "4.5 - 7.5 hrs",
+    highway: "Chennai-Tiruppur Maritime & Textile Spine",
+    dominantCommodities: "Vacuum-Packed Moisture-Controlled Aged Rice, Machine-Cleaned Cotton Bales (29-31mm), Unpolished Dals, Long-Voyage Maritime Dry Provisions",
+    keyBuyers: ["Tiruppur Exporters Association (TEA) Mill Canteens", "KPR Mill Limited (Coimbatore Hostels & Spinning)", "Chennai Port & Ennore Ocean Vessel Ship-Chandlers", "Kattupalli & Krishnapatnam Deepwater Chandlers", "Sriperumbudur Hyundai & Foxconn Dormitories", "VIT Vellore & SRM Kattankulathur Hostels", "Erode Spice Grinders & Salem SAGOSERVE"]
   }
 ];
