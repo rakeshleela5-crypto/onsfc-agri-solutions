@@ -912,5 +912,71 @@ export const MARKET_TIERS: MarketTier[] = [
     highway: "Agro-Mycology Spawn & Floriculture Grid",
     dominantCommodities: "Autoclave-Grade Whole Jowar & Bajra Mother-Spawn Grains, Cottonseed Hulls & Groundnut Shell Substrate, Groundnut DOC Nitrogen Booster",
     keyBuyers: ["IIHR & Hessarghatta Mushroom Park (Bengaluru)", "Moinabad Button Mushroom Mega Tunnels (Hyderabad)", "Coimbatore & Pollachi Mushroom Spawn Co-ops", "Kadiyam Mega Commercial Nursery Compounders", "Ugaoo / TrustBasket Soil Media (Hoskote)", "Hosur Export Floriculture Polyhouses", "Adoni Cottonseed Hull Mushroom Compost Guild (55 km)"]
+  },
+  {
+    tierNumber: 83,
+    name: "Surgical Absorbent Cotton Wool, Medical Gauze & Sterile Hospital Bandage Mills",
+    region: "Rajapalayam (TN Capital), Adoni (55 km), Kurnool, Madurai, Bengaluru & Hyderabad",
+    buyerCount: 20,
+    distanceKm: "0 - 480 km",
+    transitHours: "Instant - 8.0 hrs",
+    highway: "MedTech Surgical Absorbent Cotton Corridor",
+    dominantCommodities: "Delinted Short-Staple Raw Seed Cotton Kapas, Bleaching-Grade Cotton Comber Noil Bales, Starch Talc-Free Medical Powder",
+    keyBuyers: ["Rajapalayam Surgical Cotton & Medical Dressing Guild", "Sri Ramco Surgical Cotton & Gauze Products", "Jayalakshmi Surgical Cotton Mills", "Adoni Medical Absorbent Cotton Guild (55 km)", "Medsource Ozone Biomedicals (Bengaluru)", "Chatrapatti Medical Bandage Loom Guild (TN)", "Aegis Medical Dressings (Hyderabad)"]
+  },
+  {
+    tierNumber: 84,
+    name: "Commercial Mega-Bakeries, Gluten-Free Dust Flours & Pizza/Bun Dough Premix Factories",
+    region: "Hyderabad (Karachi Bakery), Bengaluru (Jubilant Domino's & Iyengar Guild), Chennai (Modern Bread)",
+    buyerCount: 20,
+    distanceKm: "0 - 400 km",
+    transitHours: "Instant - 6.5 hrs",
+    highway: "Automated Conveyor Bakery & QSR Artery",
+    dominantCommodities: "Golden Yellow Cornmeal Polenta Release Agent, Blanched Roasted Peanut Cookie Splits, Pure Filtered Groundnut Oil",
+    keyBuyers: ["Karachi Bakery India (Hyderabad Mega Factories)", "Jubilant FoodWorks (Domino's Pizza Dough Cornmeal)", "Modern Food Enterprises (Bimbo Bakeries South)", "Bengaluru Authentic Iyengar Bakery Federation", "Puratos Food Ingredients South (Bengaluru)", "Unibic Foods India (Peenya Cookie Factory)", "Subway / Pizza Hut Contract Bakeries (Bidadi)"]
+  },
+  {
+    tierNumber: 85,
+    name: "Millet Breakfast Cereals, Ragi Malt & Instant Nutri-Porridge Health Giants",
+    region: "Bengaluru (Tata Soulfull), Malur (Aashirvaad), Ananthapuramu, Kurnool, Hyderabad (IIMR) & Chennai",
+    buyerCount: 20,
+    distanceKm: "0 - 420 km",
+    transitHours: "Instant - 7.0 hrs",
+    highway: "Clean-Label Ancient Millet Cereal Grid",
+    dominantCommodities: "Karnataka Ragi Finger Millet, Foxtail Millet Korra, Jowar & Bajra Flakes, Broken Rice Puffs & Sprouted Health Malts",
+    keyBuyers: ["Tata Consumer Soulfull (Kumbalgodu Ragi Mega Plant)", "Aashirvaad Nature's Superfoods (Malur Food Park)", "24 Mantra Millet Muesli & Malt (Hyderabad)", "Ananthapuramu Dryland Millet FPO Federation", "Manna Health Mix (Chennai Sathumaavu)", "Troo Good Millet-Peanut Chikki Mega Plants", "IIMR Nutrihub Startups (Rajendranagar)"]
+  },
+  {
+    tierNumber: 86,
+    name: "Automotive Disc Brake Pads, Clutch Facings & Asbestos-Free Friction Material Plants",
+    region: "Chennai (Brakes India, Rane, Sundaram), Madurai, Hyderabad (Rane), Hosur & Tadipatri",
+    buyerCount: 20,
+    distanceKm: "0 - 420 km",
+    transitHours: "Instant - 7.0 hrs",
+    highway: "Automotive & Railway NAO Friction Corridor",
+    dominantCommodities: "Micronized Rice Husk Ash Amorphous Silica (90% SiO2 Friction Modifier), Pulverized Groundnut Shell Bio-Filler 200-Mesh, Cotton Cords",
+    keyBuyers: ["Brakes India (TVS Group - Padi & Sholinghur)", "Rane Brake Lining (Ambattur & Hyderabad)", "Sundaram Brake Linings (Padi & Madurai)", "Setco & Valeo Clutch Facings (Oragadam)", "ASK Automotive Brake Shoes (Hosur & Kolar)", "Indian Railways Composite Brake Block Vendors", "Ballari Mining Dumper Heavy Brake Relining"]
+  },
+  {
+    tierNumber: 87,
+    name: "Pharma API Activated Carbon & Gold-Mining Carbon-in-Leach (CIL) Decolorizing Reactors",
+    region: "Hutti Gold Mines (Ballari Belt), Jonnagiri Gold (18 km), Hyderabad Pharma API, Coimbatore & Tuticorin",
+    buyerCount: 20,
+    distanceKm: "0 - 480 km",
+    transitHours: "Instant - 8.0 hrs",
+    highway: "Gold Metallurgy & Pharma Purification Axis",
+    dominantCommodities: "High-Hardness Dense Groundnut Shells & Biochar Precursors (1,000+ mg/g Iodine Number), Corn Cob Pyrolysis Carbon, RHA Reductant",
+    keyBuyers: ["Hutti Gold Mines Company (Gold CIL Carbon, Near Ballari)", "Deccan Gold & Jonnagiri Gold Mine (18 km from Gooty)", "Active Carbon India (Hyderabad Pharma API Hub)", "Jacobi Carbons India (Coimbatore Steam Kilns)", "Kalpaka Chemicals (Tuticorin Activated Carbon)", "Divi's & Hetero Drugs ZLD Carbon Columns", "Tiruppur Dyeing ZLD Activated Carbon Consortia"]
+  },
+  {
+    tierNumber: 88,
+    name: "WDRA Collateral Silo Banks, NCDEX Arbitrage Houses & Agri-Fintech Procurement Giants",
+    region: "Guntakal CWC Rail-Head (20 km), Kurnool, Nandyala, Adoni, Ananthapuramu, Ballari & Tirupati",
+    buyerCount: 20,
+    distanceKm: "0 - 380 km",
+    transitHours: "Instant - 6.0 hrs",
+    highway: "Institutional Silo & Peak Off-Season Arbitrage Grid",
+    dominantCommodities: "e-NWR Collateralized Graded Dry Staples (Aged Sona Masoori, Toor Dal, Bengal Gram, Bold Groundnuts, Guntur Teja Chillies, Cotton)",
+    keyBuyers: ["CWC Guntakal Mega Rail-Siding Godown (20 km)", "Arya.ag Agri-Fintech Smart Silos (Rayalaseema)", "NCML Collateral Silos (Ballari, Kurnool & Adoni)", "Origo Commodities & StarAgri Warehousing (Nandyala)", "WayCool Foods / Jumbotail & Udaan B2B Exchanges", "NAFED & AP MARKFED Institutional Buffer Stocks", "ONSFC Gooty WDRA Silos & Off-Season Arbitrage Vault"]
   }
 ];

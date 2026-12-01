@@ -22,7 +22,7 @@ import datetime
 DATA_DIR = r"C:\Users\rakes\.gemini\antigravity\scratch\onsfc-agri-solutions\data"
 DB_PATH = os.path.join(DATA_DIR, "onsfc_database.db")
 SQL_DUMP_PATH = os.path.join(DATA_DIR, "onsfc_supabase_seed.sql")
-BUYERS_CSV = os.path.join(DATA_DIR, "ONSFC_Master_Consolidated_2440_B2B_Buyers.csv")
+BUYERS_CSV = os.path.join(DATA_DIR, "ONSFC_Master_Consolidated_2560_B2B_Buyers.csv")
 
 VILLAGES_DATA = [
     (1, "Gooty Rural", "గుత్తి రూరల్", 0.0, 340, "Red Sandy Loam & Black Cotton", "Sona Masoori Paddy, Groundnut, Toor Dal", "ONSFC Central Hub, NH-44"),
@@ -148,7 +148,13 @@ TIERS_DATA = [
     (79, "Silk & Fine Handloom Weaver Warp Sizing Cooperatives (Natural Rice Kanji Starch)", "Dharmavaram (85 km), Yemmiganur, Gadwal, Pochampally, Kanchipuram (TN), Arni & Salem", 20, "0 - 420 km", "Instant - 7.0 hrs", "Heritage Silk & Cotton Handloom Corridors", "High-Gelatinization Idli Broken Rice Kanji Sizing Flour, Yellow Corn Warp Sizing Starch, Wood-Pressed Groundnut Oil Yarn Polish"),
     (80, "Peanut Butter Export Co-Packers & Commercial Chikki (Peanut Brittle) Hubs", "Kovilpatti (GI Chikki), Kadiri, Ananthapuramu, Bengaluru (Pintola/Yoga Bar) & Hyderabad (Sundrop)", 20, "0 - 480 km", "Instant - 8.0 hrs", "Protein Nut-Butter & Peanut Brittle Belt", "Optical-Sorted Blanched Bold Groundnut Splits (<2 ppb Aflatoxin Tested), Jumbo Roasted Groundnut Kernels, Wood-Pressed Oil Stabilizer"),
     (81, "Quarry, Slab Polishing, Granite Gang-Saw Slurry Thickeners & Mess Consortia", "Bethamcherla (55 km), Tadipatri (50 km), Dhone (25 km), Chimakurthy, Krishnagiri & Jigani", 20, "0 - 380 km", "Instant - 6.0 hrs", "Stone Slab, Lime Kiln & Granite Belt", "De-Oiled Corn/Broken Rice Starch Slurry Flocculants, Rice Husk Ash Epoxy Resin Stone Filler, Groundnut Hulls Kiln Fuel & Mess Staples"),
-    (82, "Commercial Mushroom Spawn Media & Biotech Nursery Substrate Blenders", "Bengaluru (Hessarghatta), Hyderabad (Moinabad), Coimbatore, Kadiyam, Hosur & Adoni (55 km)", 20, "0 - 420 km", "Instant - 7.0 hrs", "Agro-Mycology Spawn & Floriculture Grid", "Autoclave-Grade Whole Jowar & Bajra Mother-Spawn Grains, Cottonseed Hulls & Groundnut Shell Substrate, Groundnut DOC Nitrogen Booster")
+    (82, "Commercial Mushroom Spawn Media & Biotech Nursery Substrate Blenders", "Bengaluru (Hessarghatta), Hyderabad (Moinabad), Coimbatore, Kadiyam, Hosur & Adoni (55 km)", 20, "0 - 420 km", "Instant - 7.0 hrs", "Agro-Mycology Spawn & Floriculture Grid", "Autoclave-Grade Whole Jowar & Bajra Mother-Spawn Grains, Cottonseed Hulls & Groundnut Shell Substrate, Groundnut DOC Nitrogen Booster"),
+    (83, "Surgical Absorbent Cotton Wool, Medical Gauze & Sterile Hospital Bandage Mills", "Rajapalayam (TN Capital), Adoni (55 km), Kurnool, Madurai, Bengaluru & Hyderabad", 20, "0 - 480 km", "Instant - 8.0 hrs", "MedTech Surgical Absorbent Cotton Corridor", "Delinted Short-Staple Raw Seed Cotton Kapas, Bleaching-Grade Cotton Comber Noil Bales, Starch Talc-Free Medical Powder"),
+    (84, "Commercial Mega-Bakeries, Gluten-Free Dust Flours & Pizza/Bun Dough Premix Factories", "Hyderabad (Karachi Bakery), Bengaluru (Jubilant Domino's & Iyengar Guild), Chennai (Modern Bread)", 20, "0 - 400 km", "Instant - 6.5 hrs", "Automated Conveyor Bakery & QSR Artery", "Golden Yellow Cornmeal Polenta Release Agent, Blanched Roasted Peanut Cookie Splits, Pure Filtered Groundnut Oil"),
+    (85, "Millet Breakfast Cereals, Ragi Malt & Instant Nutri-Porridge Health Giants", "Bengaluru (Tata Soulfull), Malur (Aashirvaad), Ananthapuramu, Kurnool, Hyderabad (IIMR) & Chennai", 20, "0 - 420 km", "Instant - 7.0 hrs", "Clean-Label Ancient Millet Cereal Grid", "Karnataka Ragi Finger Millet, Foxtail Millet Korra, Jowar & Bajra Flakes, Broken Rice Puffs & Sprouted Health Malts"),
+    (86, "Automotive Disc Brake Pads, Clutch Facings & Asbestos-Free Friction Material Plants", "Chennai (Brakes India, Rane, Sundaram), Madurai, Hyderabad (Rane), Hosur & Tadipatri", 20, "0 - 420 km", "Instant - 7.0 hrs", "Automotive & Railway NAO Friction Corridor", "Micronized Rice Husk Ash Amorphous Silica (90% SiO2 Friction Modifier), Pulverized Groundnut Shell Bio-Filler 200-Mesh, Cotton Cords"),
+    (87, "Pharma API Activated Carbon & Gold-Mining Carbon-in-Leach (CIL) Decolorizing Reactors", "Hutti Gold Mines (Ballari Belt), Jonnagiri Gold (18 km), Hyderabad Pharma API, Coimbatore & Tuticorin", 20, "0 - 480 km", "Instant - 8.0 hrs", "Gold Metallurgy & Pharma Purification Axis", "High-Hardness Dense Groundnut Shells & Biochar Precursors (1,000+ mg/g Iodine Number), Corn Cob Pyrolysis Carbon, RHA Reductant"),
+    (88, "WDRA Collateral Silo Banks, NCDEX Arbitrage Houses & Agri-Fintech Procurement Giants", "Guntakal CWC Rail-Head (20 km), Kurnool, Nandyala, Adoni, Ananthapuramu, Ballari & Tirupati", 20, "0 - 380 km", "Instant - 6.0 hrs", "Institutional Silo & Peak Off-Season Arbitrage Grid", "e-NWR Collateralized Graded Dry Staples (Aged Sona Masoori, Toor Dal, Bengal Gram, Bold Groundnuts, Guntur Teja Chillies, Cotton)")
 ]
 
 def main():
@@ -410,7 +416,13 @@ def main():
                 elif idx <= 2380: tier_num = 79
                 elif idx <= 2400: tier_num = 80
                 elif idx <= 2420: tier_num = 81
-                else: tier_num = 82
+                elif idx <= 2440: tier_num = 82
+                elif idx <= 2460: tier_num = 83
+                elif idx <= 2480: tier_num = 84
+                elif idx <= 2500: tier_num = 85
+                elif idx <= 2520: tier_num = 86
+                elif idx <= 2540: tier_num = 87
+                else: tier_num = 88
 
                 cursor.execute("""
                 INSERT INTO b2b_buyers (id, buyer_code, business_name, tier_number, category, town, region, key_crops_demanded, procurement_profile, address_landmark, contact_channel)
