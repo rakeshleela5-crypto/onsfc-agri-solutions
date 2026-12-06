@@ -46,6 +46,8 @@ Thumbs.db
 
 # Oversized raw scrape archives & binary SQLite (>100MB GitHub limit; slim clean CSVs remain tracked)
 data/onsfc_5000_live_gmaps_verified.csv
+data/onsfc_fast_gmaps_verified.csv
 data/ONSFC_CallReady_Phone_Verified_Buyers.csv
 data/onsfc_database.db
-data/_active_50k_chunk.txt
+data/_*
+data/*.resume.json

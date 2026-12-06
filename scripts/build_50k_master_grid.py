@@ -26,6 +26,8 @@ PRIOR_FILES = [
     "batch7d_10k.txt",
     "batch8a_10k.txt",
     "batch8b_10k.txt",
+    "batch9_rayalaseema_cross10k.txt",
+    "batch10_metro_cross10k.txt",
 ]
 
 LOCATIONS = [

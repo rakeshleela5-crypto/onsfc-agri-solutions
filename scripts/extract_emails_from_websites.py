@@ -6,6 +6,7 @@ extracts valid business email addresses, updates `ONSFC_CallReady_Phone_Verified
 `ONSFC_Email_Verified_Buyers.csv`, and SQLite table `live_verified_leads`.
 """
 
+import json
 import os
 import re
 import sqlite3
@@ -16,6 +17,7 @@ import pandas as pd
 DATA_DIR = r"C:\Users\rakes\.gemini\antigravity\scratch\onsfc-agri-solutions\data"
 CALL_CSV = os.path.join(DATA_DIR, "ONSFC_CallReady_Phone_Verified_Buyers.csv")
 EMAIL_CSV = os.path.join(DATA_DIR, "ONSFC_Email_Verified_Buyers.csv")
+SCANNED_CACHE = os.path.join(DATA_DIR, "_scanned_email_urls.json")
 DB_PATH = os.path.join(DATA_DIR, "onsfc_database.db")
 
 EMAIL_RE = re.compile(r"[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}")
@@ -43,7 +45,7 @@ def fetch_emails(url):
     for candidate in (u, u.rstrip("/") + "/contact", u.rstrip("/") + "/contact-us"):
         try:
             req = urllib.request.Request(candidate, headers=headers)
-            with urllib.request.urlopen(req, timeout=5) as resp:
+            with urllib.request.urlopen(req, timeout=4) as resp:
                 ctype = resp.headers.get("Content-Type", "")
                 if "text" not in ctype and "html" not in ctype and ctype:
                     continue
@@ -68,27 +70,48 @@ def main():
         print("No website column found.")
         return
 
+    url_cache = {}
+    if os.path.exists(SCANNED_CACHE):
+        try:
+            with open(SCANNED_CACHE, encoding="utf-8") as cf:
+                url_cache = json.load(cf)
+        except Exception:
+            url_cache = {}
+
     candidates = []
+    to_scan = set()
     for idx, row in df.iterrows():
         w = row.get("website", "").strip()
         existing = row.get("emails", "").strip()
-        if w.startswith("http") and not existing and not any(h in w.lower() for h in SKIP_HOSTS):
-            candidates.append((idx, w))
+        if w.startswith("http") and existing:
+            url_cache.setdefault(w, existing)
+        elif w.startswith("http") and not existing and not any(h in w.lower() for h in SKIP_HOSTS):
+            if w in url_cache:
+                if url_cache[w]:
+                    candidates.append((idx, w))
+            else:
+                candidates.append((idx, w))
+                to_scan.add(w)
 
-    print(f"Scanning {len(candidates)} unique buyer websites for business emails (24 threads)...")
-    url_cache = {}
-    unique_urls = list({w for _, w in candidates})
+    unique_urls = list(to_scan)
+    print(f"Scanning {len(unique_urls)} NEW buyer websites (cached {len(url_cache)} URLs, 32 threads)...")
 
-    with ThreadPoolExecutor(max_workers=24) as pool:
-        futs = {pool.submit(fetch_emails, u): u for u in unique_urls}
-        done = 0
-        for fut in as_completed(futs):
-            u = futs[fut]
-            url_cache[u] = fut.result()
-            done += 1
-            if done % 100 == 0 or done == len(unique_urls):
-                hits = sum(1 for v in url_cache.values() if v)
-                print(f"  Scanned {done}/{len(unique_urls)} sites -> emails found on {hits} sites")
+    if unique_urls:
+        with ThreadPoolExecutor(max_workers=32) as pool:
+            futs = {pool.submit(fetch_emails, u): u for u in unique_urls}
+            done = 0
+            for fut in as_completed(futs):
+                u = futs[fut]
+                url_cache[u] = fut.result()
+                done += 1
+                if done % 200 == 0 or done == len(unique_urls):
+                    hits = sum(1 for v in url_cache.values() if v)
+                    print(f"  Scanned {done}/{len(unique_urls)} new sites -> total cached sites with emails: {hits}")
+                    with open(SCANNED_CACHE, "w", encoding="utf-8") as cf:
+                        json.dump(url_cache, cf)
+    else:
+        with open(SCANNED_CACHE, "w", encoding="utf-8") as cf:
+            json.dump(url_cache, cf)
 
     for idx, w in candidates:
         em = url_cache.get(w, "")
@@ -96,26 +119,26 @@ def main():
             df.at[idx, "emails"] = em
 
     df.to_csv(CALL_CSV, index=False, encoding="utf-8-sig")
-    email_df = df[df["emails"].str.strip().ne("")].copy()
-    email_df.to_csv(EMAIL_CSV, index=False, encoding="utf-8-sig")
-    print(f"✓ Saved {len(email_df)} email-enriched buyer records -> {EMAIL_CSV}")
 
     # Keep Mobile-Only WhatsApp/Calling CSV synced with newly extracted emails
     mobile_only_csv = os.path.join(DATA_DIR, "ONSFC_Mobile_Only_Buyers.csv")
     mob_re = re.compile(r"^(?:\+91[\s-]*)?(?:0)?([6-9]\d{4})\s(\d{5})$|^(?:\+91[\s-]*)?([6-9]\d{9})$")
     df["mobile_10_digit"] = df["phone"].apply(lambda s: re.sub(r"\D", "", str(s).strip())[-10:] if mob_re.match(str(s).strip()) else "")
+    df["whatsapp_e164"] = df["mobile_10_digit"].apply(lambda m: "+91" + m if m else "")
     mob_df = df[df["mobile_10_digit"].ne("")].copy()
-    mob_df["whatsapp_e164"] = "+91" + mob_df["mobile_10_digit"]
     mob_cols = [c for c in ["whatsapp_e164", "mobile_10_digit", "phone", "onsfc_buyer_group", "title", "category", "address", "website", "emails", "review_rating", "review_count", "link"] if c in mob_df.columns]
     mob_df[mob_cols].to_csv(mobile_only_csv, index=False, encoding="utf-8-sig")
     print(f"✓ Synced {len(mob_df)} mobile rows ({mob_df['mobile_10_digit'].nunique()} unique 10-digit mobiles) with emails -> {mobile_only_csv}")
 
-    # Export slim GitHub-friendly full 15k+ verified buyer CSV (drops bulky review/image JSON blobs)
+    # Export slim GitHub-friendly CSVs (drops bulky review/image JSON blobs to stay well under 100MB limit)
     slim_csv = os.path.join(DATA_DIR, "ONSFC_CallReady_Slim_Verified.csv")
-    df["whatsapp_e164"] = df["mobile_10_digit"].apply(lambda m: "+91" + m if m else "")
     slim_cols = [c for c in ["whatsapp_e164", "mobile_10_digit", "phone", "emails", "onsfc_buyer_group", "title", "category", "address", "website", "review_rating", "review_count", "latitude", "longitude", "link"] if c in df.columns]
     df[slim_cols].to_csv(slim_csv, index=False, encoding="utf-8-sig")
     print(f"✓ Exported {len(df)} slim full-network records -> {slim_csv}")
+
+    email_df = df[df["emails"].str.strip().ne("")].copy()
+    email_df[slim_cols].to_csv(EMAIL_CSV, index=False, encoding="utf-8-sig")
+    print(f"✓ Saved {len(email_df)} slim email-enriched buyer records -> {EMAIL_CSV}")
 
     conn = sqlite3.connect(DB_PATH)
     df.to_sql("live_verified_leads", conn, if_exists="replace", index=False)

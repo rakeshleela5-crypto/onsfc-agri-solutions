@@ -15,9 +15,16 @@ import pandas as pd
 
 DATA_DIR = r"C:\Users\rakes\.gemini\antigravity\scratch\onsfc-agri-solutions\data"
 RAW_CSV = os.path.join(DATA_DIR, "onsfc_5000_live_gmaps_verified.csv")
+FAST_CSV = os.path.join(DATA_DIR, "onsfc_fast_gmaps_verified.csv")
 CALL_READY_CSV = os.path.join(DATA_DIR, "ONSFC_CallReady_Phone_Verified_Buyers.csv")
 MOBILE_ONLY_CSV = os.path.join(DATA_DIR, "ONSFC_Mobile_Only_Buyers.csv")
 DB_PATH = os.path.join(DATA_DIR, "onsfc_database.db")
+
+NEEDED_COLS = {
+    "input_id", "link", "title", "category", "address", "website", "phone",
+    "plus_code", "review_count", "review_rating", "latitude", "longitude",
+    "cid", "status", "timezone", "price_range", "data_id", "place_id", "emails",
+}
 
 MOBILE_RE = re.compile(r"^(?:\+91[\s-]*)?(?:0)?([6-9]\d{4})\s(\d{5})$|^(?:\+91[\s-]*)?([6-9]\d{9})$")
 
@@ -36,13 +43,23 @@ def classify_group(row):
 
 
 def main():
-    if not os.path.exists(RAW_CSV):
-        print(f"No live scrape file found yet at {RAW_CSV}")
+    frames = []
+    for src in (RAW_CSV, FAST_CSV):
+        if os.path.exists(src):
+            part = pd.read_csv(
+                src,
+                low_memory=False,
+                usecols=lambda c: c.strip().lower() in NEEDED_COLS,
+            )
+            part.columns = [c.strip().lower() for c in part.columns]
+            frames.append(part)
+
+    if not frames:
+        print(f"No live scrape files found yet under {DATA_DIR}")
         return
 
-    df = pd.read_csv(RAW_CSV)
+    df = pd.concat(frames, ignore_index=True)
     print(f"Raw scraped rows loaded: {len(df)}")
-    df.columns = [c.strip().lower() for c in df.columns]
 
     # Deduplicate by title + phone + address
     subset_cols = [c for c in ["title", "phone", "address"] if c in df.columns]
@@ -74,9 +91,31 @@ def main():
     phone_count = int(df["has_phone"].sum())
 
     out_df = df.drop(columns=["has_phone"]).copy()
-    for col in ["cid", "input_id", "data_id", "place_id", "phone"]:
+    for col in ["cid", "input_id", "data_id", "place_id", "phone", "emails", "website", "link"]:
         if col in out_df.columns:
             out_df[col] = out_df[col].fillna("").astype(str)
+
+    # Preserve previously extracted website emails so incremental scrapes never lose email data
+    email_cache_csv = os.path.join(DATA_DIR, "ONSFC_Email_Verified_Buyers.csv")
+    if os.path.exists(email_cache_csv):
+        try:
+            prev_em = pd.read_csv(email_cache_csv, dtype=str).fillna("")
+            link_map = dict(zip(prev_em.get("link", ""), prev_em.get("emails", "")))
+            web_map = {w: e for w, e in zip(prev_em.get("website", ""), prev_em.get("emails", "")) if w and e}
+            if "emails" not in out_df.columns:
+                out_df["emails"] = ""
+            def restore_email(row):
+                cur = str(row.get("emails", "")).strip()
+                if cur:
+                    return cur
+                em = link_map.get(str(row.get("link", "")).strip(), "")
+                if not em:
+                    em = web_map.get(str(row.get("website", "")).strip(), "")
+                return em
+            out_df["emails"] = out_df.apply(restore_email, axis=1)
+        except Exception as exc:
+            print(f"Warning: could not merge cached emails: {exc}")
+
     out_df.to_csv(CALL_READY_CSV, index=False, encoding="utf-8-sig")
     print(f"✓ Excluded {excluded} perishable/noise rows.")
     print(f"✓ Saved {len(out_df)} unique dry-commodity live leads ({phone_count} with phone numbers) -> {CALL_READY_CSV}")
@@ -89,19 +128,29 @@ def main():
         return ""
 
     out_df["mobile_10_digit"] = out_df["phone"].apply(extract_mobile_10) if "phone" in out_df.columns else ""
+    out_df["whatsapp_e164"] = out_df["mobile_10_digit"].apply(lambda m: "+91" + m if m else "")
     mob_df = out_df[out_df["mobile_10_digit"].ne("")].copy()
-    mob_df["whatsapp_e164"] = "+91" + mob_df["mobile_10_digit"]
     mob_cols = [c for c in ["whatsapp_e164", "mobile_10_digit", "phone", "onsfc_buyer_group", "title", "category", "address", "website", "emails", "review_rating", "review_count", "link"] if c in mob_df.columns]
     mob_df[mob_cols].to_csv(MOBILE_ONLY_CSV, index=False, encoding="utf-8-sig")
     uniq_mobs = mob_df["mobile_10_digit"].nunique()
     print(f"✓ Exported {len(mob_df)} mobile-verified buyer rows ({uniq_mobs} unique 10-digit Indian mobiles) -> {MOBILE_ONLY_CSV}")
+
+    slim_csv = os.path.join(DATA_DIR, "ONSFC_CallReady_Slim_Verified.csv")
+    slim_cols = [c for c in ["whatsapp_e164", "mobile_10_digit", "phone", "emails", "onsfc_buyer_group", "title", "category", "address", "website", "review_rating", "review_count", "latitude", "longitude", "link"] if c in out_df.columns]
+    out_df[slim_cols].to_csv(slim_csv, index=False, encoding="utf-8-sig")
+    print(f"✓ Exported {len(out_df)} slim full-network records -> {slim_csv}")
     print("\nBreakdown by Buyer Group:")
     print(out_df["onsfc_buyer_group"].value_counts().to_string())
 
+    db_cols = [c for c in slim_cols + ["plus_code", "cid", "status", "timezone", "price_range"] if c in out_df.columns]
+    compact_df = out_df[db_cols].copy()
+    compact_df.to_csv(CALL_READY_CSV, index=False, encoding="utf-8-sig")
+
     conn = sqlite3.connect(DB_PATH)
-    out_df.to_sql("live_verified_leads", conn, if_exists="replace", index=False)
+    compact_df.to_sql("live_verified_leads", conn, if_exists="replace", index=False)
+    conn.execute("VACUUM")
     conn.close()
-    print(f"\n✓ Stored {len(out_df)} live leads into SQLite table `live_verified_leads` ({DB_PATH})")
+    print(f"\n✓ Stored {len(compact_df)} compact live leads into SQLite table `live_verified_leads` ({DB_PATH})")
 
 
 if __name__ == "__main__":
