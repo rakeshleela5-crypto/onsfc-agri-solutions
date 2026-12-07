@@ -78,7 +78,26 @@ GEO_RULES = [
     ("kadapa", (14.4673, 78.8242)), ("proddatur", (14.7502, 78.5481)),
     ("ongole", (15.5057, 80.0499)), ("eluru", (16.7107, 81.0952)),
     ("srikakulam", (18.2949, 83.8938)), ("vizianagaram", (18.1067, 83.3956)),
-    ("chittoor", (13.2172, 79.1003)), ("telangana", (17.85, 79.10)),
+    ("chittoor", (13.2172, 79.1003)), ("parawada", (17.6480, 83.0950)),
+    ("atchutapuram", (17.5620, 82.9760)), ("krishnapatnam", (14.2520, 80.1230)),
+    ("sri city", (13.5530, 79.9920)), ("tada", (13.5880, 80.0250)),
+    ("kuppam", (12.7470, 78.3420)), ("pashamylaram", (17.5300, 78.1870)),
+    ("patancheru", (17.5326, 78.2648)), ("jeedimetla", (17.5150, 78.4580)),
+    ("katedan", (17.3090, 78.4420)), ("nacharam", (17.4320, 78.5540)),
+    ("mallapur", (17.4420, 78.5730)), ("cherlapally", (17.4700, 78.5990)),
+    ("jadcherla", (16.7620, 78.1410)), ("banda mailaram", (17.7720, 78.6650)),
+    ("bidadi", (12.7980, 77.3820)), ("jigani", (12.7850, 77.6400)),
+    ("bommasandra", (12.8160, 77.6940)), ("dabaspet", (13.2310, 77.2410)),
+    ("narasapura", (13.1330, 78.0060)), ("vemagal", (13.1920, 78.0210)),
+    ("shiggaon", (14.9910, 75.2220)), ("byadagi", (14.6770, 75.4890)),
+    ("gangavathi", (15.4310, 76.5280)), ("sindhanur", (15.7670, 76.7570)),
+    ("baikampady", (12.9560, 74.8120)), ("ennore", (13.2200, 80.3200)),
+    ("sriperumbudur", (12.9670, 79.9470)), ("oragadam", (12.8330, 79.9490)),
+    ("gummidipoondi", (13.4060, 80.1110)), ("perundurai", (11.2750, 77.5840)),
+    ("pollachi", (10.6580, 77.0080)), ("palladam", (10.9920, 77.2850)),
+    ("virudhunagar", (9.5870, 77.9510)), ("sivakasi", (9.4530, 77.8020)),
+    ("rajapalayam", (9.4520, 77.5540)), ("theni", (10.0100, 77.4770)),
+    ("telangana", (17.85, 79.10)),
     ("karnataka", (14.52, 75.72)), ("tamil nadu", (11.12, 78.65)),
     ("andhra pradesh", (15.91, 79.74)),
 ]
@@ -282,7 +301,7 @@ def fetch_query(q: str) -> tuple[str, str, list[dict], bool]:
     return (q, qid, rows, True)
 
 
-def build_pending_queue(completed_hashes: set[str]) -> list[str]:
+def build_pending_queue(completed_hashes: set[str], query_file: str = "") -> list[str]:
     queue = []
     seen_hashes = set(completed_hashes)
 
@@ -295,7 +314,24 @@ def build_pending_queue(completed_hashes: set[str]) -> list[str]:
             seen_hashes.add(h)
             queue.append(s)
 
+    if query_file:
+        p = (
+            query_file
+            if os.path.isabs(query_file)
+            else (
+                os.path.join(ROOT, query_file)
+                if os.path.exists(os.path.join(ROOT, query_file))
+                else os.path.join(DATA_DIR, query_file)
+            )
+        )
+        if os.path.exists(p):
+            with open(p, encoding="utf-8", errors="ignore") as f:
+                for line in f:
+                    add_line(line)
+        return queue
+
     for fname in (
+        "master_phase4_industrial_exporters.txt",
         "master_50k_crisp_grid.txt",
         "master_50k_south_india_queries.txt",
         "master_50k_phase2_queries.txt",
@@ -345,6 +381,7 @@ def main():
     parser.add_argument("--workers", type=int, default=10)
     parser.add_argument("--batch-size", type=int, default=100)
     parser.add_argument("--ingest-every", type=int, default=5)
+    parser.add_argument("--query-file", type=str, default="")
     args = parser.parse_args()
 
     completed = set()
@@ -363,7 +400,7 @@ def main():
         except Exception:
             fast_completed = set()
 
-    queue = build_pending_queue(completed)
+    queue = build_pending_queue(completed, args.query_file)
     uniq_now, clean_now = current_counts()
     print(
         f"Starting Pure-HTTP Turbo Harvest -> Current Mobiles: {uniq_now} / {args.target} "
@@ -371,7 +408,7 @@ def main():
         flush=True,
     )
 
-    if uniq_now >= args.target:
+    if args.target > 0 and uniq_now >= args.target:
         print(f"Target {args.target} already reached ({uniq_now})!", flush=True)
         return
 
@@ -448,7 +485,7 @@ def main():
             if free_gb < 0.25:
                 print("LOW DISK (<0.25GB). Pausing safely.", flush=True)
                 break
-            if uniq_now >= args.target:
+            if args.target > 0 and uniq_now >= args.target:
                 print(f"TARGET REACHED! {uniq_now} >= {args.target} unique verified Indian mobile numbers!", flush=True)
                 break
 

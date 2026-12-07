@@ -42,6 +42,28 @@ def classify_group(row):
     return "Group A: Wholesale Rice, Dal, Grain, Spice, Seeds & Kirana Stockist"
 
 
+INDUSTRIAL_RULES = [
+    ("Exporters, EXIM, Ports & Overseas Trade", ("export", "exim", "importer", "overseas", "international trade", "apeda", "merchandise")),
+    ("Distillery, Ethanol, Brewery & Maize Starch", ("distiller", "ethanol", "brewery", "breweries", "starch", "glucose", "malting")),
+    ("Cotton Ginning, Spinning & Textile Sizing Mills", ("ginning", "spinning mill", "textile mill", "cotton mill", "sizing mill")),
+    ("Biomass, Briquette, Pellet, Paper & Brick Kilns", ("briquette", "biomass", "pellet", "paper mill", "brick", "kiln", "boiler")),
+    ("Cold Storage, Agro Warehouses, Sortex & APMCs", ("cold storage", "warehouse", "godown", "silo", "apmc", "mandi", "market yard", "commission agent", "sortex", "grading")),
+    ("Aquafeed, Poultry & Cattle Feed Mills", ("aquafeed", "aqua feed", "shrimp feed", "prawn feed", "fish feed", "poultry feed", "cattle feed", "animal feed", "feed mill", "hatchery")),
+    ("Edible Oil Refinery & Solvent Extraction", ("solvent extraction", "oil refinery", "oil industry", "edible oil", "oil mill", "expeller", "groundnut oil", "sesame oil", "gingelly")),
+    ("Food Processing, Ready-to-Eat, Poha/Sago/Papad/Besan", ("food processing", "agro food", "food product", "food industries", "food factory", "foods pvt", "ready to eat", "instant mix", "dehydrat", "papad", "appalam", "vermicelli", "semiya", "sago", "sabudana", "poha", "puffed rice", "murmura", "mandakki", "besan", "namkeen", "snacks", "chikki", "batter")),
+    ("Spice, Masala, Oleoresin, Coffee & Tea Processing", ("oleoresin", "spice", "masala", "chilli", "turmeric", "coffee", "chicory", "tea factory", "tea estate")),
+    ("Industrial & SEZ Catering Contractors", ("industrial catering", "factory canteen", "corporate catering", "mess contractor")),
+]
+
+
+def classify_industrial_vertical(row):
+    text = f"{row.get('title', '')} {row.get('category', '')}".lower()
+    for vertical, keywords in INDUSTRIAL_RULES:
+        if any(k in text for k in keywords):
+            return vertical
+    return ""
+
+
 def main():
     frames = []
     for src in (RAW_CSV, FAST_CSV):
@@ -139,6 +161,15 @@ def main():
     slim_cols = [c for c in ["whatsapp_e164", "mobile_10_digit", "phone", "emails", "onsfc_buyer_group", "title", "category", "address", "website", "review_rating", "review_count", "latitude", "longitude", "link"] if c in out_df.columns]
     out_df[slim_cols].to_csv(slim_csv, index=False, encoding="utf-8-sig")
     print(f"✓ Exported {len(out_df)} slim full-network records -> {slim_csv}")
+
+    out_df["industrial_vertical"] = out_df.apply(classify_industrial_vertical, axis=1)
+    ind_df = out_df[out_df["industrial_vertical"].ne("")].copy()
+    ind_csv = os.path.join(DATA_DIR, "ONSFC_Industrial_FoodProcessing_Exporters.csv")
+    ind_cols = ["industrial_vertical"] + [c for c in slim_cols if c != "industrial_vertical"]
+    ind_df[ind_cols].to_csv(ind_csv, index=False, encoding="utf-8-sig")
+    ind_mobs = ind_df["mobile_10_digit"].replace("", pd.NA).dropna().nunique()
+    print(f"✓ Exported {len(ind_df)} industrial/food-processing/exporter destination buyers ({ind_mobs} unique mobiles) -> {ind_csv}")
+
     print("\nBreakdown by Buyer Group:")
     print(out_df["onsfc_buyer_group"].value_counts().to_string())
 
