@@ -43,16 +43,17 @@ def classify_group(row):
 
 
 INDUSTRIAL_RULES = [
-    ("Exporters, EXIM, Ports & Overseas Trade", ("export", "exim", "importer", "overseas", "international trade", "apeda", "merchandise")),
-    ("Distillery, Ethanol, Brewery & Maize Starch", ("distiller", "ethanol", "brewery", "breweries", "starch", "glucose", "malting")),
-    ("Cotton Ginning, Spinning & Textile Sizing Mills", ("ginning", "spinning mill", "textile mill", "cotton mill", "sizing mill")),
-    ("Biomass, Briquette, Pellet, Paper & Brick Kilns", ("briquette", "biomass", "pellet", "paper mill", "brick", "kiln", "boiler")),
+    ("Exporters, EXIM, Ports & CFS/ICD Logistics", ("export", "exim", "importer", "overseas", "international trade", "apeda", "merchandise", "container freight", "inland container", "customs house", "customs broker", "freight forward")),
+    ("Distillery, Ethanol, Brewery & Maize/Tapioca Starch", ("distiller", "ethanol", "brewery", "breweries", "starch", "glucose", "malting", "tapioca", "corn product")),
+    ("Cotton Ginning, Pressing, Spinning & Sizing Mills", ("ginning", "pressing", "spinning mill", "textile mill", "cotton mill", "sizing")),
+    ("Corrugated Box, Kraft Paper & Starch Packaging", ("corrugated", "kraft paper", "packaging box", "carton box", "paper mill")),
+    ("Biomass Pellet, Briquette & Fly Ash Brick Kilns", ("briquette", "biomass", "biofuel", "pellet", "brick", "kiln", "boiler")),
     ("Cold Storage, Agro Warehouses, Sortex & APMCs", ("cold storage", "warehouse", "godown", "silo", "apmc", "mandi", "market yard", "commission agent", "sortex", "grading")),
-    ("Aquafeed, Poultry & Cattle Feed Mills", ("aquafeed", "aqua feed", "shrimp feed", "prawn feed", "fish feed", "poultry feed", "cattle feed", "animal feed", "feed mill", "hatchery")),
-    ("Edible Oil Refinery & Solvent Extraction", ("solvent extraction", "oil refinery", "oil industry", "edible oil", "oil mill", "expeller", "groundnut oil", "sesame oil", "gingelly")),
-    ("Food Processing, Ready-to-Eat, Poha/Sago/Papad/Besan", ("food processing", "agro food", "food product", "food industries", "food factory", "foods pvt", "ready to eat", "instant mix", "dehydrat", "papad", "appalam", "vermicelli", "semiya", "sago", "sabudana", "poha", "puffed rice", "murmura", "mandakki", "besan", "namkeen", "snacks", "chikki", "batter")),
+    ("Aquafeed, Shrimp, Poultry & Cattle Feed Mills", ("aquafeed", "aqua feed", "shrimp feed", "prawn feed", "fish feed", "poultry feed", "cattle feed", "animal feed", "feed mill", "hatchery")),
+    ("Edible Oil Refinery & Solvent Extraction", ("solvent extraction", "oil refinery", "oil industry", "edible oil", "oil mill", "expeller", "groundnut oil", "rice bran", "cottonseed oil", "sesame oil", "gingelly", "coconut oil")),
+    ("Food Processing, Flour, Dal/Dalia, Peanut, Millet & Seeds", ("food processing", "agro food", "food product", "food industries", "food factory", "foods pvt", "ready to eat", "instant mix", "dehydrat", "roller flour", "wheat mill", "fried gram", "dalia", "putnalu", "roasted gram", "bengal gram", "peanut butter", "groundnut", "millet", "cashew", "tamarind", "papad", "appalam", "vermicelli", "semiya", "sago", "sabudana", "poha", "puffed rice", "murmura", "mandakki", "besan", "namkeen", "snacks", "chikki", "batter", "seed company", "hybrid seed", "seed processing")),
     ("Spice, Masala, Oleoresin, Coffee & Tea Processing", ("oleoresin", "spice", "masala", "chilli", "turmeric", "coffee", "chicory", "tea factory", "tea estate")),
-    ("Industrial & SEZ Catering Contractors", ("industrial catering", "factory canteen", "corporate catering", "mess contractor")),
+    ("Industrial, Corporate & Factory Canteen Contractors", ("industrial catering", "corporate catering", "factory canteen", "canteen contractor", "railway cater", "flight cater")),
 ]
 
 
