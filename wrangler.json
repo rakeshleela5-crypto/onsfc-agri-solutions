@@ -1,9 +1,18 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
+  "$schema": "node_modules/wrangler/config/schema.json",
   "name": "onsfc-agri-solutions",
+  "main": "worker/index.ts",
   "compatibility_date": "2024-11-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "onsfc-agri-db",
+      "database_id": "ddcbe5f5-ff1c-4379-90b6-7b5f5a158f85"
+    }
+  ],
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "single-page-application"
   }
 }

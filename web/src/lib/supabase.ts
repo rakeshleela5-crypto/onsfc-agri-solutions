@@ -63,13 +63,13 @@ export async function submitSampleInquiry(payload: SampleInquiryPayload): Promis
     }
   }
 
-  // 2. Try Local FastAPI backend only when running locally
-  const isLocalHost =
+  // 2. Try live Cloudflare Worker D1 API on production host (same-origin) or FastAPI/Wrangler locally
+  const isLocalStatic =
     typeof window !== 'undefined' &&
     (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
-  if (isLocalHost) {
+  if (!isLocalStatic || (typeof window !== 'undefined' && window.location.port === '8787')) {
     try {
-      const res = await fetch('http://localhost:8000/api/rfq', {
+      const res = await fetch('/api/rfq', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
@@ -79,11 +79,11 @@ export async function submitSampleInquiry(payload: SampleInquiryPayload): Promis
         return {
           success: true,
           inquiryId: data.inquiry_id || generatedId,
-          message: 'Saved to ONSFC Local FastAPI Hub.'
+          message: data.message || 'Saved directly to ONSFC Cloudflare D1 Cloud Database.'
         };
       }
-    } catch (err) {
-      // Expected if FastAPI backend is not started locally
+    } catch {
+      // Fallback handled cleanly below
     }
   }
 
@@ -162,13 +162,13 @@ export async function submitFarmerOptIn(
     }
   }
 
-  // 2. Try Local FastAPI hub backend only when running locally
-  const isLocalHost =
+  // 2. Try live Cloudflare Worker D1 API on production host (or local Wrangler dev on port 8787)
+  const isLocalStatic =
     typeof window !== 'undefined' &&
     (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
-  if (isLocalHost) {
+  if (!isLocalStatic || (typeof window !== 'undefined' && window.location.port === '8787')) {
     try {
-      const res = await fetch('http://localhost:8000/api/farmers/register', {
+      const res = await fetch('/api/farmers/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...payload, phone_number: cleanPhone }),
@@ -178,12 +178,12 @@ export async function submitFarmerOptIn(
         return {
           success: true,
           leadId: data.lead_id || leadId,
-          message: 'Saved directly to ONSFC Gooty Hub SQLite API.',
+          message: data.message || 'Saved directly to ONSFC Cloudflare D1 Cloud Database.',
           whatsappUrl,
         };
       }
     } catch {
-      // Expected if local FastAPI server is not running
+      // Fallback handled cleanly below
     }
   }
 
