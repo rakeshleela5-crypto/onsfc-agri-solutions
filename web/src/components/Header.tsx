@@ -3,9 +3,10 @@ import { Phone, Mail, MapPin, Menu, X, ShieldCheck, Award } from 'lucide-react';
 
 interface HeaderProps {
   onOpenRfq: () => void;
+  onOpenFarmer: () => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onOpenRfq }) => {
+export const Header: React.FC<HeaderProps> = ({ onOpenRfq, onOpenFarmer }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
@@ -54,12 +55,24 @@ export const Header: React.FC<HeaderProps> = ({ onOpenRfq }) => {
               <span>5,000 Buyer Network</span>
               <span className="bg-emerald-100 text-emerald-800 text-[10px] px-1.5 py-0.5 rounded-full font-bold">135 Tiers</span>
             </a>
+            <a href="#farmer-sell" className="hover:text-emerald-700 transition-colors flex items-center gap-1 text-emerald-800">
+              <span>Sell Harvest</span>
+              <span className="bg-emerald-100 text-emerald-800 text-[10px] px-1.5 py-0.5 rounded font-bold">Farmers</span>
+            </a>
             <a href="#villages" className="hover:text-emerald-700 transition-colors">24 Gooty Villages</a>
           </nav>
 
-          {/* Action Button */}
-          <div className="hidden sm:flex items-center gap-3">
+          {/* Action Buttons */}
+          <div className="hidden sm:flex items-center gap-2.5">
             <button
+              type="button"
+              onClick={onOpenFarmer}
+              className="bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-all"
+            >
+              Farmers: Sell Crop
+            </button>
+            <button
+              type="button"
               onClick={onOpenRfq}
               className="bg-gradient-to-r from-emerald-700 to-emerald-800 hover:from-emerald-800 hover:to-emerald-900 text-white px-4 py-2.5 rounded-lg text-sm font-bold shadow-sm hover:shadow transition-all flex items-center gap-2"
             >
@@ -113,14 +126,32 @@ export const Header: React.FC<HeaderProps> = ({ onOpenRfq }) => {
             5,000 Commercial Off-Takers (135 Tiers)
           </a>
           <a
+            href="#farmer-sell"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block py-2 text-emerald-800 font-bold hover:text-emerald-900"
+          >
+            Farmers & FPOs: Sell Crop Directly
+          </a>
+          <a
             href="#villages"
             onClick={() => setMobileMenuOpen(false)}
             className="block py-2 text-slate-800 font-medium hover:text-emerald-700"
           >
             24 Gooty Mandal Villages
           </a>
-          <div className="pt-2">
+          <div className="pt-2 space-y-2">
             <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenFarmer();
+              }}
+              className="w-full bg-amber-400 text-slate-950 py-3 rounded-lg font-bold text-center"
+            >
+              Register Harvest (Farmers / FPOs)
+            </button>
+            <button
+              type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenRfq();

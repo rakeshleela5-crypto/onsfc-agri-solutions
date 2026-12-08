@@ -63,23 +63,28 @@ export async function submitSampleInquiry(payload: SampleInquiryPayload): Promis
     }
   }
 
-  // 2. Try Local FastAPI backend if reachable
-  try {
-    const res = await fetch('http://localhost:8000/api/rfq', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    if (res.ok) {
-      const data = await res.json();
-      return {
-        success: true,
-        inquiryId: data.inquiry_id || generatedId,
-        message: 'Saved to ONSFC Local FastAPI Hub.'
-      };
+  // 2. Try Local FastAPI backend only when running locally
+  const isLocalHost =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+  if (isLocalHost) {
+    try {
+      const res = await fetch('http://localhost:8000/api/rfq', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) {
+        const data = await res.json();
+        return {
+          success: true,
+          inquiryId: data.inquiry_id || generatedId,
+          message: 'Saved to ONSFC Local FastAPI Hub.'
+        };
+      }
+    } catch (err) {
+      // Expected if FastAPI backend is not started locally
     }
-  } catch (err) {
-    // Expected when running purely on cloud static host without localhost server
   }
 
   // 3. Resilient client-side confirmation
@@ -87,5 +92,114 @@ export async function submitSampleInquiry(payload: SampleInquiryPayload): Promis
     success: true,
     inquiryId: generatedId,
     message: 'Acknowledged & Queued for Gooty Hub Logistics Dispatch.'
+  };
+}
+
+export interface FarmerOptInPayload {
+  full_name: string;
+  phone_number: string;
+  preferred_language: string;
+  state_name: string;
+  district_mandal: string;
+  village_name?: string;
+  primary_crops: string;
+  estimated_quantity: string;
+  ready_timeframe: string;
+  referral_source?: string;
+  consent_agreed: boolean;
+}
+
+export async function submitFarmerOptIn(
+  payload: FarmerOptInPayload
+): Promise<{ success: boolean; leadId: string; message: string; whatsappUrl: string }> {
+  const cleanPhone = payload.phone_number.replace(/[\s\-()]+/g, '').replace(/^(\+?91|0)/, '');
+  const leadId = `farm_${Date.now().toString(36)}_${Math.random().toString(36).substring(2, 7)}`;
+
+  const waText = [
+    `*ONSFC Direct Farmer / FPO Harvest Offer (${leadId})*`,
+    `Name: ${payload.full_name}`,
+    `Phone: +91${cleanPhone}`,
+    `Language: ${payload.preferred_language}`,
+    `State / District-Mandal: ${payload.state_name} | ${payload.district_mandal}${payload.village_name ? ` (${payload.village_name})` : ''}`,
+    `Crops: ${payload.primary_crops}`,
+    `Estimated Stock: ${payload.estimated_quantity} | Ready: ${payload.ready_timeframe}`,
+  ].join('\n');
+  const whatsappUrl = `https://wa.me/918558277100?text=${encodeURIComponent(waText)}`;
+
+  // 1. Try Supabase direct write if configured
+  if (supabase) {
+    try {
+      const { error } = await supabase
+        .from('farmer_optin_leads')
+        .insert([
+          {
+            lead_id: leadId,
+            full_name: payload.full_name,
+            phone_number: cleanPhone,
+            preferred_language: payload.preferred_language,
+            state_name: payload.state_name,
+            district_mandal: payload.district_mandal,
+            village_name: payload.village_name || '',
+            primary_crops: payload.primary_crops,
+            estimated_quantity: payload.estimated_quantity,
+            ready_timeframe: payload.ready_timeframe,
+            referral_source: payload.referral_source || 'Direct Web / QR Flyer',
+            consent_agreed: payload.consent_agreed,
+            lead_status: 'NEW_OPTIN',
+          },
+        ]);
+      if (!error) {
+        return {
+          success: true,
+          leadId,
+          message: 'Saved directly to ONSFC Cloud Database.',
+          whatsappUrl,
+        };
+      }
+      console.warn('Supabase farmer insert notice, trying fallback:', error.message);
+    } catch (err) {
+      console.warn('Supabase farmer exception, falling back:', err);
+    }
+  }
+
+  // 2. Try Local FastAPI hub backend only when running locally
+  const isLocalHost =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+  if (isLocalHost) {
+    try {
+      const res = await fetch('http://localhost:8000/api/farmers/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...payload, phone_number: cleanPhone }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        return {
+          success: true,
+          leadId: data.lead_id || leadId,
+          message: 'Saved directly to ONSFC Gooty Hub SQLite API.',
+          whatsappUrl,
+        };
+      }
+    } catch {
+      // Expected if local FastAPI server is not running
+    }
+  }
+
+  // 3. Persist locally and return instant WhatsApp dispatch URL
+  try {
+    const existing = JSON.parse(localStorage.getItem('onsfc_farmer_leads') || '[]');
+    existing.unshift({ leadId, ...payload, phone_number: cleanPhone, createdAt: new Date().toISOString() });
+    localStorage.setItem('onsfc_farmer_leads', JSON.stringify(existing.slice(0, 50)));
+  } catch {
+    // Ignore storage quota issues
+  }
+
+  return {
+    success: true,
+    leadId,
+    message: 'Queued locally — tap WhatsApp below for immediate procurement confirmation.',
+    whatsappUrl,
   };
 }

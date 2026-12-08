@@ -171,3 +171,27 @@ CREATE TABLE IF NOT EXISTS sample_inquiries (
 
 CREATE INDEX IF NOT EXISTS idx_sample_inquiries_email ON sample_inquiries(corporate_email);
 CREATE INDEX IF NOT EXISTS idx_sample_inquiries_status ON sample_inquiries(inquiry_status);
+
+-- -----------------------------------------------------------------------------
+-- 7. DIRECT CONSENT-BASED FARMER / FPO SUPPLY REGISTRATIONS (4 STATES)
+-- -----------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS farmer_optin_leads (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    lead_id VARCHAR(40) UNIQUE NOT NULL,
+    full_name VARCHAR(120) NOT NULL,
+    phone_number VARCHAR(20) NOT NULL,
+    preferred_language VARCHAR(30) NOT NULL DEFAULT 'Telugu',
+    state_name VARCHAR(60) NOT NULL,
+    district_mandal VARCHAR(120) NOT NULL,
+    village_name VARCHAR(120),
+    primary_crops VARCHAR(200) NOT NULL,
+    estimated_quantity VARCHAR(60) NOT NULL,
+    ready_timeframe VARCHAR(60) DEFAULT 'Immediate / Harvest Ready',
+    referral_source VARCHAR(120) DEFAULT 'Direct Web / QR Flyer',
+    consent_agreed BOOLEAN NOT NULL DEFAULT TRUE,
+    lead_status VARCHAR(30) DEFAULT 'new',
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_farmer_optin_phone ON farmer_optin_leads(phone_number);
+CREATE INDEX IF NOT EXISTS idx_farmer_optin_state ON farmer_optin_leads(state_name);

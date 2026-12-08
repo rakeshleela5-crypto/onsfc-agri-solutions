@@ -48,17 +48,20 @@ PACK4_HUB_CSV = os.path.join(SUPPLY_DIR, "ONSFC_Supply_Pack_4_Gooty_Bagepalli_Or
 PACK5_SUM_CSV = os.path.join(SUPPLY_DIR, "ONSFC_Supply_Pack_5_CropBelt_Summary.csv")
 
 SUPPLY_STRICT_PATTERN = (
-    r"\bfpo\b|\bfpc\b|farmer producer|producers company|producer co|producer company|"
+    r"\bfpo\b|\bfpc\b|farmer producer|producers company|producer co|producer company|farmer association|farmer welfare|farmers club|sangam|"
     r"pacs\b|cooperative|co-operative|sahakara|mutually aided|agricultural association|agricultural organization|"
     r"\bapmc\b|market yard|market committee|farmers' market|rythu bharosa|rythu seva|raitha samparka|uzhavarsanthai|"
     r"\bmandi\b|commission agent|adhatiya|food broker|grain broker|commodity broker|agri broker|produce broker|groundnut broker|cotton broker|chilli broker|pulse broker|agricultural product wholesaler|"
     r"decorticator|sheller|cotton ginning|ginning|"
     r"seed|fertilizer|pesticide|krishi|kendra|agro|agri|tractor|farm equipment|"
+    r"agricultural farm|organic farm|seed farm|agro farm|model farm|horticulture farm|coconut farm|farm\b|orchard|estate|"
     r"weighbridge|dharmakanta|weigh bridge|collection cent|procurement|agricultural service|agricultural production"
 )
 
 NOISE_SUPPLY_EXCLUDE = (
-    "chicken", "mutton", "fish market", "aquarium", "pet shop", "poultry store",
+    "chicken", "mutton", "fish market", "aquarium", "pet shop", "poultry", "hatchery", "dairy farm",
+    "cattle farm", "aquaculture", "fish farm", "shrimp farm", "prawn farm", "sheep farm", "goat farm",
+    "pig farm", "emu farm", "duck farm", "quail farm", "stud farm", "livestock", "kennel", "dog ",
     "florist", "flower shop", "beauty", "salon", "hospital", "medical", "pharmacy",
     "restaurant", "biryani", "fast food", "pizza", "ice cream", "tea stall", "cafe", "coffee shop",
     "bakery", "bar and", "wine shop", "liquor", "jewellery", "footwear", "mobile shop",
@@ -71,6 +74,11 @@ NOISE_SUPPLY_EXCLUDE = (
     "shopping mall", "department store", "grocery store", "indian grocery", "general store",
     "hardware store", "home goods", "countertop", "craft store", "tool store", "dairy store",
     "frozen food", "organic food store",
+    "farmhouse", "farm house", "farm stay", "farmstay", "resort", "homestay", "cottage",
+    "villa", "swimming pool", "banquet", "function hall", "wedding", "water park", "amusement",
+    "hotel", "lodge", "guest house", "tourism", "picnic", "camping",
+    "farmland", "farm land", "plots", "ventures", "promoters", "developers", "realty",
+    "properties", "landscaping", "terrace garden", "terrace farm",
 )
 
 CROP_BELT_LOOKUP = [
@@ -89,16 +97,18 @@ def extract_mobile_10(raw: str) -> str:
 def classify_supply_tier(title: str, cat: str, src: str) -> tuple[int, str]:
     txt = f"{title} {cat} {src}".lower()
     if any(k in txt for k in ("fpo", "fpc", "farmer producer", "producers company", "producer organization")):
-        return (1, "Tier 1: Farmer Producer Organization (FPO / FPC)")
+        return (1, "Tier 1A: Farmer Producer Organization (FPO / FPC)")
+    if any(k in txt for k in ("organic farm", "seed farm", "agricultural farm", "agro farm", "model farm", "horticulture farm", "farmer association", "farmer welfare", "farmers club", "sangam", "agricultural production")) or (cat.lower().strip() in ("farm", "organic farm", "agricultural service", "agricultural organization", "agricultural association") and "poultry" not in txt and "dairy farm" not in txt):
+        return (2, "Tier 1B: Direct Commercial Farm, Seed Farm & Grower Association")
     if any(k in txt for k in ("apmc", "market yard", "market committee", "commission agent", "mandi", "adhatiya", "broker")):
-        return (2, "Tier 2: APMC Mandi Yard & Commission Agent / Origin Broker")
+        return (3, "Tier 2: APMC Mandi Yard & Commission Agent / Origin Broker")
     if any(k in txt for k in ("decorticator", "sheller", "ginning", "drying", "hull", "thresher", "turmeric")):
-        return (3, "Tier 3: Decorticator, Ginning & Primary Crop Processor")
+        return (4, "Tier 3: Decorticator, Ginning & Primary Crop Processor")
     if any(k in txt for k in ("pacs", "cooperative", "sahakara", "mutually aided", "rythu", "raitha", "velaanmai", "uzhavar")):
-        return (4, "Tier 4: PACS, Agri Cooperative & Village Kendra")
+        return (5, "Tier 4: PACS, Agri Cooperative & Village Kendra")
     if any(k in txt for k in ("seed", "fertilizer", "pesticide", "krishi", "agro", "agri")):
-        return (5, "Tier 5: Seed, Fertilizer & Krishi Seva Kendra (Farmer Touchpoint)")
-    return (6, "Tier 6: Rural Weighbridge, Collection Center & Procurement Hub")
+        return (6, "Tier 5: Seed, Fertilizer & Krishi Seva Kendra (Farmer Touchpoint)")
+    return (7, "Tier 6: Rural Weighbridge, Collection Center & Procurement Hub")
 
 
 def map_origin_crop_belt(addr: str, src_query: str, title: str, existing_crops: str) -> tuple[str, str]:

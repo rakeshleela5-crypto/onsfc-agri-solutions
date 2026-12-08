@@ -1,18 +1,41 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { CommoditiesSection } from './components/CommoditiesSection';
 import { FirstMileHub } from './components/FirstMileHub';
 import { NetworkExplorer } from './components/NetworkExplorer';
 import { LogisticsSection } from './components/LogisticsSection';
+import { FarmerSupplyPortalSection } from './components/FarmerSupplyPortalSection';
 import { VillagesSection } from './components/VillagesSection';
 import { RfqModal } from './components/RfqModal';
+import { FarmerOptInModal } from './components/FarmerOptInModal';
 import { Footer } from './components/Footer';
 import { Commodity } from './data/commodities';
+import { FarmerLangCode } from './data/farmerTranslations';
 
 export function App() {
   const [isRfqOpen, setIsRfqOpen] = useState(false);
   const [selectedCommodity, setSelectedCommodity] = useState<Commodity | null>(null);
+  const [farmerLang, setFarmerLang] = useState<FarmerLangCode>('te');
+  const [isFarmerOpen, setIsFarmerOpen] = useState(false);
+  const [farmerRefTag, setFarmerRefTag] = useState('Direct Web / QR Flyer');
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const qLang = params.get('lang');
+    const qRef = params.get('ref');
+    if (qLang === 'te' || qLang === 'kn' || qLang === 'ta' || qLang === 'en') {
+      setFarmerLang(qLang);
+    }
+    if (qRef) {
+      setFarmerRefTag(`QR Ref: ${qRef.slice(0, 40)}`);
+    }
+    if (qLang || window.location.hash === '#farmer-sell') {
+      setTimeout(() => {
+        document.getElementById('farmer-sell')?.scrollIntoView({ behavior: 'smooth' });
+      }, 150);
+    }
+  }, []);
 
   const handleOpenRfq = (commodity?: Commodity) => {
     setSelectedCommodity(commodity || null);
@@ -24,15 +47,26 @@ export function App() {
     setSelectedCommodity(null);
   };
 
+  const handleOpenFarmerModal = (refTag?: string) => {
+    if (refTag) setFarmerRefTag(`Portal / Flyer (${refTag})`);
+    setIsFarmerOpen(true);
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-900 font-sans selection:bg-emerald-600 selection:text-white">
       {/* Sticky Header */}
-      <Header onOpenRfq={() => handleOpenRfq()} />
+      <Header
+        onOpenRfq={() => handleOpenRfq()}
+        onOpenFarmer={() => handleOpenFarmerModal('Header Nav')}
+      />
 
       {/* Main Content */}
       <main className="flex-grow">
         {/* Hero Section */}
-        <Hero onOpenRfq={() => handleOpenRfq()} />
+        <Hero
+          onOpenRfq={() => handleOpenRfq()}
+          onOpenFarmer={() => handleOpenFarmerModal('Hero Banner')}
+        />
 
         {/* 100% Dry Commodities Catalog */}
         <CommoditiesSection onSelectCommodity={(c) => handleOpenRfq(c)} />
@@ -46,6 +80,13 @@ export function App() {
         {/* Highway Arteries & Logistics Advantage */}
         <LogisticsSection />
 
+        {/* 4-State Direct Farmer & FPO Supply Registration + Printable QR Poster */}
+        <FarmerSupplyPortalSection
+          language={farmerLang}
+          onLanguageChange={setFarmerLang}
+          onOpenFarmerModal={handleOpenFarmerModal}
+        />
+
         {/* 24 Gooty Mandal Dryland Villages */}
         <VillagesSection />
       </main>
@@ -58,6 +99,15 @@ export function App() {
         isOpen={isRfqOpen}
         onClose={handleCloseRfq}
         selectedCommodity={selectedCommodity}
+      />
+
+      {/* 4-Language Consent-Based Farmer & FPO Harvest Intake Modal */}
+      <FarmerOptInModal
+        isOpen={isFarmerOpen}
+        onClose={() => setIsFarmerOpen(false)}
+        language={farmerLang}
+        onLanguageChange={setFarmerLang}
+        referralSource={farmerRefTag}
       />
     </div>
   );

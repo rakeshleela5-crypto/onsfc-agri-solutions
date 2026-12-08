@@ -8,6 +8,82 @@
   }
 }
 
+/* Native modal dialog top-layer scroll containment (modern-web-guidance: dialog) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+/* Form controls: prevent iOS auto-zoom and maintain mobile touch targets */
+.onsfc-control {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+}
+
+.onsfc-control:focus-visible {
+  outline: 3px solid #047857;
+  outline-offset: 2px;
+}
+
+/* Defer validation errors cleanly until user interacts or submits (:user-invalid) */
+.onsfc-field-error {
+  display: none;
+}
+
+:is(.onsfc-control:user-invalid, .onsfc-control.user-invalid-fallback) {
+  border-color: #dc2626 !important;
+  background-color: #fef2f2 !important;
+}
+
+:is(.onsfc-control:user-invalid, .onsfc-control.user-invalid-fallback) + .onsfc-field-error {
+  display: flex;
+}
+
+.onsfc-control:user-valid {
+  border-color: #059669;
+}
+
+/* Canonical accessible hiding utility (modern-web-guidance) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Clean A4 print formatting for Village / Mandi QR Counter Flyers */
+@media print {
+  header,
+  footer,
+  main > section:not(#farmer-sell),
+  .no-print {
+    display: none !important;
+  }
+  #farmer-sell {
+    padding: 0 !important;
+    background: #ffffff !important;
+    border: none !important;
+  }
+  .printable-qr-poster {
+    box-shadow: none !important;
+    border: 2px solid #065f46 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;
   height: 6px;

@@ -3,9 +3,10 @@ import { ShieldCheck, Truck, Users, CheckCircle2, ChevronRight, Warehouse, Arrow
 
 interface HeroProps {
   onOpenRfq: () => void;
+  onOpenFarmer: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ onOpenRfq }) => {
+export const Hero: React.FC<HeroProps> = ({ onOpenRfq, onOpenFarmer }) => {
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-emerald-950 via-slate-900 to-slate-900 text-white pt-16 pb-20 lg:pt-24 lg:pb-28 border-b border-slate-800">
       {/* Decorative Grid Pattern */}
@@ -40,10 +41,19 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRfq }) => {
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
             <button
+              type="button"
               onClick={onOpenRfq}
               className="w-full sm:w-auto bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-slate-950 font-bold px-7 py-3.5 rounded-xl shadow-lg hover:shadow-emerald-500/20 transition-all flex items-center justify-center gap-2 text-base"
             >
               <span>Submit Commercial RFP / 50kg Trial</span>
+              <ChevronRight className="w-5 h-5 text-slate-950" />
+            </button>
+            <button
+              type="button"
+              onClick={onOpenFarmer}
+              className="w-full sm:w-auto bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 text-base"
+            >
+              <span>Farmers & FPOs: Sell Direct</span>
               <ChevronRight className="w-5 h-5 text-slate-950" />
             </button>
             <a

@@ -6,13 +6,14 @@ Provides live endpoints for React Web Portal, Farmer Inward Slips & B2B Commerci
 """
 
 import os
+import re
 import sqlite3
 import uuid
 import datetime
 from typing import Optional, List
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, Field, validator
 
 DATA_DIR = r"C:\Users\rakes\.gemini\antigravity\scratch\onsfc-agri-solutions\data"
 DB_PATH = os.path.join(DATA_DIR, "onsfc_database.db")
@@ -51,6 +52,59 @@ class RfqCreate(BaseModel):
     delivery_city: str
     monthly_tonnage_potential: Optional[str] = "10 to 25 MT"
     kitchen_notes: Optional[str] = ""
+
+
+INDIAN_MOBILE_RE = re.compile(r"^(?:\+?91[\s-]*)?0?([6-9]\d{9})$")
+
+
+class FarmerLeadCreate(BaseModel):
+    full_name: str = Field(..., min_length=2, max_length=120)
+    phone_number: str = Field(..., min_length=10, max_length=20)
+    preferred_language: str = "Telugu"
+    state_name: str = Field(..., min_length=2, max_length=60)
+    district_mandal: str = Field(..., min_length=2, max_length=120)
+    village_name: Optional[str] = ""
+    primary_crops: str = Field(..., min_length=2, max_length=200)
+    estimated_quantity: str = Field(..., min_length=1, max_length=60)
+    ready_timeframe: Optional[str] = "Immediate / Harvest Ready"
+    referral_source: Optional[str] = "Direct Web / QR Flyer"
+    consent_agreed: bool = True
+
+    @validator("phone_number")
+    def validate_indian_mobile(cls, v: str) -> str:
+        cleaned = re.sub(r"[\s\-()]+", "", v.strip())
+        m = INDIAN_MOBILE_RE.match(cleaned)
+        if not m:
+            raise ValueError("Please provide a valid 10-digit Indian mobile number starting with 6-9.")
+        return m.group(1)
+
+    @validator("consent_agreed")
+    def require_consent(cls, v: bool) -> bool:
+        if not v:
+            raise ValueError("Explicit farmer outreach consent is required.")
+        return v
+
+
+def ensure_farmer_optin_table(conn: sqlite3.Connection) -> None:
+    conn.execute("""
+    CREATE TABLE IF NOT EXISTS farmer_optin_leads (
+        id TEXT PRIMARY KEY,
+        full_name TEXT NOT NULL,
+        phone_number TEXT NOT NULL,
+        preferred_language TEXT NOT NULL,
+        state_name TEXT NOT NULL,
+        district_mandal TEXT NOT NULL,
+        village_name TEXT DEFAULT '',
+        primary_crops TEXT NOT NULL,
+        estimated_quantity TEXT NOT NULL,
+        ready_timeframe TEXT DEFAULT 'Immediate / Harvest Ready',
+        referral_source TEXT DEFAULT 'Direct Web / QR Flyer',
+        consent_agreed INTEGER NOT NULL DEFAULT 1,
+        lead_status TEXT DEFAULT 'new',
+        created_at TEXT NOT NULL
+    )
+    """)
+    conn.commit()
 
 # -----------------------------------------------------------------------------
 # API ENDPOINTS
@@ -218,6 +272,65 @@ def list_rfqs(limit: int = 20):
     rows = [dict(r) for r in cur.fetchall()]
     conn.close()
     return {"count": len(rows), "inquiries": rows}
+
+
+@app.post("/api/farmers/register")
+def register_farmer_lead(lead: FarmerLeadCreate):
+    """Capture consent-based farmer / FPO harvest supply registration across 4 states."""
+    conn = get_db()
+    ensure_farmer_optin_table(conn)
+    cur = conn.cursor()
+
+    lead_id = f"farm_{uuid.uuid4().hex[:12]}"
+    now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+    cur.execute("""
+    INSERT INTO farmer_optin_leads (
+        id, full_name, phone_number, preferred_language, state_name, district_mandal,
+        village_name, primary_crops, estimated_quantity, ready_timeframe,
+        referral_source, consent_agreed, lead_status, created_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 'new', ?)
+    """, (
+        lead_id, lead.full_name.strip(), lead.phone_number, lead.preferred_language,
+        lead.state_name.strip(), lead.district_mandal.strip(), (lead.village_name or "").strip(),
+        lead.primary_crops.strip(), lead.estimated_quantity.strip(),
+        (lead.ready_timeframe or "Immediate / Harvest Ready").strip(),
+        (lead.referral_source or "Direct Web / QR Flyer").strip(), now,
+    ))
+    conn.commit()
+    conn.close()
+
+    return {
+        "status": "success",
+        "lead_id": lead_id,
+        "phone_number": lead.phone_number,
+        "message": f"Registered {lead.full_name} ({lead.primary_crops}) in {lead.state_name} for direct ONSFC procurement callback.",
+        "settlement_terms": "Digital Weighbridge Slip + Same-Day RTGS / IMPS / UPI",
+    }
+
+
+@app.get("/api/farmers/leads")
+def list_farmer_leads(
+    state: Optional[str] = Query(None, description="Filter by state"),
+    crop: Optional[str] = Query(None, description="Filter by crop"),
+    limit: int = Query(50, ge=1, le=500),
+):
+    conn = get_db()
+    ensure_farmer_optin_table(conn)
+    cur = conn.cursor()
+    q = "SELECT * FROM farmer_optin_leads WHERE 1=1"
+    params = []
+    if state:
+        q += " AND state_name LIKE ?"
+        params.append(f"%{state}%")
+    if crop:
+        q += " AND primary_crops LIKE ?"
+        params.append(f"%{crop}%")
+    q += " ORDER BY created_at DESC LIMIT ?"
+    params.append(limit)
+    rows = [dict(r) for r in cur.execute(q, params).fetchall()]
+    conn.close()
+    return {"count": len(rows), "leads": rows}
 
 if __name__ == "__main__":
     import uvicorn

@@ -157,6 +157,7 @@ def main():
     parser.add_argument("--workers", type=int, default=14)
     parser.add_argument("--batch-size", type=int, default=150)
     parser.add_argument("--max-queries", type=int, default=0)
+    parser.add_argument("--query-file", type=str, default=QUERY_FILE)
     args = parser.parse_args()
 
     completed = set()
@@ -166,7 +167,8 @@ def main():
         except Exception:
             completed = set()
 
-    with open(QUERY_FILE, encoding="utf-8") as f:
+    qpath = args.query_file if os.path.isabs(args.query_file) else os.path.join(ROOT, args.query_file)
+    with open(qpath, encoding="utf-8") as f:
         all_qs = [line.strip() for line in f if line.strip()]
 
     queue = [q for q in all_qs if fgh.query_hash(q) not in completed]
