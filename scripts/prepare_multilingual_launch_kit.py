@@ -65,7 +65,17 @@ BAD_EMAIL_HINTS = (
     "example.com", "sentry", "wixpress", "noreply", "no-reply", "donotreply",
     "u003e", "localhost", "127.0.0.1", "test@", "@domain.", ".png", ".jpg", ".webp",
 )
-VALID_EMAIL_RE = re.compile(r"^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$")
+VALID_EMAIL_RE = re.compile(r"^[a-z0-9][a-z0-9._+\-]*@[a-z0-9.\-]+\.[a-z]{2,}$")
+
+
+def clean_email_token(raw: str) -> str:
+    s = urllib.parse.unquote(urllib.parse.unquote(str(raw or ""))).strip().lower()
+    if not s or "@" not in s:
+        return ""
+    em = s.split()[-1].strip("<>\"'.,;:()[]{}")
+    if "%" in em or not VALID_EMAIL_RE.match(em) or any(b in em for b in BAD_EMAIL_HINTS):
+        return ""
+    return em
 
 
 _DNS_LOCAL = threading.local()
@@ -115,9 +125,9 @@ def verify_domains_mx(df_emails: pd.Series) -> tuple[dict[str, str], pd.Series]:
 
     domains = set()
     for cell in df_emails.dropna():
-        for em in str(cell).split(";"):
-            em = em.strip().lower()
-            if VALID_EMAIL_RE.match(em) and not any(b in em for b in BAD_EMAIL_HINTS):
+        for raw_em in str(cell).split(";"):
+            em = clean_email_token(raw_em)
+            if em:
                 dom = em.split("@", 1)[1].strip(".")
                 if "." in dom and dom not in cache:
                     domains.add(dom)
@@ -142,15 +152,15 @@ def verify_domains_mx(df_emails: pd.Series) -> tuple[dict[str, str], pd.Series]:
             return "", ""
         valid_ems = []
         a_ems = []
-        for em in str(cell).split(";"):
-            em = em.strip().lower()
-            if not VALID_EMAIL_RE.match(em) or any(b in em for b in BAD_EMAIL_HINTS):
+        for raw_em in str(cell).split(";"):
+            em = clean_email_token(raw_em)
+            if not em:
                 continue
             dom = em.split("@", 1)[1].strip(".")
             st = cache.get(dom, "invalid_domain")
-            if st == "mx_valid":
+            if st == "mx_valid" and em not in valid_ems:
                 valid_ems.append(em)
-            elif st == "a_only":
+            elif st == "a_only" and em not in a_ems:
                 a_ems.append(em)
         if valid_ems:
             return "; ".join(valid_ems[:3]), "mx_valid"
@@ -359,8 +369,12 @@ def sync_to_sellbird(ind_enriched: pd.DataFrame) -> tuple[int, int, int]:
         phone_ver = 1 if row.get("mobile_10_digit", "") else 0
         notes = (
             f"Vertical: {row.get('industrial_vertical', '')} | State: {row['state_region']} ({row['preferred_language']}) "
-            f"| Target Commodities: {row['suggested_hero_commodities']} | Address: {row.get('address', '')}"
+            f"| Target Commodities: {row['suggested_hero_commodities']} | Address: {row.get('address', '')} "
+            f"| DNS_Check: {row['mx_status']}"
         )
+        # Map DNS-MX-only domain verification honestly to Sellbird's canonical writable 'risky' status
+        # (since live SMTP mailbox port-25 checks were blocked locally; 'send_to_risky: false' prevents unapproved blast)
+        sb_email_status = "risky" if row["mx_status"] in ("mx_valid", "a_only") else "invalid"
         cur.execute(
             """
             INSERT INTO prospects (
@@ -370,7 +384,7 @@ def sync_to_sellbird(ind_enriched: pd.DataFrame) -> tuple[int, int, int]:
             ) VALUES (?, ?, 'Procurement', 'Lead', ?, ?, ?, ?, ?, 'Procurement / Supply Chain Lead', 'Procurement', ?, ?, 'new', 85, ?, 'Asia/Kolkata', 'ONSFC_Phase5_MX_Verified', ?, ?, ?)
             """,
             (
-                pros_id, comp_id, em, 1 if row["mx_status"] == "mx_valid" else 0, row["mx_status"],
+                pros_id, comp_id, em, 1 if row["mx_status"] == "mx_valid" else 0, sb_email_status,
                 phone_val, phone_ver, comp_name, row.get("industrial_vertical", "") or row.get("category", ""),
                 notes, row.get("link", ""), now, now,
             ),
@@ -404,16 +418,71 @@ def sync_to_sellbird(ind_enriched: pd.DataFrame) -> tuple[int, int, int]:
             existing_prop_comps.add(comp_id)
             added_prop += 1
 
-    # Stage a draft campaign (0 emails sent until mailbox attached and founder approves)
-    cur.execute("SELECT id FROM campaigns WHERE id = 'camp_onsfc_exim_mx_verified'")
-    if not cur.fetchone():
-        cur.execute(
-            """
-            INSERT INTO campaigns (id, name, channel, status, sequence_json, prospect_ids_json, created_at)
-            VALUES ('camp_onsfc_exim_mx_verified', 'ONSFC 4-State Food Processing & EXIM MX-Verified Pilot', 'email', 'draft', '[]', '[]', ?)
-            """,
-            (now,),
-        )
+    # Also sanitize & DNS-MX-classify all earlier non-Phase5 Sellbird prospects cleanly
+    import json
+    cache = json.load(open(MX_CACHE_FILE, encoding="utf-8")) if os.path.exists(MX_CACHE_FILE) else {}
+    legacy_rows = cur.execute("SELECT id, email, email_status FROM prospects WHERE source != 'ONSFC_Phase5_MX_Verified'").fetchall()
+    new_legacy_doms = set()
+    for _, raw_em, _ in legacy_rows:
+        ce = clean_email_token(raw_em)
+        if ce:
+            dom = ce.split("@", 1)[1]
+            if dom not in cache:
+                new_legacy_doms.add(dom)
+    if new_legacy_doms:
+        with ThreadPoolExecutor(max_workers=60) as pool:
+            futs = {pool.submit(check_mx_domain, d): d for d in sorted(new_legacy_doms)}
+            for fut in as_completed(futs):
+                cache[futs[fut]] = fut.result()
+        with open(MX_CACHE_FILE, "w", encoding="utf-8") as cf:
+            json.dump(cache, cf)
+
+    for pid, raw_em, _ in legacy_rows:
+        ce = clean_email_token(raw_em)
+        if not ce:
+            cur.execute("UPDATE prospects SET email_status='invalid', email_verified=0 WHERE id=?", (pid,))
+        else:
+            st = cache.get(ce.split("@", 1)[1], "invalid_domain")
+            sb_st = "risky" if st in ("mx_valid", "a_only") else "invalid"
+            cur.execute(
+                "UPDATE prospects SET email_status=?, email_verified=? WHERE id=?",
+                (sb_st, 1 if st == "mx_valid" else 0, pid),
+            )
+
+    # Populate draft pilot campaign with a crisp 3-step sequence & MX-clean corporate prospect IDs (status='draft')
+    pilot_ids = [
+        r[0] for r in cur.execute(
+            "SELECT id FROM prospects WHERE email_verified=1 AND email_status='risky' AND email != '' ORDER BY score DESC LIMIT 500"
+        ).fetchall()
+    ]
+    seq_steps = [
+        {
+            "step": 1,
+            "delay_days": 0,
+            "subject": "Direct Farm-Origin BPT 5204 Rice, Dals & Groundnut Trial Lot — ONSFC Agri",
+            "body": "Direct farm-gate supply (<8.5%-12% moisture, 0% stones Sortex) from our AP & Karnataka hubs. May we send today's EXW/FOR rate sheet & a 25kg sample lot?",
+        },
+        {
+            "step": 2,
+            "delay_days": 3,
+            "subject": "Re: Quick 25kg Sortex Sample Dispatch Check",
+            "body": "Following up briefly — we have Gooty & Bagepalli corridor dispatches running this week if your team wants to evaluate sample grain expansion & moisture recovery.",
+        },
+        {
+            "step": 3,
+            "delay_days": 7,
+            "subject": "Closing note — ONSFC Monthly Commodity Rate Sheet",
+            "body": "Happy to send our weekly EXW/FOR procurement quote sheet whenever your next staple cycle opens. Reply 'RATE' anytime.",
+        },
+    ]
+    cur.execute(
+        """
+        INSERT INTO campaigns (id, name, channel, status, sequence_json, prospect_ids_json, created_at)
+        VALUES ('camp_onsfc_exim_mx_verified', 'ONSFC 4-State Food Processing & EXIM MX-Verified Pilot', 'email', 'draft', ?, ?, ?)
+        ON CONFLICT(id) DO UPDATE SET sequence_json=excluded.sequence_json, prospect_ids_json=excluded.prospect_ids_json
+        """,
+        (json.dumps(seq_steps), json.dumps(pilot_ids), now),
+    )
 
     conn.commit()
     rows_exp = cur.execute(

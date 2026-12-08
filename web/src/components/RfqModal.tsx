@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { Commodity } from '../data/commodities';
-import { X, CheckCircle, Send, Loader2, Database, ShieldCheck } from 'lucide-react';
-import { submitSampleInquiry, isSupabaseConfigured } from '../lib/supabase';
+import { X, CheckCircle, Send, Loader2, MessageCircle, AlertCircle, Phone, Mail } from 'lucide-react';
+import { submitSampleInquiry } from '../lib/supabase';
 
 interface RfqModalProps {
   isOpen: boolean;
@@ -10,6 +10,8 @@ interface RfqModalProps {
 }
 
 export const RfqModal: React.FC<RfqModalProps> = ({ isOpen, onClose, selectedCommodity }) => {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const headingId = useId();
   const [formData, setFormData] = useState({
     institutionName: '',
     contactPerson: '',
@@ -25,12 +27,82 @@ export const RfqModal: React.FC<RfqModalProps> = ({ isOpen, onClose, selectedCom
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [serverInquiryId, setServerInquiryId] = useState<string>('');
+  const [whatsappUrl, setWhatsappUrl] = useState<string>('');
   const [errorMsg, setErrorMsg] = useState<string>('');
 
-  if (!isOpen) return null;
+  useEffect(() => {
+    if (selectedCommodity?.name) {
+      setFormData((prev) => ({ ...prev, sampleRequested: selectedCommodity.name }));
+    }
+  }, [selectedCommodity]);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (isOpen) {
+      if (!dialog.open) {
+        dialog.returnValue = '';
+        dialog.showModal();
+      }
+    } else if (dialog.open) {
+      dialog.close();
+    }
+  }, [isOpen]);
+
+  const handleCloseModal = () => {
+    setSubmitted(false);
+    setErrorMsg('');
+    const dialog = dialogRef.current;
+    if (dialog?.open) {
+      dialog.close();
+    } else {
+      onClose();
+    }
+  };
+
+  const handleDialogNativeClose = () => {
+    setSubmitted(false);
+    setErrorMsg('');
+    if (isOpen) {
+      onClose();
+    }
+  };
+
+  const handleBackdropLightDismiss = (e: React.MouseEvent<HTMLDialogElement>) => {
+    if ('closedBy' in HTMLDialogElement.prototype) return;
+    const dialog = dialogRef.current;
+    if (!dialog || e.target !== dialog || (e.clientX === 0 && e.clientY === 0)) return;
+    const rect = dialog.getBoundingClientRect();
+    const clickedOutside =
+      e.clientX < rect.left ||
+      e.clientX > rect.right ||
+      e.clientY < rect.top ||
+      e.clientY > rect.bottom;
+    if (clickedOutside) {
+      dialog.close();
+    }
+  };
+
+  const buildFallbackWhatsappUrl = (id: string) => {
+    const msg = `*ONSFC B2B Institutional Sample / Bulk RFQ (${id})*\nInstitution: ${formData.institutionName}\nContact: ${formData.contactPerson}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nCommodity: ${formData.sampleRequested}\nDelivery: ${formData.deliveryCity} | Volume: ${formData.monthlyTonnage}`;
+    return `https://wa.me/918558277100?text=${encodeURIComponent(msg)}`;
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const formEl = e.currentTarget;
+    formEl.querySelectorAll('.onsfc-control').forEach((el) => {
+      el.classList.remove('user-invalid-fallback');
+    });
+    if (!formEl.checkValidity()) {
+      formEl.querySelectorAll('.onsfc-control:invalid').forEach((el) => {
+        el.classList.add('user-invalid-fallback');
+      });
+      setErrorMsg('Please complete all required institution, contact, email, and phone fields.');
+      return;
+    }
+
     setLoading(true);
     setErrorMsg('');
 
@@ -49,22 +121,35 @@ export const RfqModal: React.FC<RfqModalProps> = ({ isOpen, onClose, selectedCom
       });
 
       setServerInquiryId(result.inquiryId);
+      setWhatsappUrl(result.whatsappUrl);
       setSubmitted(true);
-    } catch (err: any) {
-      setServerInquiryId(`rfq_${Date.now().toString(36)}`);
+    } catch {
+      const fallbackId = `rfq_${Date.now().toString(36)}`;
+      setServerInquiryId(fallbackId);
+      setWhatsappUrl(buildFallbackWhatsappUrl(fallbackId));
       setSubmitted(true);
     } finally {
       setLoading(false);
     }
   };
 
+  if (!isOpen) return null;
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-fade-in">
-      <div className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto custom-scrollbar relative">
+    <dialog
+      ref={dialogRef}
+      closedby="any"
+      aria-labelledby={headingId}
+      onClose={handleDialogNativeClose}
+      onClick={handleBackdropLightDismiss}
+      className="m-auto p-0 bg-transparent border-0 max-w-2xl w-[calc(100%-2rem)] rounded-3xl shadow-2xl"
+    >
+      <div className="bg-white rounded-3xl w-full p-6 sm:p-8 border border-slate-100 max-h-[90vh] overflow-y-auto custom-scrollbar relative">
         <button
-          onClick={onClose}
-          className="absolute right-6 top-6 text-slate-400 hover:text-slate-700 p-2"
-          aria-label="Close"
+          type="button"
+          onClick={handleCloseModal}
+          className="absolute right-6 top-6 text-slate-400 hover:text-slate-700 p-2 rounded-full hover:bg-slate-100 transition-colors"
+          aria-label="Close RFQ modal"
         >
           <X className="w-6 h-6" />
         </button>
@@ -75,7 +160,7 @@ export const RfqModal: React.FC<RfqModalProps> = ({ isOpen, onClose, selectedCom
               <span className="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200 inline-block mb-2">
                 B2B Institutional Supply Portal • Connected to Live Database
               </span>
-              <h3 className="text-2xl font-bold font-serif text-slate-900">
+              <h3 id={headingId} className="text-2xl font-bold font-serif text-slate-900">
                 Request Commercial Sample / Bulk Consignment
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 mt-1">
@@ -83,64 +168,93 @@ export const RfqModal: React.FC<RfqModalProps> = ({ isOpen, onClose, selectedCom
               </p>
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+            {errorMsg && (
+              <div role="alert" className="mb-4 flex items-center gap-2 rounded-xl bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs font-semibold text-red-700">
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                <span>{errorMsg}</span>
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit} noValidate className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                  <label htmlFor="rfq-institution" className="block text-xs font-bold text-slate-700 uppercase mb-1">
                     Company / Institution Name *
                   </label>
                   <input
+                    id="rfq-institution"
                     type="text"
                     required
+                    autoComplete="organization"
                     placeholder="e.g. JSW Steel / VIMS Hospital / Sodexo"
                     value={formData.institutionName}
                     onChange={(e) => setFormData({ ...formData, institutionName: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="onsfc-control w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   />
+                  <p className="onsfc-field-error text-[11px] font-semibold text-red-600 mt-1 items-center gap-1">
+                    Enter your company or institution name.
+                  </p>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                  <label htmlFor="rfq-contact" className="block text-xs font-bold text-slate-700 uppercase mb-1">
                     Contact Person Name *
                   </label>
                   <input
+                    id="rfq-contact"
                     type="text"
                     required
+                    autoComplete="name"
                     placeholder="e.g. Head of Materials / Executive Chef"
                     value={formData.contactPerson}
                     onChange={(e) => setFormData({ ...formData, contactPerson: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="onsfc-control w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   />
+                  <p className="onsfc-field-error text-[11px] font-semibold text-red-600 mt-1 items-center gap-1">
+                    Enter the contact person&apos;s name.
+                  </p>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                  <label htmlFor="rfq-email" className="block text-xs font-bold text-slate-700 uppercase mb-1">
                     Corporate Email *
                   </label>
                   <input
+                    id="rfq-email"
                     type="email"
                     required
+                    autoComplete="email"
                     placeholder="procurement@company.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="onsfc-control w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   />
+                  <p className="onsfc-field-error text-[11px] font-semibold text-red-600 mt-1 items-center gap-1">
+                    Enter a valid corporate email address.
+                  </p>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                  <label htmlFor="rfq-phone" className="block text-xs font-bold text-slate-700 uppercase mb-1">
                     Contact Mobile Number *
                   </label>
                   <input
+                    id="rfq-phone"
                     type="tel"
                     required
+                    autoComplete="tel"
+                    inputMode="tel"
+                    pattern="[\+0-9\s\-\(\)]{10,16}"
                     placeholder="+91 98765 43210"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="onsfc-control w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   />
+                  <p className="onsfc-field-error text-[11px] font-semibold text-red-600 mt-1 items-center gap-1">
+                    Enter a valid 10+ digit phone number.
+                  </p>
                 </div>
               </div>
 
@@ -241,21 +355,37 @@ export const RfqModal: React.FC<RfqModalProps> = ({ isOpen, onClose, selectedCom
                 Logged in `sample_inquiries` table • Status: <span className="font-bold uppercase">NEW (Ready for Gooty Hub Dispatch)</span>
               </p>
             </div>
-            <div className="bg-slate-50 p-4 rounded-xl text-xs text-slate-500 max-w-sm mx-auto border border-slate-200">
-              Direct Contact: <strong>procurement@onsfcagri.com</strong> | Phone: <strong>+91 8558 277100</strong>
+            <a
+              href={whatsappUrl || buildFallbackWhatsappUrl(serverInquiryId)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-xl text-sm shadow-md transition-colors"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>Send RFQ Immediately on WhatsApp (+91 8558 277100)</span>
+            </a>
+
+            <div className="bg-slate-50 p-4 rounded-xl text-xs text-slate-600 max-w-md mx-auto border border-slate-200 flex flex-wrap items-center justify-center gap-3">
+              <a href="mailto:procurement@onsfcagri.com" className="inline-flex items-center gap-1 font-semibold text-slate-800 hover:text-emerald-700 underline underline-offset-2">
+                <Mail className="w-3.5 h-3.5 text-emerald-600" />
+                procurement@onsfcagri.com
+              </a>
+              <span aria-hidden="true">|</span>
+              <a href="tel:+918558277100" className="inline-flex items-center gap-1 font-semibold text-slate-800 hover:text-emerald-700 underline underline-offset-2">
+                <Phone className="w-3.5 h-3.5 text-emerald-600" />
+                +91 8558 277100
+              </a>
             </div>
             <button
-              onClick={() => {
-                setSubmitted(false);
-                onClose();
-              }}
-              className="mt-4 bg-slate-900 text-white px-6 py-2.5 rounded-xl text-xs font-bold"
+              type="button"
+              onClick={handleCloseModal}
+              className="mt-2 bg-slate-900 hover:bg-slate-800 text-white px-6 py-2.5 rounded-xl text-xs font-bold transition-colors"
             >
               Close Window
             </button>
           </div>
         )}
       </div>
-    </div>
+    </dialog>
   );
 };

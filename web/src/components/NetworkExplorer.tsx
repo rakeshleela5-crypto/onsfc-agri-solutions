@@ -28,7 +28,7 @@ export const NetworkExplorer: React.FC = () => {
             <span>Audited Commercial Pipeline</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold font-serif text-white tracking-tight">
-            5,000 Verified Commercial Off-Takers Across 135 Tiers
+            227,226+ Verified Commercial Off-Takers Across 135 Tiers
           </h2>
           <p className="text-slate-300 mt-3 text-base">
             Exploring 135 strategic market tiers spanning industrial conglomerates, automotive & EV gigafactories, heavy steel works, cement plants, thermal stations, religious trusts, quick-commerce dark stores, bio-ethanol & corn-starch refineries, coastal aquafeed plants, textile mills, defense depots, pharmaceutical Pullulan capsules, plus all 5 regional Feeder-Town Rings and all 4 high-velocity ground-level cash-flow engines across South India: (1) Wholesale Rice & Dal Traders, Grain Merchants & Kirana Super-Stockists; (2) Hostels, PG Messes, Boarding Schools & Kalyana Mandapam Caterers; (3) Local Rice Mills, Dal Mills, Groundnut Oil Expellers, Roasting Bhattis & Commercial Bakeries; and (4) Poultry Feed Mixers, Cattle Feed Dealers & Brick/Cement Biomass Users across Anantapur, Gooty, Guntakal, Ballari, Kurnool, Nandyala, Kadapa, Tirupati, Bengaluru, Hyderabad, Chennai & Tamil Nadu.

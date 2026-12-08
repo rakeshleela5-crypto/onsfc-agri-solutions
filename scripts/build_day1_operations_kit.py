@@ -10,6 +10,7 @@ with live formulas matching Day-1 Gooty & Bagepalli Origin Suppliers directly wi
 """
 
 import os
+import urllib.parse
 import pandas as pd
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
@@ -114,14 +115,17 @@ def append_dataframe_sheet(wb: Workbook, title: str, df: pd.DataFrame, widths: d
         vals = [row[c] for c in df.columns]
         ws.append(vals)
     style_table(ws, 1, widths)
-    # Turn https://wa.me URLs into clickable Excel hyperlinks where column exists
+    # Enforce Microsoft Excel's <=255 char safe hyperlink limit on WhatsApp links while keeping full bilingual text in adjacent column
     if "click_to_whatsapp_url" in df.columns:
         wa_col = list(df.columns).index("click_to_whatsapp_url") + 1
+        mob_col = list(df.columns).index("whatsapp_e164") + 1 if "whatsapp_e164" in df.columns else 0
         for r_idx in range(2, len(df) + 2):
             c = ws.cell(r_idx, wa_col)
-            url = str(c.value or "")
-            if url.startswith("https://"):
-                c.hyperlink = url
+            raw_mob = str(ws.cell(r_idx, mob_col).value or "").strip().lstrip("+") if mob_col else ""
+            if raw_mob:
+                short_text = "Namaste from ONSFC Agri Hub - direct farm-gate grain/oilseed enquiry."
+                safe_url = f"https://wa.me/{raw_mob}?text={urllib.parse.quote(short_text)}"
+                c.hyperlink = safe_url[:245]
                 c.value = "Open WhatsApp Chat"
                 c.font = Font(color="0563C1", underline="single", bold=True)
 
@@ -155,7 +159,7 @@ def main():
     sup_cols = [
         "nearest_hub", "nearest_hub_km", "supply_tier", "preferred_language",
         "primary_origin_crops", "title", "whatsapp_e164", "click_to_whatsapp_url",
-        "procurement_call_opener_local", "address",
+        "procurement_whatsapp_bilingual", "procurement_call_opener_local", "address",
     ]
     top_sup = top_sup[sup_cols]
 
@@ -167,17 +171,18 @@ def main():
     buy_cols = [
         "hub_dispatch", "route_zone", "distance_km", "preferred_language",
         "onsfc_buyer_group", "suggested_hero_commodities", "title",
-        "whatsapp_e164", "click_to_whatsapp_url", "cold_call_opener_local", "address",
+        "whatsapp_e164", "click_to_whatsapp_url", "whatsapp_message_bilingual",
+        "cold_call_opener_local", "address",
     ]
     buyers = buyers[buy_cols]
 
     wb = Workbook()
     build_margin_sheet(wb)
     append_dataframe_sheet(wb, "Procurement_Queue_200", top_sup, {
-        1: 22, 2: 14, 3: 36, 4: 18, 5: 30, 6: 34, 7: 16, 8: 22, 9: 46, 10: 42
+        1: 22, 2: 14, 3: 36, 4: 18, 5: 30, 6: 34, 7: 16, 8: 22, 9: 48, 10: 46, 11: 42
     })
     append_dataframe_sheet(wb, "Buyer_Queue_300", buyers, {
-        1: 22, 2: 22, 3: 12, 4: 18, 5: 30, 6: 32, 7: 34, 8: 16, 9: 22, 10: 46, 11: 42
+        1: 22, 2: 22, 3: 12, 4: 18, 5: 30, 6: 32, 7: 34, 8: 16, 9: 22, 10: 48, 11: 46, 12: 42
     })
     build_checklist_sheet(wb)
 

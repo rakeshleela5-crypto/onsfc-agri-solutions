@@ -10,6 +10,7 @@ import json
 import os
 import re
 import sqlite3
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import pandas as pd
@@ -33,6 +34,17 @@ SKIP_HOSTS = (
 )
 
 
+def sanitize_email_candidate(raw: str) -> str:
+    s = urllib.parse.unquote(urllib.parse.unquote(str(raw or ""))).strip().lower()
+    if not s or "@" not in s:
+        return ""
+    tokens = s.split()
+    em = tokens[-1].strip("<>\"'.,;:()[]{}")
+    if "%" in em or not re.match(r"^[a-z0-9][a-z0-9._+\-]*@[a-z0-9.\-]+\.[a-z]{2,}$", em):
+        return ""
+    return em
+
+
 def fetch_emails(url):
     u = str(url or "").strip()
     if not u or not u.startswith("http"):
@@ -51,7 +63,9 @@ def fetch_emails(url):
                     continue
                 body = resp.read(250000).decode("utf-8", errors="ignore")
                 for m in EMAIL_RE.findall(body):
-                    ml = m.lower()
+                    ml = sanitize_email_candidate(m)
+                    if not ml:
+                        continue
                     if any(nd in ml for nd in NOISE_DOMAINS):
                         continue
                     if ml.endswith((".png", ".jpg", ".jpeg", ".svg", ".webp", ".gif", ".css", ".js")):

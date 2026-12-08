@@ -52,7 +52,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenRfq, onOpenFarmer }) => {
             </a>
             <a href="#quality-tech" className="hover:text-emerald-700 transition-colors">Pneumatic De-stoning</a>
             <a href="#network" className="hover:text-emerald-700 transition-colors flex items-center gap-1">
-              <span>5,000 Buyer Network</span>
+              <span>227K+ Buyer Network</span>
               <span className="bg-emerald-100 text-emerald-800 text-[10px] px-1.5 py-0.5 rounded-full font-bold">135 Tiers</span>
             </a>
             <a href="#farmer-sell" className="hover:text-emerald-700 transition-colors flex items-center gap-1 text-emerald-800">
@@ -123,7 +123,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenRfq, onOpenFarmer }) => {
             onClick={() => setMobileMenuOpen(false)}
             className="block py-2 text-slate-800 font-medium hover:text-emerald-700"
           >
-            5,000 Commercial Off-Takers (135 Tiers)
+            227,226+ Commercial Off-Takers (135 Tiers)
           </a>
           <a
             href="#farmer-sell"

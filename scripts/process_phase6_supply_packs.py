@@ -269,7 +269,13 @@ def main():
     # Extract missing emails from websites & run DNS MX check
     url_cache = crawl_missing_emails(df["website"].tolist())
     df["emails"] = [
-        em if em else url_cache.get(w, "")
+        "; ".join(dict.fromkeys(
+            c for c in (
+                kit.clean_email_token(p)
+                for p in re.split(r"[;,]+", str(em if em else url_cache.get(w, "")))
+            )
+            if c
+        ))
         for em, w in zip(df["emails"], df["website"])
     ]
     _, mx_res = kit.verify_domains_mx(df["emails"])

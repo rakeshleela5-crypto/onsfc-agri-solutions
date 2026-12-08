@@ -8,6 +8,7 @@ Provides live endpoints for React Web Portal, Farmer Inward Slips & B2B Commerci
 import os
 import re
 import sqlite3
+import urllib.parse
 import uuid
 import datetime
 from typing import Optional, List
@@ -20,8 +21,8 @@ DB_PATH = os.path.join(DATA_DIR, "onsfc_database.db")
 
 app = FastAPI(
     title="ONSFC Agri Solutions API",
-    description="Live REST API for Rayalaseema Farmer First-Mile Aggregation, 1-Acre Gooty Processing Hub & 1,040 B2B Commercial Buyers.",
-    version="1.0.0"
+    description="Live REST API for Rayalaseema Farmer First-Mile Aggregation, 1-Acre Gooty Processing Hub & 227,226+ B2B Commercial Buyers + 18,630+ Farm/FPO Supply Partners.",
+    version="1.1.0"
 )
 
 # Enable CORS for frontend
@@ -37,6 +38,19 @@ def get_db():
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
     return conn
+
+
+def _safe_count(cur: sqlite3.Cursor, table: str, default: int = 0) -> int:
+    try:
+        exists = cur.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",
+            (table,),
+        ).fetchone()
+        if not exists:
+            return default
+        return int(cur.execute(f'SELECT COUNT(*) FROM "{table}"').fetchone()[0] or 0)
+    except Exception:
+        return default
 
 # -----------------------------------------------------------------------------
 # PYDANTIC SCHEMAS
@@ -111,41 +125,54 @@ def ensure_farmer_optin_table(conn: sqlite3.Connection) -> None:
 # -----------------------------------------------------------------------------
 @app.get("/")
 def root():
+    conn = get_db()
+    try:
+        cur = conn.cursor()
+        live_buyers = _safe_count(cur, "live_verified_leads")
+        anchor_buyers = _safe_count(cur, "b2b_buyers")
+        supply_partners = _safe_count(cur, "supply_verified_leads")
+        tiers = _safe_count(cur, "b2b_market_tiers")
+        farmer_optins = _safe_count(cur, "farmer_optin_leads")
+    finally:
+        conn.close()
+
     return {
         "enterprise": "ONSFC Agri Solutions Private Limited",
         "consecration": "हर हर महादेव, शंभो शंकर! With the Divine Blessings of Lord Shiva, Lord Venkateswara Swamy, Lord Murugan, and Lord Nandiswara.",
         "hub": "1-Acre First-Mile Mechanical Hub, NH-44 Corridor, Gooty Mandal (24 Villages)",
         "mandate": "100% Dry Agricultural Produce & Cash Crops (Zero Perishables)",
-        "verified_buyers": 1040,
-        "market_tiers": 24,
+        "verified_buyers": live_buyers or anchor_buyers,
+        "anchor_tier_buyers": anchor_buyers,
+        "supply_partners": supply_partners,
+        "farmer_optin_leads": farmer_optins,
+        "market_tiers": tiers,
         "docs_url": "/docs"
     }
 
 @app.get("/api/stats")
 def get_stats():
     conn = get_db()
-    cur = conn.cursor()
-    cur.execute("SELECT COUNT(*) FROM b2b_buyers")
-    total_buyers = cur.fetchone()[0]
-
-    cur.execute("SELECT COUNT(*) FROM gooty_villages")
-    total_villages = cur.fetchone()[0]
-
-    cur.execute("SELECT SUM(active_farming_families) FROM gooty_villages")
-    total_farmers = cur.fetchone()[0]
-
-    cur.execute("SELECT COUNT(*) FROM commodities")
-    total_commodities = cur.fetchone()[0]
-
-    cur.execute("SELECT COUNT(*) FROM b2b_market_tiers")
-    total_tiers = cur.fetchone()[0]
-
-    cur.execute("SELECT COUNT(*) FROM sample_inquiries")
-    total_inquiries = cur.fetchone()[0]
-    conn.close()
+    try:
+        cur = conn.cursor()
+        total_buyers = _safe_count(cur, "b2b_buyers")
+        total_live_buyers = _safe_count(cur, "live_verified_leads")
+        total_supply_partners = _safe_count(cur, "supply_verified_leads")
+        total_farmer_optins = _safe_count(cur, "farmer_optin_leads")
+        total_villages = _safe_count(cur, "gooty_villages")
+        cur.execute("SELECT SUM(active_farming_families) FROM gooty_villages")
+        total_farmers = cur.fetchone()[0] or 0
+        total_commodities = _safe_count(cur, "commodities")
+        total_tiers = _safe_count(cur, "b2b_market_tiers")
+        total_inquiries = _safe_count(cur, "sample_inquiries")
+    finally:
+        conn.close()
 
     return {
-        "total_verified_buyers": total_buyers,
+        "total_verified_buyers": total_live_buyers or total_buyers,
+        "total_anchor_buyers": total_buyers,
+        "total_live_verified_buyers": total_live_buyers,
+        "total_supply_partners": total_supply_partners,
+        "total_farmer_optin_leads": total_farmer_optins,
         "total_market_tiers": total_tiers,
         "total_gooty_villages": total_villages,
         "active_dryland_farmers": total_farmers,
@@ -189,7 +216,7 @@ def get_buyers(
     tier: Optional[int] = Query(None, description="Filter by tier number 1-24"),
     category: Optional[str] = Query(None, description="Filter by category"),
     town: Optional[str] = Query(None, description="Filter by city/town"),
-    limit: int = Query(50, ge=1, le=1040),
+    limit: int = Query(50, ge=1, le=5000),
     offset: int = Query(0, ge=0)
 ):
     conn = get_db()
@@ -256,12 +283,24 @@ def create_rfq(rfq: RfqCreate):
     conn.commit()
     conn.close()
 
+    wa_text = (
+        f"*ONSFC B2B Institutional Sample / Bulk RFQ ({inquiry_id})*\n"
+        f"Institution: {rfq.institution_name}\n"
+        f"Contact: {rfq.contact_person} ({rfq.designation})\n"
+        f"Email: {rfq.corporate_email}\n"
+        f"Phone: {rfq.phone_number}\n"
+        f"Commodity: {rfq.target_commodity} ({rfq.sample_size_kg} kg sample)\n"
+        f"Delivery: {rfq.delivery_city} | Volume: {rfq.monthly_tonnage_potential}"
+    )
+    whatsapp_url = f"https://wa.me/918558277100?text={urllib.parse.quote(wa_text)}"
+
     return {
         "status": "success",
         "inquiry_id": inquiry_id,
         "message": f"Sample inquiry for {rfq.sample_size_kg} kg test lot of '{rfq.target_commodity}' registered successfully for {rfq.institution_name}!",
         "dispatch_hub": "ONSFC Central Hub, NH-44 Expressway, Gooty Mandal, AP",
-        "contact_phone": "+91 8558 277100"
+        "contact_phone": "+91 8558 277100",
+        "whatsapp_url": whatsapp_url
     }
 
 @app.get("/api/rfq")

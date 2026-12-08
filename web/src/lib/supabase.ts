@@ -23,13 +23,29 @@ export interface SampleInquiryPayload {
   kitchen_notes?: string;
 }
 
-export async function submitSampleInquiry(payload: SampleInquiryPayload): Promise<{ success: boolean; inquiryId: string; message: string }> {
+export async function submitSampleInquiry(
+  payload: SampleInquiryPayload
+): Promise<{ success: boolean; inquiryId: string; message: string; whatsappUrl: string }> {
   const generatedId = `rfq_${Date.now().toString(36)}_${Math.random().toString(36).substring(2, 7)}`;
+
+  const waText = [
+    `*ONSFC B2B Institutional Sample / Bulk RFQ (${generatedId})*`,
+    `Institution: ${payload.institution_name}`,
+    `Contact: ${payload.contact_person}${payload.designation ? ` (${payload.designation})` : ''}`,
+    `Email: ${payload.corporate_email}`,
+    `Phone: ${payload.phone_number}`,
+    `Commodity: ${payload.target_commodity} (${payload.sample_size_kg || 50} kg sample)`,
+    `Delivery: ${payload.delivery_city} | Volume: ${payload.monthly_tonnage_potential}`,
+    payload.kitchen_notes ? `Notes: ${payload.kitchen_notes}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
+  const whatsappUrl = `https://wa.me/918558277100?text=${encodeURIComponent(waText)}`;
 
   // 1. Try Supabase direct write if configured
   if (supabase) {
     try {
-      const { data, error } = await supabase
+      const { error } = await supabase
         .from('sample_inquiries')
         .insert([
           {
@@ -55,7 +71,8 @@ export async function submitSampleInquiry(payload: SampleInquiryPayload): Promis
         return {
           success: true,
           inquiryId: generatedId,
-          message: 'Saved directly to ONSFC Cloud PostgreSQL (Supabase).'
+          message: 'Saved directly to ONSFC Cloud PostgreSQL (Supabase).',
+          whatsappUrl
         };
       }
     } catch (err) {
@@ -79,7 +96,8 @@ export async function submitSampleInquiry(payload: SampleInquiryPayload): Promis
         return {
           success: true,
           inquiryId: data.inquiry_id || generatedId,
-          message: data.message || 'Saved directly to ONSFC Cloudflare D1 Cloud Database.'
+          message: data.message || 'Saved directly to ONSFC Cloudflare D1 Cloud Database.',
+          whatsappUrl
         };
       }
     } catch {
@@ -91,7 +109,8 @@ export async function submitSampleInquiry(payload: SampleInquiryPayload): Promis
   return {
     success: true,
     inquiryId: generatedId,
-    message: 'Acknowledged & Queued for Gooty Hub Logistics Dispatch.'
+    message: 'Acknowledged & Queued for Gooty Hub Logistics Dispatch.',
+    whatsappUrl
   };
 }
 

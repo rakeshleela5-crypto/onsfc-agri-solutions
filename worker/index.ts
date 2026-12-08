@@ -167,7 +167,23 @@ export default {
         )
         .run();
 
-      return jsonResponse({ status: 'success', inquiry_id: inquiryId, message: 'Saved directly to ONSFC Cloudflare D1 Cloud Database.' });
+      const waText = [
+        `*ONSFC B2B Institutional Sample / Bulk RFQ (${inquiryId})*`,
+        `Institution: ${institution}`,
+        `Contact: ${contactPerson}`,
+        `Email: ${email}`,
+        `Phone: ${phone}`,
+        `Commodity: ${commodity} (${Number(body.sample_size_kg || 50)} kg sample)`,
+        `Delivery: ${city}`,
+      ].join('\n');
+      const whatsappUrl = `https://wa.me/918558277100?text=${encodeURIComponent(waText)}`;
+
+      return jsonResponse({
+        status: 'success',
+        inquiry_id: inquiryId,
+        message: 'Saved directly to ONSFC Cloudflare D1 Cloud Database.',
+        whatsapp_url: whatsappUrl,
+      });
     }
 
     return env.ASSETS.fetch(request);

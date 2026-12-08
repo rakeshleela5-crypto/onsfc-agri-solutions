@@ -55,11 +55,17 @@ export const Footer: React.FC = () => {
             <div className="space-y-2">
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>+91 8558 277100 / +91 8555 288400</span>
+                <span className="flex flex-wrap items-center gap-1.5">
+                  <a href="tel:+918558277100" className="hover:text-emerald-300 transition-colors underline decoration-slate-700 underline-offset-2">+91 8558 277100</a>
+                  <span aria-hidden="true">/</span>
+                  <a href="tel:+918555288400" className="hover:text-emerald-300 transition-colors underline decoration-slate-700 underline-offset-2">+91 8555 288400</a>
+                  <span aria-hidden="true">·</span>
+                  <a href="https://wa.me/918558277100?text=Namaskaram%20ONSFC%20Agri%20Solutions%20-%20Procurement%20%26%20Trade%20Inquiry" target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:text-emerald-300 font-medium underline underline-offset-2">WhatsApp Desk</a>
+                </span>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>procurement@onsfcagri.com</span>
+                <a href="mailto:procurement@onsfcagri.com" className="hover:text-emerald-300 transition-colors underline decoration-slate-700 underline-offset-2">procurement@onsfcagri.com</a>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-emerald-400 shrink-0" />

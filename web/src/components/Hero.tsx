@@ -30,7 +30,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRfq, onOpenFarmer }) => {
 
           {/* Subheading */}
           <p className="text-base sm:text-xl text-slate-300 max-w-3xl mx-auto font-normal leading-relaxed">
-            Directly aggregating from <strong>5,000+ dryland farming families across all 24 villages of Gooty Mandal</strong>. Mechanically cleaned, pneumatically de-stoned, and sortex graded at our central NH-44 highway hub to feed <strong>5,000 verified commercial B2B buyers</strong> across 135 strategic market tiers in South India.
+            Directly aggregating from <strong>5,000+ dryland farming families across all 24 villages of Gooty Mandal</strong> &amp; <strong>18,630+ FPO/mandi supply partners</strong>. Mechanically cleaned, pneumatically de-stoned, and sortex graded at our central NH-44 highway hub to feed <strong>227,226+ verified commercial B2B buyers</strong> across 135 strategic market tiers in South India.
           </p>
 
           {/* Zero Perishables Mandate Banner */}
@@ -69,9 +69,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRfq, onOpenFarmer }) => {
         {/* Live Metrics Grid */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mt-16 pt-10 border-t border-slate-800/80">
           <div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/60 p-5 rounded-2xl text-center">
-            <div className="text-3xl sm:text-4xl font-extrabold text-amber-400 font-serif">5,000</div>
-            <div className="text-xs uppercase tracking-wider text-slate-400 font-semibold mt-1">Verified B2B Whales</div>
-            <div className="text-[11px] text-emerald-400 font-medium mt-1">135 Strategic Tiers</div>
+            <div className="text-3xl sm:text-4xl font-extrabold text-amber-400 font-serif">227K+</div>
+            <div className="text-xs uppercase tracking-wider text-slate-400 font-semibold mt-1">Verified B2B Buyers</div>
+            <div className="text-[11px] text-emerald-400 font-medium mt-1">135 Strategic Tiers • 18.6K+ Supply</div>
           </div>
 
           <div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/60 p-5 rounded-2xl text-center">
