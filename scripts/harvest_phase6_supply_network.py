@@ -1,0 +1,246 @@
+#!/usr/bin/env python3
+"""
+ONSFC Agri Solutions - Phase 6: 4-State Crop-Origin Supply Network Harvester
+Reuses core Google Maps endpoint extraction from fast_gmaps_harvest.py to harvest ONLY
+public B2B agricultural supply-side aggregators across 151 famous origin crop belts:
+- Farmer Producer Organizations (FPOs / FPCs)
+- PACS & Primary Agricultural Cooperative Societies
+- APMC / AMC Market Yards & Commission Agents (Adhatiyas / Produce Brokers)
+- Groundnut Decorticators, Cotton Ginning & Maize Dryers
+- Seed, Fertilizer, Pesticide & Krishi Seva Kendras (village farmer touchpoints)
+- Rural Weighbridges & Produce Collection Centers
+
+Stores raw output strictly in isolated supply checkpoint files (data/_phase6_supply_raw.csv
+and data/_phase6_supply_hashes.json), keeping verified B2B Buyer datasets untouched.
+"""
+
+import argparse
+import csv
+import json
+import os
+import sys
+import time
+import urllib.parse
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
+
+import pandas as pd
+
+ROOT = r"C:\Users\rakes\.gemini\antigravity\scratch\onsfc-agri-solutions"
+SCRIPTS_DIR = os.path.join(ROOT, "scripts")
+DATA_DIR = os.path.join(ROOT, "data")
+if SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, SCRIPTS_DIR)
+
+import fast_gmaps_harvest as fgh  # noqa: E402
+
+QUERY_FILE = os.path.join(DATA_DIR, "master_phase6_farmer_supply_grid.txt")
+RAW_SUPPLY_CSV = os.path.join(DATA_DIR, "_phase6_supply_raw.csv")
+STATE_FILE = os.path.join(DATA_DIR, "_phase6_supply_hashes.json")
+
+EXTRA_SUPPLY_GEO = [
+    ("gooty", (15.1180, 77.6360)), ("kalyandurg", (14.5503, 77.1066)),
+    ("rayadurg", (14.6961, 76.8542)), ("madakasira", (13.9396, 77.2747)),
+    ("uravakonda", (14.9461, 77.2597)), ("tadipatri", (14.9070, 78.0092)),
+    ("dharmavaram", (14.4142, 77.7205)), ("hindupur", (13.8281, 77.4914)),
+    ("yemmiganur", (15.7336, 77.4820)), ("allagadda", (15.1306, 78.5103)),
+    ("dhone", (15.3949, 77.8712)), ("bethamcherla", (15.4536, 78.1497)),
+    ("nandikotkur", (15.8553, 78.2669)), ("mydukur", (14.7253, 78.7322)),
+    ("jammalamadugu", (14.8464, 78.3811)), ("kandukur", (15.2165, 79.9041)),
+    ("markapur", (15.7350, 79.2700)), ("chirala", (15.8238, 80.3522)),
+    ("narasaraopet", (16.2367, 80.0540)), ("sattenapalli", (16.3962, 80.1514)),
+    ("piduguralla", (16.4765, 79.8891)), ("macherla", (16.4770, 79.4393)),
+    ("duggirala", (16.3292, 80.6253)), ("bapatla", (15.9044, 80.4675)),
+    ("nuzvid", (16.7875, 80.8461)), ("huzurnagar", (16.8975, 79.8783)),
+    ("madhira", (16.9214, 80.3711)), ("armoor", (18.7897, 78.2897)),
+    ("banswada", (18.3789, 77.8825)), ("huzurabad", (18.2036, 79.4139)),
+    ("peddapalli", (18.6131, 79.3736)), ("mancherial", (18.8714, 79.4443)),
+    ("nirmal", (19.0964, 78.3430)), ("tandur", (17.2456, 77.5756)),
+    ("vikarabad", (17.3364, 77.9048)), ("sangareddy", (17.6194, 78.0816)),
+    ("gajwel", (17.8508, 78.6808)), ("medak", (18.0453, 78.2608)),
+    ("jangaon", (17.7231, 79.1517)), ("mahabubabad", (17.5975, 80.0022)),
+    ("wanaparthy", (16.3614, 78.0628)), ("gadwal", (16.2339, 77.8017)),
+    ("nagarkurnool", (16.4814, 78.3164)), ("bagepalli", (13.7820, 77.7910)),
+    ("chikkaballapur", (13.4355, 77.7315)), ("gauribidanur", (13.6111, 77.5170)),
+    ("chintamani", (13.4017, 78.0550)), ("kolar", (13.1362, 78.1291)),
+    ("sira", (13.7411, 76.9042)), ("pavagada", (14.1003, 77.2800)),
+    ("madhugiri", (13.6611, 77.2117)), ("tiptur", (13.2564, 76.4778)),
+    ("arsikere", (13.3144, 76.2564)), ("hiriyur", (13.9436, 76.6161)),
+    ("haveri", (14.7951, 75.3991)), ("ranebennur", (14.6203, 75.6228)),
+    ("gadag", (15.4315, 75.6355)), ("koppal", (15.3450, 76.1548)),
+    ("siruguppa", (15.6361, 76.8925)), ("manvi", (15.9917, 77.0506)),
+    ("sedam", (17.1778, 77.2869)), ("yadgir", (16.7703, 77.1376)),
+    ("perambalur", (11.2342, 78.8807)), ("ariyalur", (11.1401, 79.0786)),
+    ("dharmapuri", (12.1211, 78.1582)), ("krishnagiri", (12.5186, 78.2137)),
+    ("udumalpet", (10.5881, 77.2478)), ("gobichettipalayam", (11.4547, 77.4422)),
+    ("mannargudi", (10.6650, 79.4508)), ("tiruvarur", (10.7726, 79.6368)),
+    ("mayiladuthurai", (11.1035, 79.6550)), ("kumbakonam", (10.9602, 79.3845)),
+]
+
+
+def supply_geo_for_query(q: str) -> tuple[float, float]:
+    ql = q.lower()
+    for key, coords in EXTRA_SUPPLY_GEO:
+        if key in ql:
+            return coords
+    return fgh.geo_for_query(q)
+
+
+def fetch_supply_query(q: str) -> tuple[str, str, list[dict], bool]:
+    qid = fgh.query_hash(q)
+    lat, lon = supply_geo_for_query(q)
+    rows = []
+    seen_local = set()
+
+    # Fetch up to 60 top listings per specific crop-belt query (rural hubs average 10-40)
+    for offset in (0, 20, 40):
+        pb = (
+            f"!4m12!1m3!1d3826.902183192154!2d{lon:.4f}!3d{lat:.4f}"
+            f"!2m3!1f0!2f0!3f0!3m2!1i600!2i800!4f13.0!7i20!8i{offset}"
+            f"!10b1!12m22!1m3!18b1!30b1!34e1!2m3!5m1!6e2!20e3!4b0!10b1!12b1!13b1"
+            f"!16b1!17m1!3e1!20m3!5e2!6b1!14b1!46m1!1b0!96b1!19m4!2m3!1i360!2i120!4i8"
+        )
+        url = "https://maps.google.com/search?" + urllib.parse.urlencode({
+            "tbm": "map", "authuser": "0", "hl": "en", "q": q, "pb": pb,
+        })
+
+        raw = ""
+        last_err = None
+        for attempt in range(3):
+            try:
+                req = urllib.request.Request(
+                    url,
+                    headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:131.0) Gecko/20100101 Firefox/131.0"},
+                )
+                with urllib.request.urlopen(req, timeout=18) as resp:
+                    raw = resp.read().decode("utf-8", errors="ignore")
+                last_err = None
+                break
+            except Exception as exc:
+                last_err = exc
+                time.sleep(1.2 * (attempt + 1))
+
+        if last_err is not None or "\n" not in raw:
+            return (q, qid, rows, offset > 0)
+
+        try:
+            data = json.loads(raw.split("\n", 1)[1])
+            items = data[0][1] if data and isinstance(data[0], list) and len(data[0]) > 1 else []
+        except Exception:
+            break
+
+        if not items or len(items) < 2:
+            break
+
+        page_added = 0
+        for item in items[1:]:
+            if not isinstance(item, list) or len(item) <= 14 or not isinstance(item[14], list):
+                continue
+            row = fgh.extract_rows_from_business(qid, item[14])
+            if not row:
+                continue
+            row["source_query"] = q
+            key = (row["title"].lower(), row["phone"], row["address"].lower())
+            if key not in seen_local:
+                seen_local.add(key)
+                rows.append(row)
+                page_added += 1
+
+        if len(items) < 21 or page_added == 0:
+            break
+
+    return (q, qid, rows, True)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--workers", type=int, default=14)
+    parser.add_argument("--batch-size", type=int, default=150)
+    parser.add_argument("--max-queries", type=int, default=0)
+    args = parser.parse_args()
+
+    completed = set()
+    if os.path.exists(STATE_FILE):
+        try:
+            completed = set(json.load(open(STATE_FILE, encoding="utf-8")))
+        except Exception:
+            completed = set()
+
+    with open(QUERY_FILE, encoding="utf-8") as f:
+        all_qs = [line.strip() for line in f if line.strip()]
+
+    queue = [q for q in all_qs if fgh.query_hash(q) not in completed]
+    if args.max_queries > 0:
+        queue = queue[: args.max_queries]
+
+    print(
+        f"Starting Phase 6 4-State Supply Aggregator Harvest -> Total Grid: {len(all_qs)} "
+        f"| Completed: {len(completed)} | Pending: {len(queue)}",
+        flush=True,
+    )
+    if not queue:
+        return
+
+    fields = fgh.CSV_HEADERS + ["source_query"]
+    need_header = not os.path.exists(RAW_SUPPLY_CSV) or os.path.getsize(RAW_SUPPLY_CSV) == 0
+    seen_keys = set()
+    if not need_header:
+        try:
+            prev = pd.read_csv(RAW_SUPPLY_CSV, usecols=["title", "phone", "address"], dtype=str).fillna("")
+            seen_keys = set(zip(prev["title"].str.lower(), prev["phone"], prev["address"].str.lower()))
+        except Exception:
+            seen_keys = set()
+
+    total_batches = (len(queue) + args.batch_size - 1) // args.batch_size
+    for b_idx in range(total_batches):
+        batch = queue[b_idx * args.batch_size : (b_idx + 1) * args.batch_size]
+        if not fgh.wait_for_maps_https():
+            print("Network unreachable. Stopping cleanly at checkpoint.", flush=True)
+            break
+
+        t0 = time.time()
+        batch_rows = []
+        ok_cnt = 0
+        fail_cnt = 0
+        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+            futs = [pool.submit(fetch_supply_query, q) for q in batch]
+            for fut in as_completed(futs):
+                _, qid, rows, ok = fut.result()
+                if ok:
+                    ok_cnt += 1
+                    completed.add(qid)
+                else:
+                    fail_cnt += 1
+                for r in rows:
+                    key = (r["title"].lower(), r["phone"], r["address"].lower())
+                    if key not in seen_keys:
+                        seen_keys.add(key)
+                        batch_rows.append(r)
+
+        if batch_rows:
+            mode = "w" if need_header else "a"
+            enc = "utf-8-sig" if need_header else "utf-8"
+            with open(RAW_SUPPLY_CSV, mode, newline="", encoding=enc) as cf:
+                writer = csv.DictWriter(cf, fieldnames=fields)
+                if need_header:
+                    writer.writeheader()
+                    need_header = False
+                writer.writerows(batch_rows)
+
+        with open(STATE_FILE, "w", encoding="utf-8") as sf:
+            json.dump(sorted(completed), sf)
+
+        print(
+            f"[SupplyBatch {b_idx+1}/{total_batches} | {len(batch)}q] {time.time()-t0:.1f}s "
+            f"| ok={ok_cnt} fail={fail_cnt} | +{len(batch_rows)} unique supply places (Total keys={len(seen_keys)})",
+            flush=True,
+        )
+        if fail_cnt > len(batch) * 0.25:
+            print("Cooling down 25s on transient errors...", flush=True)
+            time.sleep(25)
+        else:
+            time.sleep(1.0)
+
+
+if __name__ == "__main__":
+    main()
