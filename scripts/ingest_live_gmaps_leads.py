@@ -11,13 +11,21 @@ and tags each lead into the 4 high-velocity commercial buyer groups.
 import os
 import re
 import sqlite3
+import sys
 import pandas as pd
+
+SCRIPTS_DIR = os.path.dirname(os.path.abspath(__file__))
+if SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, SCRIPTS_DIR)
+
+from harvest_cepa_industrial_boom_buyers import classify_cepa_industrial_track
 
 DATA_DIR = r"C:\Users\rakes\.gemini\antigravity\scratch\onsfc-agri-solutions\data"
 RAW_CSV = os.path.join(DATA_DIR, "onsfc_5000_live_gmaps_verified.csv")
 FAST_CSV = os.path.join(DATA_DIR, "onsfc_fast_gmaps_verified.csv")
 TRADE_DEAL_BUYERS_RAW = os.path.join(DATA_DIR, "_us_india_trade_buyers_raw.csv")
 CANADA_CEPA_BUYERS_RAW = os.path.join(DATA_DIR, "_india_canada_cepa_buyers_raw.csv")
+CEPA_INDUSTRIAL_BUYERS_RAW = os.path.join(DATA_DIR, "_cepa_industrial_boom_buyers_raw.csv")
 CALL_READY_CSV = os.path.join(DATA_DIR, "ONSFC_CallReady_Phone_Verified_Buyers.csv")
 MOBILE_ONLY_CSV = os.path.join(DATA_DIR, "ONSFC_Mobile_Only_Buyers.csv")
 DB_PATH = os.path.join(DATA_DIR, "onsfc_database.db")
@@ -35,11 +43,11 @@ EXCLUDE_KEYWORDS = ["tomato", "vegetable", "fruit market", "fruits", "chicken ce
 
 def classify_group(row):
     text = f"{row.get('title', '')} {row.get('category', '')}".lower()
-    if any(k in text for k in ["rice mill", "dal mill", "oil mill", "bakery", "roasting", "flour mill", "poha", "chakki", "expeller", "masala", "spice mill", "chikki", "sweets", "mithai", "namkeen", "snacks", "batter", "vermicelli", "sago", "ayurved", "corrugated", "box"]):
+    if any(k in text for k in ["rice mill", "dal mill", "oil mill", "bakery", "roasting", "flour mill", "poha", "chakki", "expeller", "masala", "spice mill", "chikki", "sweets", "mithai", "namkeen", "snacks", "batter", "vermicelli", "sago", "ayurved", "corrugated", "box", "kraft", "packaging", "paper mill", "starch", "tapioca", "cotton mill", "textile mill", "spinning", "sizing", "ginning", "weaving", "dyeworks", "dyeing", "bleaching", "garment exporter", "textile exporter", "knitwear", "hosiery", "tannery", "leather exporter", "shoe factory", "footwear", "coir"]):
         return "Group C: Rice/Dal/Oil/Spice Mill, Snacks, Bhatti & Bakery"
-    if any(k in text for k in ["poultry", "cattle feed", "animal feed", "feed", "brick", "cement", "kiln", "biomass", "briquette", "pellet", "dairy farm", "hatchery", "aqua feed", "aquafeed"]):
+    if any(k in text for k in ["poultry", "cattle feed", "animal feed", "feed", "brick", "cement", "kiln", "biomass", "briquette", "pellet", "dairy farm", "hatchery", "aqua feed", "aquafeed", "solid fuel", "rice husk", "firewood", "coal supplier", "boiler"]):
         return "Group D: Poultry/Cattle/Dairy Feed, Hatchery & Biomass"
-    if any(k in text for k in ["hostel", "pg", "paying guest", "mess", "boarding", "cater", "mandapam", "vedika", "kalyana", "wedding", "convention", "banquet", "function hall", "choultry", "hotel", "canteen"]):
+    if any(k in text for k in ["hostel", "pg", "paying guest", "mess", "boarding", "cater", "mandapam", "vedika", "kalyana", "wedding", "convention", "banquet", "function hall", "choultry", "hotel", "canteen", "cafeteria", "tiffin", "commissary", "dormitory", "student housing"]):
         return "Group B: Hostel, PG Mess, School, Hotel & Wedding Caterer"
     return "Group A: Wholesale Rice, Dal, Grain, Spice, Seeds & Kirana Stockist"
 
@@ -47,15 +55,15 @@ def classify_group(row):
 INDUSTRIAL_RULES = [
     ("Exporters, EXIM, Ports & CFS/ICD Logistics", ("export", "exim", "importer", "overseas", "international trade", "apeda", "merchandise", "container freight", "inland container", "customs house", "customs broker", "freight forward", "spices board", "commodity trade", "rice exporter", "basmati exporter")),
     ("Distillery, Ethanol, Brewery & Maize/Tapioca Starch", ("distiller", "ethanol", "brewery", "breweries", "starch", "glucose", "malting", "tapioca", "corn product")),
-    ("Cotton Ginning, Pressing, Spinning & Sizing Mills", ("ginning", "pressing", "spinning mill", "textile mill", "cotton mill", "sizing")),
-    ("Corrugated Box, Kraft Paper & Starch Packaging", ("corrugated", "kraft paper", "packaging box", "carton box", "paper mill")),
-    ("Biomass Pellet, Briquette & Fly Ash Brick Kilns", ("briquette", "biomass", "biofuel", "pellet", "brick", "kiln", "boiler")),
+    ("Cotton Ginning, Pressing, Spinning & Sizing Mills", ("ginning", "pressing", "spinning mill", "textile mill", "cotton mill", "sizing", "textile exporter", "garment exporter", "clothing manufacturer", "weaving mill", "threads & yarns", "dyeworks", "dyeing", "bleaching", "knitwear", "hosiery", "jute mill", "fabric product")),
+    ("Corrugated Box, Kraft Paper & Starch Packaging", ("corrugated", "kraft paper", "packaging box", "carton box", "paper mill", "packaging company", "packaging supply", "paper bag", "coir", "coco pith")),
+    ("Biomass Pellet, Briquette & Fly Ash Brick Kilns", ("briquette", "biomass", "biofuel", "pellet", "brick", "kiln", "boiler", "rice husk", "solid fuel", "firewood", "tannery", "leather exporter", "leather products manufacturer", "shoe factory")),
     ("Cold Storage, Agro Warehouses, Sortex & APMCs", ("cold storage", "warehouse", "godown", "silo", "apmc", "mandi", "market yard", "commission agent", "sortex", "grading")),
     ("Aquafeed, Shrimp, Poultry & Cattle Feed Mills", ("aquafeed", "aqua feed", "shrimp feed", "prawn feed", "seafood", "prawn", "shrimp", "fish feed", "poultry feed", "cattle feed", "animal feed", "feed mill", "hatchery")),
     ("Edible Oil Refinery, VCO, Sesame & Castor Oil Extraction", ("solvent extraction", "oil refinery", "oil industry", "edible oil", "oil mill", "expeller", "groundnut oil", "rice bran", "cottonseed oil", "sesame oil", "gingelly", "castor oil", "coconut oil", "virgin coconut", "copra")),
     ("Food Processing, Cashew, Tamarind, Flour, Soy & Seeds", ("food processing", "agro food", "food product", "food industries", "food factory", "foods pvt", "ready to eat", "instant mix", "dehydrat", "roller flour", "wheat mill", "fried gram", "dalia", "putnalu", "roasted gram", "bengal gram", "peanut butter", "groundnut", "millet", "cashew", "tamarind", "papad", "appalam", "vermicelli", "semiya", "sago", "sabudana", "poha", "puffed rice", "murmura", "mandakki", "besan", "namkeen", "snacks", "chikki", "batter", "seed company", "hybrid seed", "seed processing", "soy", "protein", "pickle", "chutney", "modern rice mill", "rice mill", "dal mill", "pulse mill", "basmati", "sona masoori")),
     ("Spice, Turmeric, Oleoresin, Moringa, Coffee & Tea Processing", ("oleoresin", "curcumin", "spice", "masala", "chilli", "turmeric", "pepper", "cardamom", "coriander", "coffee", "chicory", "tea factory", "tea estate", "moringa", "herbal extract", "nutraceutical")),
-    ("Industrial, Corporate & Factory Canteen Contractors", ("industrial catering", "corporate catering", "factory canteen", "canteen contractor", "railway cater", "flight cater")),
+    ("Industrial, Corporate & Factory Canteen Contractors", ("industrial catering", "corporate catering", "factory canteen", "canteen contractor", "canteen", "cafeteria", "commissary", "workforce", "office catering", "compass group", "sodexo", "elior", "railway cater", "flight cater")),
 ]
 
 
@@ -69,7 +77,7 @@ def classify_industrial_vertical(row):
 
 def main():
     frames = []
-    for src in (RAW_CSV, FAST_CSV, TRADE_DEAL_BUYERS_RAW, CANADA_CEPA_BUYERS_RAW):
+    for src in (RAW_CSV, FAST_CSV, TRADE_DEAL_BUYERS_RAW, CANADA_CEPA_BUYERS_RAW, CEPA_INDUSTRIAL_BUYERS_RAW):
         if os.path.exists(src):
             part = pd.read_csv(
                 src,
@@ -77,6 +85,14 @@ def main():
                 usecols=lambda c: c.strip().lower() in NEEDED_COLS,
             )
             part.columns = [c.strip().lower() for c in part.columns]
+            if src == CEPA_INDUSTRIAL_BUYERS_RAW:
+                keep_mask = [
+                    bool(classify_cepa_industrial_track(t, c))
+                    for t, c in zip(part.get("title", ""), part.get("category", ""))
+                ]
+                dropped = len(part) - sum(keep_mask)
+                part = part[keep_mask].copy()
+                print(f"Filtered CEPA Industrial raw leads: kept {len(part)} verified B2B off-takers (dropped {dropped} retail/equipment noise rows).")
             frames.append(part)
 
     if not frames:

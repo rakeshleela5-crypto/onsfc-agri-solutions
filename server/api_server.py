@@ -21,7 +21,7 @@ DB_PATH = os.path.join(DATA_DIR, "onsfc_database.db")
 
 app = FastAPI(
     title="ONSFC Agri Solutions API",
-    description="Live REST API for Rayalaseema Farmer First-Mile Aggregation, 1-Acre Gooty Processing Hub & 230,692+ B2B Commercial Buyers + 19,817+ Farm/FPO Supply Partners.",
+    description="Live REST API for Rayalaseema Farmer First-Mile Aggregation, 1-Acre Gooty Processing Hub & 231,617+ B2B Commercial Buyers + 19,817+ Farm/FPO Supply Partners.",
     version="1.1.0"
 )
 

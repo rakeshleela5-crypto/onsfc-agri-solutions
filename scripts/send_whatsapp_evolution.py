@@ -41,6 +41,7 @@ PACK_PATHS: Dict[str, Path] = {
     "trade-supply": ROOT / "data" / "launch_packs" / "ONSFC_US_India_TradeDeal_Supply_Aggregators.csv",
     "canada-buyers": ROOT / "data" / "launch_packs" / "ONSFC_India_Canada_CEPA_EXIM_Buyers.csv",
     "canada-supply": ROOT / "data" / "launch_packs" / "ONSFC_India_Canada_CEPA_Supply_Aggregators.csv",
+    "cepa-boom": ROOT / "data" / "launch_packs" / "ONSFC_CEPA_Industrial_Boom_Buyers.csv",
 }
 
 MOBILE_10_RE = re.compile(r"^[6-9]\d{9}$")
@@ -95,6 +96,7 @@ def extract_recipient_message(row: Dict[str, str]) -> str:
     """Pick the prebuilt localized WhatsApp outreach message from buyer, supply, or trade-deal packs."""
     return (
         row.get("whatsapp_message_bilingual")
+        or row.get("whatsapp_pitch_bilingual")
         or row.get("procurement_whatsapp_bilingual")
         or row.get("whatsapp_pitch")
         or row.get("trade_procurement_pitch")
