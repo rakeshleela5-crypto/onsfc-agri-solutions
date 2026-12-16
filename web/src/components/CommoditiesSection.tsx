@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { COMMODITIES, Commodity } from '../data/commodities';
+import { COMMODITIES, COMMODITY_CATEGORIES, Commodity } from '../data/commodities';
 import { Check, Info, Sparkles, Filter, PackageCheck } from 'lucide-react';
 
 interface CommoditiesSectionProps {
@@ -9,14 +9,7 @@ interface CommoditiesSectionProps {
 export const CommoditiesSection: React.FC<CommoditiesSectionProps> = ({ onSelectCommodity }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
 
-  const categories = [
-    'All',
-    'Paddy & Rice',
-    'Pulses & Dals',
-    'Oilseeds & Oils',
-    'Commercial Cash Crops',
-    'Millets & Feed'
-  ];
+  const categories = ['All', ...COMMODITY_CATEGORIES];
 
   const filteredCommodities = selectedCategory === 'All'
     ? COMMODITIES

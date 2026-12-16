@@ -37,6 +37,8 @@ PACK_PATHS: Dict[str, Path] = {
     "buyers-exim": ROOT / "data" / "launch_packs" / "ONSFC_Launch_Pack_3_4State_FoodProcessing_EXIM_Multilingual.csv",
     "supply-gooty": ROOT / "data" / "supply" / "ONSFC_Supply_Pack_4_Gooty_Bagepalli_Origin_Supply_0_150km.csv",
     "supply-all": ROOT / "data" / "supply" / "ONSFC_Supply_Pack_3_Mobile_Only_Supply_Aggregators.csv",
+    "trade-buyers": ROOT / "data" / "launch_packs" / "ONSFC_US_India_TradeDeal_EXIM_Buyers.csv",
+    "trade-supply": ROOT / "data" / "launch_packs" / "ONSFC_US_India_TradeDeal_Supply_Aggregators.csv",
 }
 
 MOBILE_10_RE = re.compile(r"^[6-9]\d{9}$")
@@ -88,10 +90,12 @@ def is_perishable_row(row: Dict[str, str]) -> bool:
 
 
 def extract_recipient_message(row: Dict[str, str]) -> str:
-    """Pick the prebuilt localized WhatsApp outreach message from buyer or supply packs."""
+    """Pick the prebuilt localized WhatsApp outreach message from buyer, supply, or trade-deal packs."""
     return (
         row.get("whatsapp_message_bilingual")
         or row.get("procurement_whatsapp_bilingual")
+        or row.get("whatsapp_pitch")
+        or row.get("trade_procurement_pitch")
         or ""
     ).strip()
 

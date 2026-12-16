@@ -1,8 +1,25 @@
+export type CommodityCategory =
+  | 'Paddy & Rice'
+  | 'Pulses & Dals'
+  | 'Oilseeds & Oils'
+  | 'Export Spices & Coffee'
+  | 'Commercial Cash Crops'
+  | 'Millets & Feed';
+
+export const COMMODITY_CATEGORIES: CommodityCategory[] = [
+  'Paddy & Rice',
+  'Pulses & Dals',
+  'Oilseeds & Oils',
+  'Export Spices & Coffee',
+  'Commercial Cash Crops',
+  'Millets & Feed',
+];
+
 export interface Commodity {
   id: string;
   name: string;
   teluguName: string;
-  category: 'Paddy & Rice' | 'Pulses & Dals' | 'Oilseeds & Oils' | 'Commercial Cash Crops' | 'Millets & Feed';
+  category: CommodityCategory;
   grade: string;
   aging: string;
   cookingExpansion: string;
@@ -234,5 +251,133 @@ export const COMMODITIES: Commodity[] = [
     packaging: ["50 kg Bags", "Bulk Tipping Trailers (25 MT)"],
     targetSectors: ["Jadcherla & Hosur Starch Refineries", "Aquafeed & Poultry Feed Compounders", "Snack Extruders"],
     icon: "🌽"
+  },
+  {
+    id: "curcumin-turmeric",
+    name: "Dry Curcumin-Rich Turmeric Fingers & Bulbs (Haldi)",
+    teluguName: "నిజామాబాద్ / దుగ్గిరాల / ఈరోడ్ ఎండు పసుపు",
+    category: "Export Spices & Coffee",
+    grade: "High-Curcumin 3.0% - 5.5%+ Sortex",
+    aging: "Solar & Shade Cured (< 10% Moisture)",
+    cookingExpansion: "High Oleoresin & Volatile Oil Yield",
+    specifications: [
+      "Curcuminoid Assay: 3.0% to 5.5%+ (Nizamabad, Duggirala, Erode & Chamarajanagar)",
+      "Polish: Single/Double Polished or Unpolished Mother Rhizomes",
+      "Moisture: < 10.0% (Zero Mold / ETO-Free)",
+      "Aligned with US-India Preferential Spice Export Corridors"
+    ],
+    packaging: ["25 kg Multi-Wall Kraft", "50 kg PP / Jute Bags"],
+    targetSectors: ["Curcumin & Oleoresin Extractors", "US/EU Clean-Label Spice Exporters", "Nutraceutical & Pharma Houses"],
+    icon: "🟡",
+    isPopular: true
+  },
+  {
+    id: "export-sesame-seeds",
+    name: "Sortex White & Black Sesame Seeds (Til / Nuvvulu)",
+    teluguName: "99.95% సార్టెక్స్ తెల్ల & నల్ల నువ్వులు",
+    category: "Oilseeds & Oils",
+    grade: "99.95% Sortex Export Purity",
+    aging: "Moisture Stabilized Origin Lots",
+    cookingExpansion: "Oil Content 48% - 52%",
+    specifications: [
+      "Purity: 99.95% Optical Color Sorted & Pneumatically Destoned",
+      "FFA & Moisture: Moisture < 5.5%, Free Fatty Acids < 1.5%",
+      "Belts: Srikakulam, Jagtial, Kangeyam & Tindivanam",
+      "Ready for Tahini, Bakery, Cold-Pressed Gingelly & US Oilseed Export"
+    ],
+    packaging: ["25 kg Kraft / PP Export Bags", "50 kg Lined Sacks"],
+    targetSectors: ["US/EU Bakery & Tahini Exporters", "Kangeyam Gingelly Oil Mills", "Halwa & Chikki Manufacturers"],
+    icon: "⚪",
+    isPopular: true
+  },
+  {
+    id: "pepper-cardamom-coriander",
+    name: "Whole Black Pepper, Cardamom, Coriander & Dry Ginger",
+    teluguName: "మిరియాలు, యాలకులు, ధనియాలు & శొంఠి",
+    category: "Export Spices & Coffee",
+    grade: "550-600 GL Bold / Eagle Split Coriander",
+    aging: "Shade-Dried Aroma Preserved",
+    cookingExpansion: "Rich Piperine & Essential Oil Profile",
+    specifications: [
+      "Black Pepper: 550 GL - 600 GL Garbled Bold (Coorg, Hassan, Chikmagalur & Araku)",
+      "Coriander & Fenugreek: Jammalamadugu, Kurnool & Virudhunagar Clean Lots",
+      "Moisture: < 10.5% (Destoned & Metal-Detector Checked)",
+      "Preferential US-India Spice Trade Category Compliant"
+    ],
+    packaging: ["25 kg Foil-Lined Cartons", "50 kg Jute / HDPE Bags"],
+    targetSectors: ["Spice Grinder & Masala Conglomerates", "US/Global EXIM Spice Traders", "Extract & Essential Oil Plants"],
+    icon: "🫛"
+  },
+  {
+    id: "ball-milling-copra",
+    name: "Sulfur-Free Ball & Dry Milling Copra (Coconut)",
+    teluguName: "సల్ఫర్ లేని ఎండు కొబ్బరి (బాల్ & మిల్లింగ్ కోప్రా)",
+    category: "Oilseeds & Oils",
+    grade: "Edible Ball Copra & Milling FAQ",
+    aging: "Naturally Sun/Kiln Cured (< 6% Moist)",
+    cookingExpansion: "High Virgin Oil Recovery (> 65%)",
+    specifications: [
+      "Moisture: < 6.0% (Tiptur, Arsikere, Pollachi & Konaseema Origins)",
+      "Zero Sulfur Fumigation (Clean Food-Grade Edible & VCO Lots)",
+      "Oil Yield: > 65% Virgin Cold-Press / Expeller Recovery",
+      "Export-Aligned Coconut & Agroforestry Product Track"
+    ],
+    packaging: ["25 kg Ventilated Mesh", "50 kg Gunny Sacks"],
+    targetSectors: ["Virgin Coconut Oil Extractors", "Desiccated Coconut & Sweet Plants", "US Agroforestry Importers"],
+    icon: "🥥"
+  },
+  {
+    id: "raw-cashew-tamarind",
+    name: "Raw In-Shell Cashew (RCN) & Dry Seedless Tamarind",
+    teluguName: "జీడిపప్పు (ముడి కాయలు) & గింజ లేని చింతపండు",
+    category: "Commercial Cash Crops",
+    grade: "48-52 lbs KOR Cashew & Deseeded Block",
+    aging: "Sun-Dried Origin Harvest",
+    cookingExpansion: "Whole W240/W320 Kernel Recovery",
+    specifications: [
+      "Raw Cashew Nut: 48-52 lbs Out-Turn, < 9% Moisture (Panruti, Srikakulam, Kakinada)",
+      "Dry Tamarind: Fiber & Seed-Free Cakes (Kadiri, Hindupur, Madakasira, Bagepalli)",
+      "Clean Grade: Zero Soil & Stone Contamination",
+      "Aligned with US Tree Nut & Processed Pulp Export Pathways"
+    ],
+    packaging: ["25 kg Cartons", "50 kg / 80 kg Jute Sacks"],
+    targetSectors: ["Panruti & Palasa Cashew Processors", "Tamarind Paste & Concentrate Exporters", "Institutional HORECA Chains"],
+    icon: "🌰"
+  },
+  {
+    id: "green-coffee-nilgiri-tea",
+    name: "Green Coffee Beans (Arabica/Robusta) & Nilgiri Tea",
+    teluguName: "అరకు / కూర్గ్ కాఫీ గింజలు & నీలగిரி టీ ఆకు",
+    category: "Export Spices & Coffee",
+    grade: "washed Plantation A / Cherry AB & Orthodox",
+    aging: "Estate Cured (< 11% Moisture)",
+    cookingExpansion: "Single-Origin Export Roasting Profile",
+    specifications: [
+      "Green Coffee: Chikkamagaluru, Coorg, Hassan & Araku Valley Estate Lots",
+      "Bulk Tea: Nilgiris, Coonoor & Valparai CTC / Orthodox Grades",
+      "Defect-Sorted: Zero Black/Stinkers, Parchment Moisture < 11.0%",
+      "Preferential US-India Coffee & Tea Market Access Track"
+    ],
+    packaging: ["50 kg / 60 kg Jute GrainPro Sacks", "25 kg Multi-Wall Tea Chests"],
+    targetSectors: ["US/EU Specialty Coffee Roasters & Exporters", "Instant Coffee Spray-Dry Plants", "Packaged Beverage Brands"],
+    icon: "☕"
+  },
+  {
+    id: "castor-nongm-soy-moringa",
+    name: "Castor Seed, Non-GM Soybean & Dry Moringa Leaf",
+    teluguName: "ఆముదాలు, నాన్-GMO సోయాబీన్ & ఎండు మునగాకు",
+    category: "Commercial Cash Crops",
+    grade: "Non-GMO IP Certified / Bold Oil Grade",
+    aging: "Shade-Dried & Silo Dry Lots",
+    cookingExpansion: "High Ricinoleic Acid / >40% Protein Soy",
+    specifications: [
+      "Castor Seed: 47%+ Oil (Kalyandurg, Gadwal, Jadcherla & Pavagada)",
+      "Non-GM Soybean: Certified Non-GMO Indian Origin (Adilabad, Nizamabad, Bidar, Haveri)",
+      "Dry Moringa: Karur, Dindigul & Anantapur Shade-Dried Superfood Leaf",
+      "Aligned with US Non-GM Protein, Oilseed Meal & Botanical Export Demand"
+    ],
+    packaging: ["25 kg Poly-Lined Kraft Bags", "50 kg HDPE Sacks"],
+    targetSectors: ["Castor Oil & Sebacic Acid Exporters", "Non-GM Soy Protein & Aquafeed Mills", "US Nutraceutical & Superfood Brands"],
+    icon: "🌿"
   }
 ];

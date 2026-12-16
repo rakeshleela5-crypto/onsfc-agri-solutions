@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
-import { Commodity } from '../data/commodities';
+import { COMMODITIES, Commodity } from '../data/commodities';
 import { X, CheckCircle, Send, Loader2, MessageCircle, AlertCircle, Phone, Mail } from 'lucide-react';
 import { submitSampleInquiry } from '../lib/supabase';
 
@@ -268,16 +268,9 @@ export const RfqModal: React.FC<RfqModalProps> = ({ isOpen, onClose, selectedCom
                     onChange={(e) => setFormData({ ...formData, sampleRequested: e.target.value })}
                     className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   >
-                    <option>Naturally Aged Sona Masoori Rice (BPT 5204)</option>
-                    <option>Low-GI Telangana Sona Rice (RNR 15048)</option>
-                    <option>High-Gelatinization Idli Broken Rice (Nookalu)</option>
-                    <option>Sortex Unpolished Toor Dal (Kandi Pappu)</option>
-                    <option>Pure Filtered Groundnut Oil</option>
-                    <option>Desi Bengal Gram & Besan</option>
-                    <option>Karnataka Native Ragi & Millets</option>
-                    <option>Sun-Dried Red Chilies (Guntur Teja)</option>
-                    <option>Raw Kapas & Cotton Bales</option>
-                    <option>Yellow Feed Maize (Corn)</option>
+                    {COMMODITIES.map((c) => (
+                      <option key={c.id} value={c.name}>{c.name}</option>
+                    ))}
                   </select>
                 </div>
 
