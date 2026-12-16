@@ -11,7 +11,7 @@ export interface GlobalTradeSector {
   makerCount: number;
 }
 
-export const TOTAL_MULTISECTOR_PARTNERS = 5154;
+export const TOTAL_MULTISECTOR_PARTNERS = 6856;
 export const TOTAL_MULTISECTOR_MAKERS = 5794;
 
 export const GLOBAL_TRADE_SECTORS: GlobalTradeSector[] = [
@@ -24,7 +24,7 @@ export const GLOBAL_TRADE_SECTORS: GlobalTradeSector[] = [
     southIndiaHubs: 'Tiruppur, Peenya, Bommasandra, Doddaballapur, Erode, Karur, Hindupur',
     onsfcModel: 'Merchant export & private-label garment aggregation from Tier-2 knitting & stitching units.',
     badge: 'Job-Rich Relief',
-    partnerCount: 1158,
+    partnerCount: 768,
     makerCount: 1054,
   },
   {
@@ -36,7 +36,7 @@ export const GLOBAL_TRADE_SECTORS: GlobalTradeSector[] = [
     southIndiaHubs: 'Ambur, Ranipet, Vaniyambadi, Vellore, Chennai, Bengaluru',
     onsfcModel: 'Finished shoe uppers, safety footwear & leather goods consolidated for US/CA distributors.',
     badge: 'Zero Duty Export',
-    partnerCount: 126,
+    partnerCount: 444,
     makerCount: 245,
   },
   {
@@ -48,7 +48,7 @@ export const GLOBAL_TRADE_SECTORS: GlobalTradeSector[] = [
     southIndiaHubs: 'Bidadi, Narasapura, Vemagal, Bommasandra, Jigani, Peenya, Tumakuru, Hosur',
     onsfcModel: 'Tier-2/3 CNC precision components, wiring harnesses & EV spares sourced across Karnataka EV belt.',
     badge: '25% Tariff Slash',
-    partnerCount: 242,
+    partnerCount: 353,
     makerCount: 474,
   },
   {
@@ -60,7 +60,7 @@ export const GLOBAL_TRADE_SECTORS: GlobalTradeSector[] = [
     southIndiaHubs: 'Devanahalli Aerospace SEZ, Belagavi, Peenya, Electronic City, Hoskote',
     onsfcModel: 'Contract aerospace machining, switchgear, transformers & PCB electronics merchant export.',
     badge: 'Karnataka #1 Cluster',
-    partnerCount: 533,
+    partnerCount: 924,
     makerCount: 1157,
   },
   {
@@ -72,7 +72,7 @@ export const GLOBAL_TRADE_SECTORS: GlobalTradeSector[] = [
     southIndiaHubs: 'Bengaluru, Chennai, Coimbatore, Hyderabad, Hosur, Surat, Mumbai',
     onsfcModel: 'Wholesale silver, diamond & studded jewellery export linkage via verified buying houses.',
     badge: '$65B+ Combined Mkt',
-    partnerCount: 378,
+    partnerCount: 790,
     makerCount: 462,
   },
   {
@@ -84,7 +84,7 @@ export const GLOBAL_TRADE_SECTORS: GlobalTradeSector[] = [
     southIndiaHubs: 'Channapatna, Mysuru, Bengaluru, Pollachi, Coimbatore, Vijayawada',
     onsfcModel: 'Solid-wood furniture, eco coir mats, artisan decor & toys aggregated for North American retail.',
     badge: '18% Tariff Relief',
-    partnerCount: 321,
+    partnerCount: 401,
     makerCount: 691,
   },
   {
@@ -96,7 +96,7 @@ export const GLOBAL_TRADE_SECTORS: GlobalTradeSector[] = [
     southIndiaHubs: 'Hyderabad (Pashamylaram, Jeedimetla, Bollaram), Jigani, Vizag Parawada',
     onsfcModel: 'Merchant export partnerships with WHO-GMP / EU-GMP contract pharma manufacturers.',
     badge: 'Tariff-Free Access',
-    partnerCount: 334,
+    partnerCount: 776,
     makerCount: 384,
   },
   {
@@ -108,7 +108,7 @@ export const GLOBAL_TRADE_SECTORS: GlobalTradeSector[] = [
     southIndiaHubs: 'Mangaluru, Udupi, Malpe, Karwar, Kakinada, Bhimavaram, Nellore',
     onsfcModel: 'Cold-chain container brokerage with EIA-approved Coastal Karnataka & Andhra packers.',
     badge: 'Coastal Coast Boom',
-    partnerCount: 439,
+    partnerCount: 522,
     makerCount: 401,
   },
   {
@@ -120,7 +120,7 @@ export const GLOBAL_TRADE_SECTORS: GlobalTradeSector[] = [
     southIndiaHubs: 'Bengaluru, Whitefield, Electronic City, Hyderabad, Chennai, Visakhapatnam',
     onsfcModel: 'Integrated customs clearing, CFS container consolidation & engineering outsourcing desk.',
     badge: '111 Sectors Open',
-    partnerCount: 1623,
+    partnerCount: 1878,
     makerCount: 926,
   },
 ];

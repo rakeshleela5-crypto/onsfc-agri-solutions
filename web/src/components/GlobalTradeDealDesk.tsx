@@ -26,7 +26,7 @@ export const GlobalTradeDealDesk: React.FC<GlobalTradeDealDeskProps> = ({ onSele
 
           <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
             Beyond our core Gooty NH-44 dry agricultural commodities hub, ONSFC aggregates &amp; merchant-exports{' '}
-            <strong>all 9 bilateral Trade Deal product verticals ({TOTAL_MULTISECTOR_MAKERS.toLocaleString()}+ South India original manufacturers → {TOTAL_MULTISECTOR_PARTNERS.toLocaleString()}+ export buyers &amp; EXIM houses)</strong> across Karnataka, Andhra Pradesh,
+            <strong>all 9 bilateral Trade Deal product verticals ({TOTAL_MULTISECTOR_MAKERS.toLocaleString()} South India original manufacturers → {TOTAL_MULTISECTOR_PARTNERS.toLocaleString()} Pan-India, US &amp; Canada buyers)</strong> across Karnataka, Andhra Pradesh,
             Telangana, and Tamil Nadu—linking verified South Indian factories with US, Canadian &amp; EXIM buyers.
           </p>
 
