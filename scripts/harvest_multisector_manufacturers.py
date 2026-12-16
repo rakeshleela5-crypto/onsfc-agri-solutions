@@ -52,9 +52,11 @@ MAKER_ONLY_DROP_CATS = MULTISECTOR_NOISE_CATS | {
     "software training institute", "training centre", "computer training school",
     "educational institution", "coaching center", "saree shop", "toy store",
     "exercise equipment store", "sporting goods store", "leather goods store",
+    "dry fruit store", "orthopedic shoe store", "stone carving", "granite supplier",
+    "marble supplier", "marble contractor", "footwear store", "training institute",
 }
 
-MAKER_TRAINING_NOISE_RE = r"training institute|academy|tuition|\bclasses\b|coaching"
+MAKER_TRAINING_NOISE_RE = r"training institute|academy|tuition|\bclasses\b|coaching|\beducation\b|stone carving|marble|granite|marine drive|temple carving|\bidol\b"
 
 MAKER_QUERY_GROUPS: List[Tuple[List[str], List[str]]] = [
     # 1. Textiles, Apparel & Garments Original Mills & Stitching Units
@@ -140,6 +142,49 @@ MAKER_QUERY_GROUPS: List[Tuple[List[str], List[str]]] = [
             "registered customs house agent cha freight forwarder cfs in {loc}",
         ],
     ),
+    # 10. Deep MSME Industrial-Estate Owner Mobile Sweep (Leather, EV, Pharma, Marine, Gems, Crafts)
+    (
+        ["Periamet Chennai", "Ambur", "Ranipet", "Vaniyambadi", "Chromepet", "Peenya Bengaluru", "Madhavaram Chennai"],
+        [
+            "leather tannery shoe upper belt bag job work factory in {loc}",
+            "footwear sole pu tpr leather shoe workshop manufacturer in {loc}",
+        ],
+    ),
+    (
+        ["Kurichi Coimbatore", "Guindy Chennai", "Ambattur Chennai", "Kakkalur", "Auto Nagar Vijayawada", "Auto Nagar Visakhapatnam", "Peenya Bengaluru", "Bommasandra Bengaluru", "Hosur"],
+        [
+            "ev battery charger lithium assembly auto parts msme factory in {loc}",
+            "die casting precision cnc turned industrial parts job work in {loc}",
+        ],
+    ),
+    (
+        ["Jeedimetla Hyderabad", "Cherlapally Hyderabad", "Katedan Hyderabad", "Uppal Hyderabad", "Pashamylaram", "Jigani Bengaluru", "Peenya Bengaluru", "Hosur", "Madhavaram Chennai"],
+        [
+            "ayurvedic herbal pharma capsule syrup manufacturer in {loc}",
+            "pharma packaging formulation liquid tablet manufacturer in {loc}",
+        ],
+    ),
+    (
+        ["Chirala", "Bapatla", "Repalle", "Nizampatnam", "Honnavar", "Mulki", "Nagapattinam", "Cuddalore", "Rameswaram", "Kakinada", "Bhimavaram"],
+        [
+            "shrimp aqua hatchery vannamei seed farm in {loc}",
+            "dry fish prawn peeling ice cold plant seafood factory in {loc}",
+        ],
+    ),
+    (
+        ["Salem", "Erode", "Trichy", "Thanjavur", "Hubballi", "Nellore", "Rajahmundry", "Guntur", "Thrissur", "Coimbatore"],
+        [
+            "gold silver jewellery ornament workshop casting artisan in {loc}",
+            "imitation bridal fashion bangle jewellery wholesale maker in {loc}",
+        ],
+    ),
+    (
+        ["Hunsur", "Hassan", "Arsikere", "Shivamogga", "Dharmapuri", "Krishnagiri", "Tenkasi", "Tirunelveli", "Channapatna", "Pollachi"],
+        [
+            "coir pith fibre rope doormat factory manufacturer in {loc}",
+            "wooden furniture saw mill teakwood workshop maker in {loc}",
+        ],
+    ),
 ]
 
 
@@ -159,13 +204,13 @@ def classify_original_maker_track(title: str, category: str) -> str:
     # High-priority factory-floor overrides before generic keywords
     if re.search(r"garments?|fabrics?|knit|\btex\b|cotex|spinners?|textile|apparel|handloom|powerloom|weaving|sizing|dye\s*works|dyeing|bleaching|sari|silk", blob) and not re.search(r"machine manufacturer|machinery|software|logistics", title_l):
         return "Track 1: Textiles, Apparel & Garments (Canada 18%->0% | US $111B Market)"
-    if re.search(r"tannery|tanning|leathers?|footwear|shoe factory|shoe upper|safety shoe|safety solutions|boot", blob) and cat_l not in ("shoe store", "leather goods store"):
+    if re.search(r"tannery|tanning|leathers?|footwear|shoe factory|shoe upper|safety shoe|safety solutions|boot", blob) and cat_l not in ("shoe store", "leather goods store", "orthopedic shoe store", "footwear store"):
         return "Track 2: Leather, Footwear & Tanneries (Canada 20%->0% | US $30B Basket)"
     if re.search(r"\bev\b|electric vehicle|battery|lithium|wiring harness|auto component|auto parts|automobile|turned component|suprajit|forging", blob):
         return "Track 3: EV Parts, Batteries & Auto Components (Canada 25%->0% | US Auto Quota)"
     if re.search(r"aerospace|aircraft|\bcnc\b|\bvmc\b|foundry|die casting|stamping|anodizing|plating service|metal finisher|metal fabricator|sheet metal|powder coating|switch gear|switchgear|transformer|pcb|smt|engineering works|machine shop|machining|precision", blob):
         return "Track 4: Aerospace (US 0% KA 65%), Machinery & Electronics (Canada 9%/8%->0%)"
-    if re.search(r"hatchery|peeling|\biqf\b|seafood|shrimp|prawn|fishery|marine|aquaculture", blob):
+    if re.search(r"hatchery|peeling|\biqf\b|seafood|shrimp|prawn|vannamei|fishery|marine|aquaculture", blob) and cat_l not in ("dry fruit store", "grocery store", "supermarket"):
         return "Track 8: Coastal Marine & Frozen Seafood Processing (Mangaluru/AP US & Canada)"
     if re.search(r"handicraft|wooden|coir|coco pith|bamboo|channapatna|kondapalli|etikoppaka|fitness equipment|sports goods|toy|furniture manufacturer|furniture maker|decor", blob) and (cat_l in ("handicraft", "furniture manufacturer", "furniture maker", "fitness equipment wholesaler", "manufacturer", "exporter", "wholesaler", "craft", "manufacturer") or re.search(r"handicraft|craft|decor|toys?|coir|fitness|furniture|sports", title_l)):
         return "Track 6: Furniture, Coir Decor, Wooden Toys & Sports (Canada 18%->0%)"

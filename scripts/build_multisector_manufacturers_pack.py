@@ -16,10 +16,13 @@ Reuses email/MX enrichment & table styling helpers without duplicating logic, wr
 from __future__ import annotations
 
 import contextlib
+import json
 import os
 import re
 import sqlite3
 import sys
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from typing import Dict
 
 import pandas as pd
@@ -36,6 +39,7 @@ if SCRIPTS_DIR not in sys.path:
 
 import build_multisector_trade_deal_pack as msp  # noqa: E402
 import build_us_india_trade_deal_pack as us_pack  # noqa: E402
+import extract_emails_from_websites as eew  # noqa: E402
 import prepare_multilingual_launch_kit as pml  # noqa: E402
 from harvest_multisector_manufacturers import classify_original_maker_track  # noqa: E402
 from harvest_multisector_trade_deal import MULTISECTOR_TRACK_DEFS  # noqa: E402
@@ -45,10 +49,13 @@ RAW_MULTI_CSV = os.path.join(DATA_DIR, "_multisector_non_agri_raw.csv")
 RAW_CEPA_IND_CSV = os.path.join(DATA_DIR, "_cepa_industrial_boom_buyers_raw.csv")
 RAW_US_CSV = os.path.join(DATA_DIR, "_us_india_trade_buyers_raw.csv")
 BUYER_PARTNERS_CSV = os.path.join(LAUNCH_DIR, "ONSFC_MultiSector_TradeDeal_Partners.csv")
+MOBILE_SITE_CACHE = os.path.join(DATA_DIR, "_scanned_factory_mobile_urls.json")
 DB_PATH = os.path.join(DATA_DIR, "onsfc_database.db")
 
 OUT_CSV = os.path.join(LAUNCH_DIR, "ONSFC_MultiSector_Original_Manufacturers_Supply.csv")
 OUT_XLSX = os.path.join(LAUNCH_DIR, "ONSFC_MultiSector_Original_Manufacturers_Command_Book.xlsx")
+OUT_MOBILE_CSV = os.path.join(LAUNCH_DIR, "ONSFC_Original_Makers_Mobile_Only.csv")
+OUT_MOBILE_XLSX = os.path.join(LAUNCH_DIR, "ONSFC_Original_Makers_Mobile_Command_Book.xlsx")
 
 SOUTH_INDIA_STATES = {"Karnataka", "Tamil Nadu", "Puducherry", "Andhra Pradesh", "Telangana"}
 
@@ -109,6 +116,79 @@ def build_procurement_pitch(lang: str, track: str, title: str, state: str) -> tu
         )
         call = f"Namaskaram from ONSFC Trade Desk - procuring factory-direct {short_item} for US/Canada export buyers. Could you share OEM rates & MOQ?"
     return wa, call
+
+
+SITE_MOB_RE = re.compile(
+    r"(?:tel:|wa\.me/91|whatsapp|mob(?:ile)?|cell|call|contact|phone|\+91)[^\d\n]{0,18}(?:\+?91[\s\-]*)?0?([6-9]\d{4}[\s\-]?\d{5}|[6-9]\d{9})(?!\d)",
+    re.IGNORECASE,
+)
+
+
+def fetch_factory_mobile(url: str) -> str:
+    """Safely extract explicit Indian 10-digit mobile contact from a factory homepage/contact page."""
+    u = str(url or "").strip()
+    if not u.startswith("http") or any(h in u.lower() for h in eew.SKIP_HOSTS):
+        return ""
+    headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
+    for candidate in (u, u.rstrip("/") + "/contact", u.rstrip("/") + "/contact-us"):
+        try:
+            req = urllib.request.Request(candidate, headers=headers)
+            with urllib.request.urlopen(req, timeout=4) as resp:
+                ctype = resp.headers.get("Content-Type", "")
+                if ctype and "text" not in ctype and "html" not in ctype:
+                    continue
+                body = resp.read(250000).decode("utf-8", errors="ignore")
+                for m in SITE_MOB_RE.finditer(body):
+                    cand = re.sub(r"\D", "", m.group(1))
+                    if re.match(r"^[6-9]\d{9}$", cand) and len(set(cand)) > 3:
+                        return cand
+        except Exception:
+            continue
+    return ""
+
+
+def rescue_mobiles_from_factory_websites(df: pd.DataFrame) -> pd.DataFrame:
+    """Rescue verified 10-digit mobile numbers for landline-only factories from their own websites."""
+    cache: Dict[str, str] = {}
+    if os.path.exists(MOBILE_SITE_CACHE):
+        try:
+            cache = json.load(open(MOBILE_SITE_CACHE, encoding="utf-8"))
+        except Exception:
+            cache = {}
+
+    need_mask = df["mobile_10_digit"].eq("") & df["website"].str.startswith("http")
+    to_scan = [
+        u for u in df.loc[need_mask, "website"].unique()
+        if not any(h in u.lower() for h in eew.SKIP_HOSTS) and u not in cache
+    ]
+    if to_scan:
+        print(f"Rescuing factory owner/sales mobiles from {len(to_scan)} landline-only websites (32 threads)...", flush=True)
+        with ThreadPoolExecutor(max_workers=32) as pool:
+            futs = {pool.submit(fetch_factory_mobile, u): u for u in to_scan}
+            done = 0
+            for fut in as_completed(futs):
+                cache[futs[fut]] = fut.result()
+                done += 1
+                if done % 200 == 0 or done == len(to_scan):
+                    hits = sum(1 for v in cache.values() if v)
+                    print(f"  Mobile website scan {done}/{len(to_scan)} -> rescued sites: {hits}", flush=True)
+        with open(MOBILE_SITE_CACHE, "w", encoding="utf-8") as cf:
+            json.dump(cache, cf)
+
+    out = df.copy()
+    rescued = 0
+    new_mobs = []
+    new_wa = []
+    for cur_m, w in zip(out["mobile_10_digit"], out["website"]):
+        m = cur_m or cache.get(w, "")
+        if not cur_m and m:
+            rescued += 1
+        new_mobs.append(m)
+        new_wa.append(f"+91{m}" if m else "")
+    out["mobile_10_digit"] = new_mobs
+    out["whatsapp_e164"] = new_wa
+    print(f"✓ Rescued +{rescued} verified factory mobile numbers from manufacturer websites.", flush=True)
+    return out
 
 
 def prepare_original_makers() -> pd.DataFrame:
@@ -176,6 +256,7 @@ def prepare_original_makers() -> pd.DataFrame:
     df = df.drop_duplicates(subset=["_dedup"]).drop(columns=["_dedup"]).copy()
 
     df = msp.scan_uncached_emails(df)
+    df = rescue_mobiles_from_factory_websites(df)
     df = df[df["mobile_10_digit"].ne("") | df["phone"].str.strip().ne("") | df["email_clean"].ne("")].copy()
 
     buyer_counts: Dict[str, int] = {}
@@ -295,18 +376,65 @@ def main() -> None:
     makers[cols].to_csv(OUT_CSV, index=False, encoding="utf-8-sig")
     build_workbook(makers)
 
+    mobile_only = makers[makers["mobile_10_digit"].str.strip().ne("")].copy()
+    # Deduplicate purely by unique mobile + track keeping best factory tier at top
+    mobile_only = mobile_only.drop_duplicates(subset=["maker_track", "mobile_10_digit"]).copy()
+    mobile_only[cols].to_csv(OUT_MOBILE_CSV, index=False, encoding="utf-8-sig")
+
+    # Also build dedicated Mobile-Only Command Book containing up to 900 balanced Mobile Makers
+    wb_mob = Workbook()
+    ws_m1 = wb_mob.active
+    ws_m1.title = "Mobile_Only_Summary"
+    ws_m1["A1"] = "ONSFC Global Trade — 100% Mobile-Only South India Original Manufacturers Calling Directory"
+    ws_m1["A1"].font = us_pack.TITLE_FONT
+    ws_m1.merge_cells("A1:E1")
+    ws_m1["A2"] = "Every row has a verified 10-digit Indian Mobile Number (6-9XXXXXXXXX) + WhatsApp link + local OEM sourcing script"
+    ws_m1["A2"].font = Font(italic=True, color="475569", size=10)
+    ws_m1.merge_cells("A2:E2")
+    ws_m1.append([])
+    ws_m1.append(["Trade Deal Item", "Unique 10d Maker Mobiles", "Strict Tier 1-2 Factory Mobiles", "MX Emails Also Verified", "Top Origin Hubs"])
+    us_pack.style_table(ws_m1, 4, {1: 46, 2: 24, 3: 26, 4: 22, 5: 48})
+    for tr, _ in MULTISECTOR_TRACK_DEFS:
+        sub = mobile_only[mobile_only["maker_track"] == tr]
+        u_m = int(sub["mobile_10_digit"].nunique())
+        t12 = int(sub["maker_tier"].str.contains("Tier 1|Tier 2", regex=True).sum())
+        em = int(sub["mx_status"].isin(["mx_valid", "a_only"]).sum())
+        ws_m1.append([tr, u_m, t12, em, MAKER_ORIGIN_CLUSTERS[tr]])
+
+    ws_m2 = wb_mob.create_sheet("All_900_Priority_Mobile_Makers")
+    ws_m2["A1"] = "Top 900 Verified Mobile-Only Makers (100 per Track, Strict Factories First)"
+    ws_m2["A1"].font = us_pack.TITLE_FONT
+    ws_m2.merge_cells("A1:J1")
+    ws_m2.append([])
+    ws_m2.append(["Trade Item", "Maker Tier", "State", "Factory / Origin Maker", "Category", "Mobile (10d)", "MX Email", "Open WhatsApp Chat", "Procurement Pitch", "Address"])
+    us_pack.style_table(ws_m2, 3, {1: 38, 2: 30, 3: 15, 4: 34, 5: 24, 6: 14, 7: 26, 8: 20, 9: 56, 10: 42})
+    for row_idx, (_, r) in enumerate(sample_balanced(mobile_only, 900).iterrows(), start=4):
+        ws_m2.append([
+            r["maker_track"], r["maker_tier"], r["state_region"], r.get("title", ""), r.get("category", ""),
+            r["mobile_10_digit"], r["email_clean"],
+            "WhatsApp Maker" if r["click_to_whatsapp_url"] else "",
+            r["procurement_whatsapp_bilingual"], r.get("address", ""),
+        ])
+        if r["click_to_whatsapp_url"]:
+            cell = ws_m2.cell(row_idx, 8)
+            cell.hyperlink = r["click_to_whatsapp_url"]
+            cell.font = Font(color="059669", bold=True, underline="single")
+    wb_mob.save(OUT_MOBILE_XLSX)
+
     with contextlib.closing(sqlite3.connect(DB_PATH)) as conn:
         makers[cols].to_sql("multisector_original_manufacturers", conn, if_exists="replace", index=False)
+        mobile_only[cols].to_sql("multisector_original_makers_mobile_only", conn, if_exists="replace", index=False)
         conn.commit()
 
     uniq_mobs = int(makers["mobile_10_digit"].replace("", pd.NA).dropna().nunique())
     mx_ems = int(makers["mx_status"].isin(["mx_valid", "a_only"]).sum())
     print(f"✓ South India Original Manufacturers: {len(makers)} ({uniq_mobs} unique mobiles, {mx_ems} MX-valid emails) -> {OUT_CSV}")
-    print(f"✓ Original Manufacturers Command Book -> {OUT_XLSX} [{os.path.getsize(OUT_XLSX)/1024:.1f} KB]")
-    print("\nBreakdown by Trade Item:")
-    print(makers["maker_track"].value_counts().to_string())
-    print("\nBreakdown by State:")
-    print(makers["state_region"].value_counts().to_string())
+    print(f"✓ 100% Mobile-Only Original Makers: {len(mobile_only)} rows ({int(mobile_only['mobile_10_digit'].nunique())} unique 10d mobiles) -> {OUT_MOBILE_CSV}")
+    print(f"✓ Original Manufacturers Command Books -> {OUT_XLSX} & {OUT_MOBILE_XLSX}")
+    print("\n100% Mobile-Only Breakdown by Trade Item:")
+    print(mobile_only["maker_track"].value_counts().to_string())
+    print("\n100% Mobile-Only Breakdown by State:")
+    print(mobile_only["state_region"].value_counts().to_string())
 
 
 if __name__ == "__main__":
