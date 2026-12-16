@@ -62,7 +62,8 @@ SPOKE_HUBS = [
 ]
 
 BAD_EMAIL_HINTS = (
-    "example.com", "sentry", "wixpress", "noreply", "no-reply", "donotreply",
+    "example.com", "mail.com", "email.com", "domain.com", "yoursite.com", "yourcompany.com",
+    "sentry", "wixpress", "noreply", "no-reply", "donotreply",
     "u003e", "localhost", "127.0.0.1", "test@", "@domain.", ".png", ".jpg", ".webp",
 )
 VALID_EMAIL_RE = re.compile(r"^[a-z0-9][a-z0-9._+\-]*@[a-z0-9.\-]+\.[a-z]{2,}$")
@@ -86,8 +87,8 @@ def _get_dns_resolver() -> dns.resolver.Resolver:
     if r is None:
         r = dns.resolver.Resolver(configure=False)
         r.nameservers = ["1.1.1.1", "8.8.8.8", "9.9.9.9"]
-        r.timeout = 1.2
-        r.lifetime = 2.0
+        r.timeout = 2.5
+        r.lifetime = 4.5
         _DNS_LOCAL.resolver = r
     return r
 
@@ -129,18 +130,22 @@ def verify_domains_mx(df_emails: pd.Series) -> tuple[dict[str, str], pd.Series]:
             em = clean_email_token(raw_em)
             if em:
                 dom = em.split("@", 1)[1].strip(".")
-                if "." in dom and dom not in cache:
+                if "." in dom and (dom not in cache or cache.get(dom) == "dns_timeout"):
                     domains.add(dom)
 
     todo = sorted(domains)
-    print(f"Checking DNS MX records for {len(todo)} new unique buyer email domains (cached {len(cache)})...", flush=True)
+    print(f"Checking DNS MX records for {len(todo)} new/timed-out unique buyer email domains (cached {len(cache)})...", flush=True)
     if todo:
-        with ThreadPoolExecutor(max_workers=120) as pool:
+        with ThreadPoolExecutor(max_workers=24) as pool:
             futs = {pool.submit(check_mx_domain, d): d for d in todo}
             done = 0
             for fut in as_completed(futs):
                 d = futs[fut]
-                cache[d] = fut.result()
+                res = fut.result()
+                if res != "dns_timeout":
+                    cache[d] = res
+                elif d not in cache:
+                    cache[d] = res
                 done += 1
                 if done % 1000 == 0 or done == len(todo):
                     print(f"  DNS MX checked {done}/{len(todo)} domains", flush=True)

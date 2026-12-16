@@ -23,8 +23,8 @@ DB_PATH = os.path.join(DATA_DIR, "onsfc_database.db")
 
 EMAIL_RE = re.compile(r"[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}")
 NOISE_DOMAINS = (
-    "example.com", "sentry.io", "wixpress.com", "domain.com", "email.com",
-    "yoursite.com", "wordpress.org", "w3.org", "schema.org", "googleapis.com",
+    "example.com", "mail.com", "sentry.io", "wixpress.com", "domain.com", "email.com",
+    "yoursite.com", "yourcompany.com", "wordpress.org", "w3.org", "schema.org", "googleapis.com",
     "gstatic.com", "facebook.com", "instagram.com", "twitter.com", "youtube.com",
 )
 SKIP_HOSTS = (
@@ -52,16 +52,36 @@ def fetch_emails(url):
     low = u.lower()
     if any(h in low for h in SKIP_HOSTS):
         return ""
+    parsed = urllib.parse.urlparse(u)
+    root = f"{parsed.scheme}://{parsed.netloc}"
+    candidates = list(
+        dict.fromkeys(
+            [
+                u,
+                f"{root}/",
+                f"{root}/contact",
+                f"{root}/contact-us",
+                f"{root}/pages/contact",
+                f"{root}/pages/contact-us",
+                f"{root}/about",
+                f"{root}/about-us",
+            ]
+        )
+    )
     found = set()
-    headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
-    for candidate in (u, u.rstrip("/") + "/contact", u.rstrip("/") + "/contact-us"):
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9",
+    }
+    for candidate in candidates:
         try:
             req = urllib.request.Request(candidate, headers=headers)
-            with urllib.request.urlopen(req, timeout=4) as resp:
+            with urllib.request.urlopen(req, timeout=5) as resp:
                 ctype = resp.headers.get("Content-Type", "")
                 if "text" not in ctype and "html" not in ctype and ctype:
                     continue
-                body = resp.read(250000).decode("utf-8", errors="ignore")
+                body = urllib.parse.unquote(resp.read(300000).decode("utf-8", errors="ignore"))
                 for m in EMAIL_RE.findall(body):
                     ml = sanitize_email_candidate(m)
                     if not ml:

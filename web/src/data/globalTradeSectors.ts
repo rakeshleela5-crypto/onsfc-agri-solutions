@@ -24,7 +24,7 @@ export const GLOBAL_TRADE_SECTORS: GlobalTradeSector[] = [
     southIndiaHubs: 'Tiruppur, Peenya, Bommasandra, Doddaballapur, Erode, Karur, Hindupur',
     onsfcModel: 'Merchant export & private-label garment aggregation from Tier-2 knitting & stitching units.',
     badge: 'Job-Rich Relief',
-    partnerCount: 768,
+    partnerCount: 766,
     makerCount: 1054,
   },
   {
@@ -72,7 +72,7 @@ export const GLOBAL_TRADE_SECTORS: GlobalTradeSector[] = [
     southIndiaHubs: 'Bengaluru, Chennai, Coimbatore, Hyderabad, Hosur, Surat, Mumbai',
     onsfcModel: 'Wholesale silver, diamond & studded jewellery export linkage via verified buying houses.',
     badge: '$65B+ Combined Mkt',
-    partnerCount: 790,
+    partnerCount: 789,
     makerCount: 462,
   },
   {
@@ -96,7 +96,7 @@ export const GLOBAL_TRADE_SECTORS: GlobalTradeSector[] = [
     southIndiaHubs: 'Hyderabad (Pashamylaram, Jeedimetla, Bollaram), Jigani, Vizag Parawada',
     onsfcModel: 'Merchant export partnerships with WHO-GMP / EU-GMP contract pharma manufacturers.',
     badge: 'Tariff-Free Access',
-    partnerCount: 776,
+    partnerCount: 777,
     makerCount: 384,
   },
   {
@@ -108,7 +108,7 @@ export const GLOBAL_TRADE_SECTORS: GlobalTradeSector[] = [
     southIndiaHubs: 'Mangaluru, Udupi, Malpe, Karwar, Kakinada, Bhimavaram, Nellore',
     onsfcModel: 'Cold-chain container brokerage with EIA-approved Coastal Karnataka & Andhra packers.',
     badge: 'Coastal Coast Boom',
-    partnerCount: 522,
+    partnerCount: 521,
     makerCount: 401,
   },
   {
@@ -120,7 +120,7 @@ export const GLOBAL_TRADE_SECTORS: GlobalTradeSector[] = [
     southIndiaHubs: 'Bengaluru, Whitefield, Electronic City, Hyderabad, Chennai, Visakhapatnam',
     onsfcModel: 'Integrated customs clearing, CFS container consolidation & engineering outsourcing desk.',
     badge: '111 Sectors Open',
-    partnerCount: 1878,
+    partnerCount: 1881,
     makerCount: 926,
   },
 ];
