@@ -4,6 +4,7 @@ import { Hero } from './components/Hero';
 import { CommoditiesSection } from './components/CommoditiesSection';
 import { FirstMileHub } from './components/FirstMileHub';
 import { NetworkExplorer } from './components/NetworkExplorer';
+import { GlobalTradeDealDesk } from './components/GlobalTradeDealDesk';
 import { LogisticsSection } from './components/LogisticsSection';
 import { FarmerSupplyPortalSection } from './components/FarmerSupplyPortalSection';
 import { VillagesSection } from './components/VillagesSection';
@@ -11,11 +12,13 @@ import { RfqModal } from './components/RfqModal';
 import { FarmerOptInModal } from './components/FarmerOptInModal';
 import { Footer } from './components/Footer';
 import { Commodity } from './data/commodities';
+import { GlobalTradeSector } from './data/globalTradeSectors';
 import { FarmerLangCode } from './data/farmerTranslations';
 
 export function App() {
   const [isRfqOpen, setIsRfqOpen] = useState(false);
   const [selectedCommodity, setSelectedCommodity] = useState<Commodity | null>(null);
+  const [selectedTradeProduct, setSelectedTradeProduct] = useState<string | null>(null);
   const [farmerLang, setFarmerLang] = useState<FarmerLangCode>('te');
   const [isFarmerOpen, setIsFarmerOpen] = useState(false);
   const [farmerRefTag, setFarmerRefTag] = useState('Direct Web / QR Flyer');
@@ -38,13 +41,21 @@ export function App() {
   }, []);
 
   const handleOpenRfq = (commodity?: Commodity) => {
+    setSelectedTradeProduct(null);
     setSelectedCommodity(commodity || null);
+    setIsRfqOpen(true);
+  };
+
+  const handleOpenTradeSectorRfq = (sector: GlobalTradeSector) => {
+    setSelectedCommodity(null);
+    setSelectedTradeProduct(sector.rfqProductName);
     setIsRfqOpen(true);
   };
 
   const handleCloseRfq = () => {
     setIsRfqOpen(false);
     setSelectedCommodity(null);
+    setSelectedTradeProduct(null);
   };
 
   const handleOpenFarmerModal = (refTag?: string) => {
@@ -74,8 +85,11 @@ export function App() {
         {/* 1-Acre First Mile Processing Hub at Gooty */}
         <FirstMileHub />
 
-        {/* 231,617+ Verified Commercial Off-Takers Explorer (135 Strategic Tiers) */}
+        {/* 231,285+ Verified Commercial Off-Takers Explorer (135 Strategic Tiers) */}
         <NetworkExplorer />
+
+        {/* India-Canada CEPA & India-USA Multi-Sector EXIM Trade Desk */}
+        <GlobalTradeDealDesk onSelectTradeSector={handleOpenTradeSectorRfq} />
 
         {/* Highway Arteries & Logistics Advantage */}
         <LogisticsSection />
@@ -99,6 +113,7 @@ export function App() {
         isOpen={isRfqOpen}
         onClose={handleCloseRfq}
         selectedCommodity={selectedCommodity}
+        selectedProductLabel={selectedTradeProduct}
       />
 
       {/* 4-Language Consent-Based Farmer & FPO Harvest Intake Modal */}

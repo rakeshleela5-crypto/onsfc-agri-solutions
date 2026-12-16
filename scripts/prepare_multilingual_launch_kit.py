@@ -201,6 +201,8 @@ def hero_commodities_for_row(group: str, vert: str, title_cat: str) -> str:
         return "Export Sortex Sona Masoori, Guntur Teja/Byadgi Chillies, Turmeric, HPS 50/60 Groundnuts"
     if any(k in spec for k in ("ginning", "spinning", "textile", "sizing", "starch", "corrugated", "distiller", "ethanol", "brewery")):
         return "Raw Kapas Cotton, Corn/Maize Starch Grade, Broken Grain (Ethanol), Adhesive Starch"
+    if any(k in spec for k in ("pharma", "nutraceutical", "capsule", "excipient", "pullulan", "biotech")):
+        return "Pharma-Grade Maize Starch, Dextrose/Sorbitol Feedstock, Pullulan Tapioca, Steam-Boiler Rice Husk"
     if any(k in spec for k in ("mandakki", "poha", "murmura", "puffed rice", "batter", "papad", "vermicelli", "noodle", "flour", "chakki", "atta")):
         return "High-Starch Broken Rice (Mandakki/Poha/Idli), Dry Chana, Wheat/Ragi/Jowar, Desi Corn"
     if any(k in spec for k in ("hostel", "mess", "pg ", " pg", "school", "college", "cater", "hotel", "restaurant", "mandapam", "canteen", "bakery", "sweet", "snacks", "chikki")):

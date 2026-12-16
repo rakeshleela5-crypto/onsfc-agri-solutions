@@ -1,5 +1,6 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { COMMODITIES, Commodity } from '../data/commodities';
+import { GLOBAL_TRADE_SECTORS } from '../data/globalTradeSectors';
 import { X, CheckCircle, Send, Loader2, MessageCircle, AlertCircle, Phone, Mail } from 'lucide-react';
 import { submitSampleInquiry } from '../lib/supabase';
 
@@ -7,9 +8,10 @@ interface RfqModalProps {
   isOpen: boolean;
   onClose: () => void;
   selectedCommodity?: Commodity | null;
+  selectedProductLabel?: string | null;
 }
 
-export const RfqModal: React.FC<RfqModalProps> = ({ isOpen, onClose, selectedCommodity }) => {
+export const RfqModal: React.FC<RfqModalProps> = ({ isOpen, onClose, selectedCommodity, selectedProductLabel }) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const headingId = useId();
   const [formData, setFormData] = useState({
@@ -31,10 +33,12 @@ export const RfqModal: React.FC<RfqModalProps> = ({ isOpen, onClose, selectedCom
   const [errorMsg, setErrorMsg] = useState<string>('');
 
   useEffect(() => {
-    if (selectedCommodity?.name) {
+    if (selectedProductLabel) {
+      setFormData((prev) => ({ ...prev, sampleRequested: selectedProductLabel }));
+    } else if (selectedCommodity?.name) {
       setFormData((prev) => ({ ...prev, sampleRequested: selectedCommodity.name }));
     }
-  }, [selectedCommodity]);
+  }, [selectedCommodity, selectedProductLabel]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -268,9 +272,16 @@ export const RfqModal: React.FC<RfqModalProps> = ({ isOpen, onClose, selectedCom
                     onChange={(e) => setFormData({ ...formData, sampleRequested: e.target.value })}
                     className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   >
-                    {COMMODITIES.map((c) => (
-                      <option key={c.id} value={c.name}>{c.name}</option>
-                    ))}
+                    <optgroup label="Core 100% Dry Agri Commodities (Gooty NH-44)">
+                      {COMMODITIES.map((c) => (
+                        <option key={c.id} value={c.name}>{c.name}</option>
+                      ))}
+                    </optgroup>
+                    <optgroup label="Global Trade Deal Export Lines (USA & Canada)">
+                      {GLOBAL_TRADE_SECTORS.map((s) => (
+                        <option key={s.id} value={s.rfqProductName}>{s.rfqProductName}</option>
+                      ))}
+                    </optgroup>
                   </select>
                 </div>
 

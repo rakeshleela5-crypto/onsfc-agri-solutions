@@ -23,6 +23,12 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
 ROOT = r"C:\Users\rakes\.gemini\antigravity\scratch\onsfc-agri-solutions"
+SCRIPTS_DIR = os.path.join(ROOT, "scripts")
+if SCRIPTS_DIR not in sys.path:
+    sys.path.insert(0, SCRIPTS_DIR)
+
+from harvest_us_india_trade_buyers import is_us_india_b2b_row  # noqa: E402
+import prepare_multilingual_launch_kit as pml  # noqa: E402
 DATA_DIR = os.path.join(ROOT, "data")
 LAUNCH_DIR = os.path.join(DATA_DIR, "launch_packs")
 SUPPLY_DIR = os.path.join(DATA_DIR, "supply")
@@ -56,24 +62,24 @@ BUYER_RETAIL_CAFE_NOISE = (
 TRADE_DEAL_TRACKS: List[Dict[str, str]] = [
     {
         "track": "Track 1: Dry Turmeric & Curcumin (Haldi)",
-        "pattern": r"turmeric|haldi|curcumin",
-        "tariff_edge": "Preferential US Spice Access (zero/reduced barriers vs regional peers)",
+        "pattern": r"turmeric|haldi|curcumin|oleoresin",
+        "tariff_edge": "Preferential US Spice Access + Test-Once Mutual Standard Recognition (Dec 15, 2026)",
         "primary_belts": "Nizamabad, Armoor, Korutla (TG); Duggirala, Kadapa, Proddatur (AP); Erode, Gobichettipalayam (TN); Chamarajanagar (KA)",
         "hub_spec": "Moisture < 10%, ETO-Free, Curcumin 3.0%–5.5%+",
         "target_buyers": "Oleoresin Extractors, Clean-Label Spice Exporters, Pharma/Nutraceutical Houses",
     },
     {
-        "track": "Track 2: Sortex Sesame & Castor Oilseeds",
-        "pattern": r"\bsesame\b|\bgingelly\b|\btil\b|\bcastor\b",
-        "tariff_edge": "Optimized US Oilseeds & Industrial Derivative Market Entry",
-        "primary_belts": "Jagtial, Gadwal, Jadcherla (TG); Srikakulam, Kalyandurg, Prakasam (AP); Kangeyam, Erode, Tindivanam (TN); Pavagada (KA)",
-        "hub_spec": "99.95% Optical Sortex White/Black Sesame; >47% Oil Bold Castor",
-        "target_buyers": "Tahini & US Bakery Sesame Exporters, Gingelly Mills, Castor Oil/Sebacic Chemical Plants",
+        "track": "Track 2: Oilseeds Basket (Sesame, Groundnut & Castor)",
+        "pattern": r"\bsesame\b|\bgingelly\b|\btil\b|\bcastor\b|groundnut|oil mill|oil refinery|solvent extraction",
+        "tariff_edge": "New US Export Opening for Oilseeds + Reduced FDA Double-Testing",
+        "primary_belts": "Jagtial, Gadwal (TG); Anantapur, Kadiri, Kalyandurg, Srikakulam (AP); Challakere, Pavagada (KA); Kangeyam, Erode (TN)",
+        "hub_spec": "99.95% Optical Sortex White/Black Sesame; Aflatoxin-Negative HPS Peanuts; >47% Castor",
+        "target_buyers": "Tahini & US Sesame Exporters, Groundnut/Gingelly Expellers, Castor Oil Plants",
     },
     {
         "track": "Track 3: Export Spices Basket (Chillies, Pepper, Coriander, Ginger)",
-        "pattern": r"chilli|chili|\bpepper\b|cardamom|coriander|fenugreek|cumin|byadgi|\bteja\b|ginger|oleoresin",
-        "tariff_edge": "Explicit US Preferential Access Across India's Whole & Ground Spice Basket",
+        "pattern": r"chilli|chili|\bpepper\b|cardamom|coriander|fenugreek|cumin|byadgi|\bteja\b|ginger|\bspice\b|masala",
+        "tariff_edge": "Preferred US Whole/Ground Spice Opening + Mutual Standards Recognition",
         "primary_belts": "Guntur, Warangal, Byadgi (Chillies); Coorg, Hassan, Chikmagalur, Theni (Pepper/Ginger/Cardamom); Jammalamadugu (Coriander)",
         "hub_spec": "Teja 70k-90k SHU; Byadgi 120-160 ASTA; Pepper 550-600 GL; Destoned & Metal Checked",
         "target_buyers": "Masala Conglomerates, US Spice Packagers, Oleoresin & Volatile Oil Processors",
@@ -81,34 +87,58 @@ TRADE_DEAL_TRACKS: List[Dict[str, str]] = [
     {
         "track": "Track 4: Dry Milling/Ball Copra & Coconut Oilseeds",
         "pattern": r"copra|coconut|desiccated",
-        "tariff_edge": "US Preferential Coconut Products, Agroforestry & Vegetable Wax/Oil Track",
+        "tariff_edge": "US Preferential Coconut Products, Agroforestry & Virgin Oil Track",
         "primary_belts": "Tiptur, Arsikere, Tumakuru, Mysuru (KA); Pollachi, Kangeyam, Udumalpet (TN); Konaseema / Amalapuram (AP)",
         "hub_spec": "Sulfur-Free, Moisture < 6.0%, >65% Virgin Oil Recovery",
-        "target_buyers": "Virgin Coconut Oil Plants, Desiccated Powder Mills, US Agroforestry Food Importers",
+        "target_buyers": "Virgin Coconut Oil Plants, Desiccated Powder Mills, US Agroforestry Importers",
     },
     {
         "track": "Track 5: Raw Cashew (RCN) & Dry Seedless Tamarind",
         "pattern": r"cashew|kaju|tamarind",
-        "tariff_edge": "Preferential Access for Value-Added Agroforestry, Tree Nuts & Processed Pulps",
-        "primary_belts": "Panruti, Ariyalur, Cuddalore (TN) & Palasa, Srikakulam, Kakinada (AP) [Cashew]; Kadiri, Hindupur, Madakasira, Bagepalli (Tamarind)",
+        "tariff_edge": "Preferential Access for Value-Added Tree Nuts, Dried/Tamarind Extracts",
+        "primary_belts": "Panruti, Ariyalur (TN) & Palasa, Srikakulam, Kakinada (AP) [Cashew]; Kadiri, Hindupur, Madakasira, Bagepalli (Tamarind)",
         "hub_spec": "48-52 lbs KOR RCN (<9% Moist); Fiber/Seed-Free Clean Tamarind Slab",
-        "target_buyers": "W240/W320 Cashew Kernels Processors, Tamarind Concentrate & Paste Exporters",
+        "target_buyers": "W240/W320 Cashew Processors, Tamarind Concentrate & Dried Fruit/Nut Exporters",
     },
     {
-        "track": "Track 6: Green Coffee Beans & Nilgiri Tea",
+        "track": "Track 6: Karnataka Coffee (70%+ Share) & Nilgiri Tea",
         "pattern": r"\bcoffee\b|\btea\b|arabica|robusta|\baraku\b|nilgiri|coonoor|chikkamagaluru|chikmagalur",
-        "tariff_edge": "Preferential US Entry for Coffee, Tea & Soluble Extracts / Concentrates",
+        "tariff_edge": "Karnataka grows 70%+ of India's Coffee; preferential US entry for Coffee, Tea & Extracts",
         "primary_belts": "Chikkamagaluru, Coorg/Madikeri, Hassan, Sakleshpur (KA); Araku Valley (AP); Nilgiris, Coonoor, Valparai (TN)",
         "hub_spec": "Plantation A / Cherry AB Parchment < 11% Moisture; Orthodox/CTC Export Lots",
-        "target_buyers": "Specialty Roasters, Instant Coffee Spray-Dry Plants, Global Beverage EXIM Houses",
+        "target_buyers": "Specialty Roasters, Instant Coffee Spray-Dry Plants, Beverage EXIM Houses",
     },
     {
-        "track": "Track 7: Non-GM Soy / Protein Meals, Moringa & Shrimp Feed",
-        "pattern": r"\bsoy\b|soybean|soyabean|\bsoya\b|moringa|protein concentrate|de-oiled|oilcake|oil meal|aquafeed|shrimp|prawn feed|fish meal",
-        "tariff_edge": "US Boost to Indian Shrimp Exports & Non-GM Protein Concentrates (GM Imports Stay Banned)",
-        "primary_belts": "Adilabad, Nizamabad, Metpally (TG); Bidar, Haveri (KA) [Non-GM Soy]; Karur, Dindigul, Anantapur [Moringa]; Kakinada/Bhimavaram [Aquafeed]",
-        "hub_spec": "Identity-Preserved Non-GM Certified Lots; Aflatoxin < 20 ppb",
-        "target_buyers": "Coastal AP Shrimp Feed Mills, Non-GM Soy Protein Extractors, US Nutraceutical Botanical Buyers",
+        "track": "Track 7: Marine (Karnataka/AP Coast) & Non-GM Shrimp Feed",
+        "pattern": r"\bsoy\b|soybean|soyabean|\bsoya\b|moringa|protein concentrate|de-oiled|oilcake|oil meal|aquafeed|aqua feed|shrimp|prawn|seafood|marine|fishery|fish feed|fish meal|aquaculture",
+        "tariff_edge": "Advantageous US Marine Duties (Mangaluru/Udupi/Karwar + Coastal AP) + GM Feed Ban",
+        "primary_belts": "Mangaluru, Udupi, Karwar, Malpe (KA Coast); Kakinada, Bhimavaram, Nellore (AP); Bidar/Adilabad Non-GM Soy",
+        "hub_spec": "Identity-Preserved Non-GM Certified Lots; Feed Maize (<13.5% Moist); Aflatoxin < 20 ppb",
+        "target_buyers": "Coastal Shrimp & Fish Feed Mills, Marine Seafood Exporters, Non-GM Soy Extractors",
+    },
+    {
+        "track": "Track 8: Basmati & Export Sortex Rice Mills",
+        "pattern": r"basmati|rice exporter|sona masoori|parboiled|\bmodern rice mill\b|rice mill|rice wholesaler",
+        "tariff_edge": "New US Opening for Basmati + Indian Non-Basmati Farmers Protected",
+        "primary_belts": "Kurnool, Nandyal, Gangavathi, Sindhanur, Miryalaguda, Nellore, Thanjavur, Karnal, Amritsar",
+        "hub_spec": "12–14M Aged Sona Masoori BPT 5204 & Long-Grain Sortex (<12% Moist, 0.00% Stones)",
+        "target_buyers": "US Ethnic Rice Exporters, Modern Sortex Rice Mills, Wholesale Rice Super-Stockists",
+    },
+    {
+        "track": "Track 9: Processed Foods, RTE, Dry Fruits & US EXIM",
+        "pattern": r"ready to eat|processed food|food processing|food product|food manufacturer|food factory|agro food|instant mix|papad|pickle|vermicelli|namkeen|sweets|snacks|chikki|dry fruit|bakery|apeda|agricultural commodities|exim|export|import",
+        "tariff_edge": "US Processed Food Opening + Mutual Standard Recognition ('Test Once') Cuts Compliance Cost",
+        "primary_belts": "Bengaluru, Hyderabad, Chennai, Guntur, Vijayawada, Coimbatore, Madurai, Pune, Mumbai",
+        "hub_spec": "Triple-Screened 1.2mm Idli Broken, Desi Chana/Besan, Roasted Dalia, HPS Kernels, Clean Spices",
+        "target_buyers": "RTE Meal Factories, Snack/Namkeen Exporters, Dry Fruit/Nut Packers & APEDA EXIM Houses",
+    },
+    {
+        "track": "Track 10: Generic Pharma Maize-Starch, Aerospace/Apparel Canteens",
+        "pattern": r"pharma|nutraceutical|capsule|excipient|starch|tapioca|sizing|textile mill|garment|corrugated|kraft|canteen|cater|cafeteria|hostel|\bmess\b|biomass|briquette",
+        "tariff_edge": "Tariff-Free Generic Medicines + Karnataka 65% Aerospace, 16% Electronics & 20% Apparel Boom",
+        "primary_belts": "Bagepalli/Devanahalli/Belagavi Aerospace Corridor; Jigani/Pashamylaram/Parawada Pharma SEZs; Peenya/Tiruppur",
+        "hub_spec": "Pharma/Sizing Maize Starch, Corrugated Carton Maize, Bulk Hostel Rice/Dal/Ragi & Boiler Briquettes",
+        "target_buyers": "API/Capsule Pharma Plants, Aerospace/SEZ Factory Canteens, Apparel Mills & Corrugated Packagers",
     },
 ]
 
@@ -128,12 +158,27 @@ def bounded_wa_url(mobile_10: str, prefix: str = "Namaskaram! ONSFC Agri US-Indi
     return f"https://wa.me/91{mob}?text={urllib.parse.quote(prefix[:75])}"
 
 
-def build_trade_buyer_pitch(track: str, title: str, state: str) -> str:
-    clean_name = re.sub(r"\s+", " ", str(title or "").strip())[:34]
-    short_track = track.split(": ", 1)[-1]
+def build_trade_buyer_pitch(track: str, title: str, state: str, lang: str = "English") -> str:
+    clean_name = re.sub(r"\s+", " ", str(title or "").strip())[:32]
+    short_track = track.split(": ", 1)[-1][:44]
+    if "Kannada" in lang:
+        return (
+            f"ನಮಸ್ಕಾರ {clean_name} ಸರ್! ONSFC Agri (ಬಾಗೇಪಲ್ಲಿ-ಗುತ್ತಿ NH-44 ಹಬ್) - {short_track} ಗಾಗಿ ನೇರ 5-25 ಟನ್ Sortex ಮಾಲು ({state}). "
+            f"US-India Deal 'Test-Once' ದರ್ಜೆ! ರೇಟ್ ಲಿಸ್ಟ್ ಕಳುಹಿಸಲೇ?"
+        )
+    if "Tamil" in lang:
+        return (
+            f"வணக்கம் சார் {clean_name}! ONSFC Agri (NH-44 ஹப்) - {short_track} ({state}) 5-25 டன் நேரடி Sortex சப்ளை (US-India Export தரத்தில்). "
+            f"இன்றைய விலை பட்டியல் அனுப்பலாமா?"
+        )
+    if "Telugu" in lang:
+        return (
+            f"నమస్కారం {clean_name} గారు! ONSFC Agri (గుత్తి NH-44 హబ్) - {short_track} ({state}) కోసం నేరుగా 5-25 టన్నుల Sortex సరుకు (US-India Deal). "
+            f"ఈరోజు రేట్ షీట్ పంపమంటారా?"
+        )
     return (
-        f"Namaskaram {clean_name}! ONSFC Agri (Gooty NH-44 Hub) supplies sortex-cleaned, moisture & lab-tested origin lots for {short_track} across {state}. "
-        f"Aligned with the new US-India export corridor (zero middlemen, 5-25 MT truckloads). Share your current spec & weekly requirement?"
+        f"Namaskaram {clean_name}! ONSFC Agri (Gooty/Bagepalli NH-44 Hubs) supplies lab-tested 5-25 MT origin lots for {short_track} ({state}) — "
+        f"built for US-India $500B Trade Deal ('Test Once' quality). Share weekly off-take rate?"
     )
 
 
@@ -170,14 +215,15 @@ def prepare_buyers() -> pd.DataFrame:
         return pd.DataFrame()
 
     raw = pd.concat(frames, ignore_index=True).fillna("")
-    text_blob = (
-        raw["title"] + " " + raw["category"] + " " + raw.get("vertical", pd.Series("", index=raw.index))
-    ).str.lower()
+    ind_v = raw.get("industrial_vertical", pd.Series("", index=raw.index))
+    text_blob = (raw["title"] + " " + raw["category"] + " " + ind_v).str.lower()
 
-    # Drop consumer retail coffee shops/cafes/restaurants from B2B processor/exporter matching
-    is_noise = text_blob.apply(lambda t: any(tok in t for tok in BUYER_RETAIL_CAFE_NOISE))
+    # Keep genuine US-India B2B off-takers (exclude retail cafes/wet fish stalls/medical shops/plumbers)
+    is_valid_b2b = [
+        is_us_india_b2b_row(t, c) for t, c in zip(raw["title"], raw["category"])
+    ]
     raw["trade_deal_track"] = text_blob.apply(classify_track)
-    df = raw[(raw["trade_deal_track"].ne("")) & (~is_noise)].copy()
+    df = raw[raw["trade_deal_track"].ne("") & pd.Series(is_valid_b2b, index=raw.index)].copy()
 
     df["mobile_10_digit"] = df["mobile_10_digit"].apply(lambda x: x if re.match(r"^[6-9]\d{9}$", str(x)) else "")
     df["email_clean"] = df.get("emails", pd.Series("", index=df.index)).apply(
@@ -198,10 +244,12 @@ def prepare_buyers() -> pd.DataFrame:
         + df["email_clean"].str.lower()
     )
     df = df.drop_duplicates(subset=["_dedup"]).drop(columns=["_dedup"]).copy()
-    df["state_region"] = df.get("state_region", pd.Series("", index=df.index))
+    st_lang = df["address"].apply(pml.detect_state_and_language)
+    df["state_region"] = st_lang.apply(lambda x: x[0])
+    df["preferred_language"] = st_lang.apply(lambda x: x[1])
     df["whatsapp_pitch"] = [
-        build_trade_buyer_pitch(tr, nm, st or "South India")
-        for tr, nm, st in zip(df["trade_deal_track"], df["title"], df["state_region"])
+        build_trade_buyer_pitch(tr, nm, st, lg)
+        for tr, nm, st, lg in zip(df["trade_deal_track"], df["title"], df["state_region"], df["preferred_language"])
     ]
     df["click_to_whatsapp_url"] = [
         bounded_wa_url(m, "Namaskaram! ONSFC Agri US-India Export Supply")
@@ -272,10 +320,10 @@ def build_workbook(buyers_all: pd.DataFrame, supply_all: pd.DataFrame) -> None:
 
     ws1.append([])
     ws1.append(["Metric", "Queued / Verified Count", "Notes"])
-    ws1.append(["Export Buyers Queued (Top 300 Sheet)", "=COUNTA(Export_Buyer_Queue_300!C4:C303)", "Balanced across Spices, Turmeric, Coffee/Tea, Sesame/Castor, Copra, Cashew & Aquafeed"])
+    ws1.append(["Export & Industrial Buyers Queued (Top 300 Sheet)", "=COUNTA(Export_Buyer_Queue_300!C4:C303)", "10 Tracks: Marine, Coffee/Tea, Spices, Oilseeds, Basmati, Processed Foods, Pharma Starch & SEZ Canteens"])
     ws1.append(["Origin Supply Partners Queued (Top 300 Sheet)", "=COUNTA(TradeDeal_Supply_Queue_300!C4:C303)", "4-State FPOs, Direct Commercial Farms, APMCs & Decorticators"])
-    ws1.append(["Shielded Domestic Staples (India Tariff Protected)", "Protected (Zero US Import Cuts)", "Non-Basmati Sona Masoori, RNR 15048, Toor Dal, Bengal Gram, Urad, Ragi, Wheat"])
-    ws1.append(["Watch-List Risk Items", "Quota US Cotton & DDG/Soy Oil", "Focus Cotton on verified mill contracts; prioritize Spices/Oilseeds/Coffee over raw feed corn"])
+    ws1.append(["Shielded Farm Sectors (Zero US/GM Imports)", "Dairy, Maize, Ragi, Millets, Poultry, Cereals, Ethanol", "Karnataka milk, ragi & maize + AP cereals/poultry feed markets stay 100% protected"])
+    ws1.append(["Mutual Standards Win ('Test Once')", "Lower Double-Testing Costs", "Boosts Spices, Oilseeds, Basmati, Coffee & Processed Foods entering $3T US import market"])
 
     ws1.append([])
     ws1.append(["Trade Track", "US–India Deal Tariff Edge", "Primary 4-State Procurement Belts", "Gooty Hub Grading Spec", "Target EXIM / Industrial Buyers"])

@@ -16,6 +16,7 @@ import argparse
 import csv
 import json
 import os
+import re
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -34,6 +35,57 @@ import harvest_phase6_supply_network as h6  # noqa: E402
 
 RAW_OUT_CSV = os.path.join(DATA_DIR, "_us_india_trade_buyers_raw.csv")
 STATE_FILE = os.path.join(DATA_DIR, "_us_india_trade_buyers_hashes.json")
+
+US_INDIA_NOISE_CATS = {
+    "clothing store", "hardware store", "electronics store", "electronics repair shop",
+    "electrical supply store", "aquarium shop", "fish store", "seafood restaurant",
+    "aerospace company", "government office", "pet store", "cafe", "coffee shop",
+    "tea stall", "shoe store", "furniture store", "interior designer", "beauty salon",
+    "boutique", "hospital", "medical clinic", "clinic", "diagnostic center",
+    "computer store", "mobile phone repair shop", "electrician", "electrical repair shop",
+    "electrical installation service", "plumbing supply store", "concrete contractor",
+    "security system installation service", "repair service", "general contractor", "contractor",
+}
+
+US_INDIA_NOISE_RE = (
+    r"aquarium|pet shop|live fish|fish stall|fish mart|fish market|meenu|mutton|"
+    r"chicken center|electronics repair|power tools|cctv|security system|plumb|"
+    r"electrician|concrete cutting|\btailor\b|salon|boutique|\bcafe\b|coffee shop|"
+    r"coffee house|tea stall|bubble tea|ice cream|pizza|burger|bar & grill|machinery"
+)
+
+US_INDIA_POSITIVE_B2B_RE = (
+    r"turmeric|haldi|curcumin|oleoresin|sesame|gingelly|castor|groundnut|peanut|"
+    r"oil mill|oil refinery|solvent|chilli|chili|pepper|cardamom|coriander|masala|"
+    r"spice|copra|coconut|desiccated|cashew|kaju|tamarind|\bcoffee\b|\btea\b|"
+    r"arabica|robusta|araku|nilgiri|shrimp|prawn|seafood|marine|aquafeed|fishery|"
+    r"fish feed|aquaculture|cold storage|ice plant|ice supplier|basmati|rice mill|"
+    r"rice export|sona masoori|rice wholesaler|parboiled|ready to eat|processed food|"
+    r"food processing|food product|food manufacturer|food factory|agro food|instant mix|"
+    r"papad|pickle|vermicelli|namkeen|snacks|sweets|sweet shop|chikki|bakery|dry fruit|"
+    r"pharma|nutraceutical|capsule|starch|tapioca|maize|\bsoy\b|soybean|moringa|herbal|"
+    r"cater|canteen|cafeteria|hostel|\bmess\b|\bpg\b|export|exim|import|apeda|"
+    r"spices board|commodity|grain|pulse|dal|lentil|millet|ragi|jaggery|garment|"
+    r"textile|spinning|sizing|corrugated|kraft|packaging|biomass|briquette|pellet"
+)
+
+
+def is_us_india_b2b_row(title: str, category: str) -> bool:
+    """Return True if raw scraped US-India buyer row is genuine B2B agro/EXIM/industrial/canteen off-taker."""
+    cat_l = str(category or "").strip().lower()
+    title_l = str(title or "").strip().lower()
+    if cat_l in US_INDIA_NOISE_CATS:
+        return False
+    blob = f"{title_l} | {cat_l}"
+    if re.search(US_INDIA_NOISE_RE, blob):
+        return False
+    if cat_l == "pharmacy" and not re.search(
+        r"pvt|private|ltd|limited|api|lab|labs|pharma company|biotech|dry fish|ind", title_l
+    ):
+        return False
+    if cat_l == "seafood market" and not re.search(r"export|limited|ltd|pvt|process|cold|ice", title_l):
+        return False
+    return bool(re.search(US_INDIA_POSITIVE_B2B_RE, blob))
 
 TRACK_QUERY_GROUPS: List[Tuple[List[str], List[str]]] = [
     (
@@ -106,6 +158,41 @@ TRACK_QUERY_GROUPS: List[Tuple[List[str], List[str]]] = [
             "agricultural commodities exporter in {loc}",
             "apeda agro food exporter in {loc}",
             "pulses grain importer exporter in {loc}",
+        ],
+    ),
+    # US-India Interim Agreement Expansion (Dec 15, 2026):
+    # Coastal Marine/Aquafeed, Basmati & Processed Food EXIM, Pharma Maize-Starch/Boilers, Aerospace/Electronics/Apparel SEZ Canteens
+    (
+        ["Mangaluru", "Udupi", "Karwar", "Kundapura", "Baikampady", "Malpe", "Bhatkal", "Kakinada", "Bhimavaram", "Nellore", "Visakhapatnam", "Kochi", "Thoothukudi"],
+        [
+            "seafood marine exporter processing plant in {loc}",
+            "shrimp prawn fish feed mill in {loc}",
+            "ice cold storage seafood factory in {loc}",
+        ],
+    ),
+    (
+        ["Bengaluru", "Hyderabad", "Chennai", "Coimbatore", "Vijayawada", "Guntur", "Kurnool", "Nandyal", "Gangavathi", "Sindhanur", "Kochi", "Mumbai", "Karnal", "Amritsar"],
+        [
+            "basmati non basmati rice exporter in {loc}",
+            "us fda apeda food exporter processed food in {loc}",
+            "dehydrated spices snacks namkeen exporter in {loc}",
+        ],
+    ),
+    (
+        ["Pashamylaram", "Patancheru", "Jeedimetla", "Bollaram Hyderabad", "Jigani Bengaluru", "Bommasandra Bengaluru", "Peenya Bengaluru", "Parawada Visakhapatnam", "Atchutapuram", "Chennai"],
+        [
+            "pharmaceutical bulk drug api manufacturer in {loc}",
+            "pharma starch capsule excipient supplier in {loc}",
+            "nutraceutical tablet capsule manufacturing in {loc}",
+        ],
+    ),
+    (
+        ["Devanahalli Bengaluru", "Yelahanka Bengaluru", "Hebbal Bengaluru", "Doddaballapur", "Chikkaballapur", "Belagavi", "Attibele Bengaluru", "Bidadi", "Vemagal Kolar"],
+        [
+            "aerospace defence industrial catering canteen in {loc}",
+            "sez tech park corporate canteen caterers in {loc}",
+            "electronics hardware industrial mess contractor in {loc}",
+            "garment apparel factory canteen in {loc}",
         ],
     ),
 ]

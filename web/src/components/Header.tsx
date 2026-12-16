@@ -55,6 +55,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenRfq, onOpenFarmer }) => {
               <span>231K+ Buyer Network</span>
               <span className="bg-emerald-100 text-emerald-800 text-[10px] px-1.5 py-0.5 rounded-full font-bold">135 Tiers</span>
             </a>
+            <a href="#global-trade-deals" className="hover:text-emerald-700 transition-colors flex items-center gap-1">
+              <span>US &amp; Canada EXIM</span>
+              <span className="bg-amber-100 text-amber-900 text-[10px] px-1.5 py-0.5 rounded font-bold">0% Deal</span>
+            </a>
             <a href="#farmer-sell" className="hover:text-emerald-700 transition-colors flex items-center gap-1 text-emerald-800">
               <span>Sell Harvest</span>
               <span className="bg-emerald-100 text-emerald-800 text-[10px] px-1.5 py-0.5 rounded font-bold">Farmers</span>
@@ -123,7 +127,14 @@ export const Header: React.FC<HeaderProps> = ({ onOpenRfq, onOpenFarmer }) => {
             onClick={() => setMobileMenuOpen(false)}
             className="block py-2 text-slate-800 font-medium hover:text-emerald-700"
           >
-            231,617+ Commercial Off-Takers (135 Tiers)
+            231,285+ Commercial Off-Takers (135 Tiers)
+          </a>
+          <a
+            href="#global-trade-deals"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block py-2 text-amber-800 font-bold hover:text-emerald-700"
+          >
+            Global Trade Deals Desk (USA &amp; Canada 9-Sector EXIM)
           </a>
           <a
             href="#farmer-sell"

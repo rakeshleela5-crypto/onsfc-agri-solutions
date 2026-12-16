@@ -19,6 +19,7 @@ if SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, SCRIPTS_DIR)
 
 from harvest_cepa_industrial_boom_buyers import classify_cepa_industrial_track
+from harvest_us_india_trade_buyers import is_us_india_b2b_row
 
 DATA_DIR = r"C:\Users\rakes\.gemini\antigravity\scratch\onsfc-agri-solutions\data"
 RAW_CSV = os.path.join(DATA_DIR, "onsfc_5000_live_gmaps_verified.csv")
@@ -43,9 +44,9 @@ EXCLUDE_KEYWORDS = ["tomato", "vegetable", "fruit market", "fruits", "chicken ce
 
 def classify_group(row):
     text = f"{row.get('title', '')} {row.get('category', '')}".lower()
-    if any(k in text for k in ["rice mill", "dal mill", "oil mill", "bakery", "roasting", "flour mill", "poha", "chakki", "expeller", "masala", "spice mill", "chikki", "sweets", "mithai", "namkeen", "snacks", "batter", "vermicelli", "sago", "ayurved", "corrugated", "box", "kraft", "packaging", "paper mill", "starch", "tapioca", "cotton mill", "textile mill", "spinning", "sizing", "ginning", "weaving", "dyeworks", "dyeing", "bleaching", "garment exporter", "textile exporter", "knitwear", "hosiery", "tannery", "leather exporter", "shoe factory", "footwear", "coir"]):
+    if any(k in text for k in ["rice mill", "dal mill", "oil mill", "bakery", "roasting", "flour mill", "poha", "chakki", "expeller", "masala", "spice mill", "chikki", "sweets", "mithai", "namkeen", "snacks", "batter", "vermicelli", "sago", "ayurved", "corrugated", "box", "kraft", "packaging", "paper mill", "starch", "tapioca", "cotton mill", "textile mill", "spinning", "sizing", "ginning", "weaving", "dyeworks", "dyeing", "bleaching", "garment exporter", "textile exporter", "knitwear", "hosiery", "tannery", "leather exporter", "shoe factory", "footwear", "coir", "pharma", "nutraceutical", "capsule"]):
         return "Group C: Rice/Dal/Oil/Spice Mill, Snacks, Bhatti & Bakery"
-    if any(k in text for k in ["poultry", "cattle feed", "animal feed", "feed", "brick", "cement", "kiln", "biomass", "briquette", "pellet", "dairy farm", "hatchery", "aqua feed", "aquafeed", "solid fuel", "rice husk", "firewood", "coal supplier", "boiler"]):
+    if any(k in text for k in ["poultry", "cattle feed", "animal feed", "feed", "brick", "cement", "kiln", "biomass", "briquette", "pellet", "dairy farm", "hatchery", "aqua feed", "aquafeed", "aquaculture", "solid fuel", "rice husk", "firewood", "coal supplier", "boiler"]):
         return "Group D: Poultry/Cattle/Dairy Feed, Hatchery & Biomass"
     if any(k in text for k in ["hostel", "pg", "paying guest", "mess", "boarding", "cater", "mandapam", "vedika", "kalyana", "wedding", "convention", "banquet", "function hall", "choultry", "hotel", "canteen", "cafeteria", "tiffin", "commissary", "dormitory", "student housing"]):
         return "Group B: Hostel, PG Mess, School, Hotel & Wedding Caterer"
@@ -58,11 +59,12 @@ INDUSTRIAL_RULES = [
     ("Cotton Ginning, Pressing, Spinning & Sizing Mills", ("ginning", "pressing", "spinning mill", "textile mill", "cotton mill", "sizing", "textile exporter", "garment exporter", "clothing manufacturer", "weaving mill", "threads & yarns", "dyeworks", "dyeing", "bleaching", "knitwear", "hosiery", "jute mill", "fabric product")),
     ("Corrugated Box, Kraft Paper & Starch Packaging", ("corrugated", "kraft paper", "packaging box", "carton box", "paper mill", "packaging company", "packaging supply", "paper bag", "coir", "coco pith")),
     ("Biomass Pellet, Briquette & Fly Ash Brick Kilns", ("briquette", "biomass", "biofuel", "pellet", "brick", "kiln", "boiler", "rice husk", "solid fuel", "firewood", "tannery", "leather exporter", "leather products manufacturer", "shoe factory")),
-    ("Cold Storage, Agro Warehouses, Sortex & APMCs", ("cold storage", "warehouse", "godown", "silo", "apmc", "mandi", "market yard", "commission agent", "sortex", "grading")),
-    ("Aquafeed, Shrimp, Poultry & Cattle Feed Mills", ("aquafeed", "aqua feed", "shrimp feed", "prawn feed", "seafood", "prawn", "shrimp", "fish feed", "poultry feed", "cattle feed", "animal feed", "feed mill", "hatchery")),
+    ("Cold Storage, Agro Warehouses, Sortex & APMCs", ("cold storage", "warehouse", "godown", "silo", "apmc", "mandi", "market yard", "commission agent", "sortex", "grading", "ice supplier", "ice plant")),
+    ("Aquafeed, Shrimp, Poultry & Cattle Feed Mills", ("aquafeed", "aqua feed", "shrimp feed", "prawn feed", "seafood", "prawn", "shrimp", "fish feed", "fish processing", "fishery", "aquaculture", "poultry feed", "cattle feed", "animal feed", "feed mill", "hatchery")),
     ("Edible Oil Refinery, VCO, Sesame & Castor Oil Extraction", ("solvent extraction", "oil refinery", "oil industry", "edible oil", "oil mill", "expeller", "groundnut oil", "rice bran", "cottonseed oil", "sesame oil", "gingelly", "castor oil", "coconut oil", "virgin coconut", "copra")),
-    ("Food Processing, Cashew, Tamarind, Flour, Soy & Seeds", ("food processing", "agro food", "food product", "food industries", "food factory", "foods pvt", "ready to eat", "instant mix", "dehydrat", "roller flour", "wheat mill", "fried gram", "dalia", "putnalu", "roasted gram", "bengal gram", "peanut butter", "groundnut", "millet", "cashew", "tamarind", "papad", "appalam", "vermicelli", "semiya", "sago", "sabudana", "poha", "puffed rice", "murmura", "mandakki", "besan", "namkeen", "snacks", "chikki", "batter", "seed company", "hybrid seed", "seed processing", "soy", "protein", "pickle", "chutney", "modern rice mill", "rice mill", "dal mill", "pulse mill", "basmati", "sona masoori")),
+    ("Food Processing, Cashew, Tamarind, Flour, Soy & Seeds", ("food processing", "agro food", "food product", "food industries", "food factory", "foods pvt", "food manufacturer", "ready to eat", "instant mix", "dehydrat", "roller flour", "wheat mill", "fried gram", "dalia", "putnalu", "roasted gram", "bengal gram", "peanut butter", "groundnut", "millet", "cashew", "tamarind", "papad", "appalam", "vermicelli", "semiya", "sago", "sabudana", "poha", "puffed rice", "murmura", "mandakki", "besan", "namkeen", "snacks", "chikki", "batter", "seed company", "hybrid seed", "seed processing", "soy", "protein", "pickle", "chutney", "modern rice mill", "rice mill", "dal mill", "pulse mill", "basmati", "sona masoori", "dry fruit")),
     ("Spice, Turmeric, Oleoresin, Moringa, Coffee & Tea Processing", ("oleoresin", "curcumin", "spice", "masala", "chilli", "turmeric", "pepper", "cardamom", "coriander", "coffee", "chicory", "tea factory", "tea estate", "moringa", "herbal extract", "nutraceutical")),
+    ("Pharma, Nutraceutical, Excipient Starch & Steam Boilers", ("pharmaceutical", "pharma ", "bulk drug", "api manufacturer", "capsule", "excipient", "pullulan", "biotech")),
     ("Industrial, Corporate & Factory Canteen Contractors", ("industrial catering", "corporate catering", "factory canteen", "canteen contractor", "canteen", "cafeteria", "commissary", "workforce", "office catering", "compass group", "sodexo", "elior", "railway cater", "flight cater")),
 ]
 
@@ -85,6 +87,14 @@ def main():
                 usecols=lambda c: c.strip().lower() in NEEDED_COLS,
             )
             part.columns = [c.strip().lower() for c in part.columns]
+            if src == TRADE_DEAL_BUYERS_RAW:
+                keep_mask = [
+                    is_us_india_b2b_row(t, c)
+                    for t, c in zip(part.get("title", ""), part.get("category", ""))
+                ]
+                dropped = len(part) - sum(keep_mask)
+                part = part[keep_mask].copy()
+                print(f"Filtered US-India raw leads: kept {len(part)} verified B2B off-takers (dropped {dropped} non-B2B retail/noise rows).")
             if src == CEPA_INDUSTRIAL_BUYERS_RAW:
                 keep_mask = [
                     bool(classify_cepa_industrial_track(t, c))
