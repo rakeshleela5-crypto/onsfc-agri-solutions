@@ -1,38 +1,38 @@
 ﻿state_region,supply_tier,total_records,unique_10digit_mobiles,mx_verified_emails
-Andhra Pradesh,Tier 1A: Farmer Producer Organization (FPO / FPC),291,28,7
-Andhra Pradesh,"Tier 1B: Direct Commercial Farm, Seed Farm & Grower Association",1209,507,55
-Andhra Pradesh,Tier 2: APMC Mandi Yard & Commission Agent / Origin Broker,112,37,1
+Andhra Pradesh,Tier 1A: Farmer Producer Organization (FPO / FPC),295,28,7
+Andhra Pradesh,"Tier 1B: Direct Commercial Farm, Seed Farm & Grower Association",1289,535,58
+Andhra Pradesh,Tier 2: APMC Mandi Yard & Commission Agent / Origin Broker,117,40,1
 Andhra Pradesh,"Tier 3: Decorticator, Ginning & Primary Crop Processor",38,7,0
-Andhra Pradesh,"Tier 4: PACS, Agri Cooperative & Village Kendra",261,60,3
-Andhra Pradesh,"Tier 5: Seed, Fertilizer & Krishi Seva Kendra (Farmer Touchpoint)",1881,1090,82
-Andhra Pradesh,"Tier 6: Rural Weighbridge, Collection Center & Procurement Hub",466,233,43
-India / EXIM Partner,"Tier 1B: Direct Commercial Farm, Seed Farm & Grower Association",10,6,2
-India / EXIM Partner,Tier 2: APMC Mandi Yard & Commission Agent / Origin Broker,3,1,0
+Andhra Pradesh,"Tier 4: PACS, Agri Cooperative & Village Kendra",281,64,3
+Andhra Pradesh,"Tier 5: Seed, Fertilizer & Krishi Seva Kendra (Farmer Touchpoint)",1922,1110,82
+Andhra Pradesh,"Tier 6: Rural Weighbridge, Collection Center & Procurement Hub",488,243,44
+India / EXIM Partner,"Tier 1B: Direct Commercial Farm, Seed Farm & Grower Association",22,15,7
+India / EXIM Partner,Tier 2: APMC Mandi Yard & Commission Agent / Origin Broker,7,1,1
 India / EXIM Partner,"Tier 3: Decorticator, Ginning & Primary Crop Processor",3,1,0
-India / EXIM Partner,"Tier 4: PACS, Agri Cooperative & Village Kendra",1,1,0
-India / EXIM Partner,"Tier 5: Seed, Fertilizer & Krishi Seva Kendra (Farmer Touchpoint)",54,29,11
-India / EXIM Partner,"Tier 6: Rural Weighbridge, Collection Center & Procurement Hub",3,3,1
-Karnataka,Tier 1A: Farmer Producer Organization (FPO / FPC),254,129,63
-Karnataka,"Tier 1B: Direct Commercial Farm, Seed Farm & Grower Association",1495,715,102
-Karnataka,Tier 2: APMC Mandi Yard & Commission Agent / Origin Broker,186,75,5
-Karnataka,"Tier 3: Decorticator, Ginning & Primary Crop Processor",76,30,2
-Karnataka,"Tier 4: PACS, Agri Cooperative & Village Kendra",140,41,5
-Karnataka,"Tier 5: Seed, Fertilizer & Krishi Seva Kendra (Farmer Touchpoint)",2551,1441,150
-Karnataka,"Tier 6: Rural Weighbridge, Collection Center & Procurement Hub",626,314,64
+India / EXIM Partner,"Tier 4: PACS, Agri Cooperative & Village Kendra",2,1,0
+India / EXIM Partner,"Tier 5: Seed, Fertilizer & Krishi Seva Kendra (Farmer Touchpoint)",152,90,50
+India / EXIM Partner,"Tier 6: Rural Weighbridge, Collection Center & Procurement Hub",9,6,2
+Karnataka,Tier 1A: Farmer Producer Organization (FPO / FPC),264,130,63
+Karnataka,"Tier 1B: Direct Commercial Farm, Seed Farm & Grower Association",1744,815,124
+Karnataka,Tier 2: APMC Mandi Yard & Commission Agent / Origin Broker,200,80,5
+Karnataka,"Tier 3: Decorticator, Ginning & Primary Crop Processor",77,30,2
+Karnataka,"Tier 4: PACS, Agri Cooperative & Village Kendra",172,46,11
+Karnataka,"Tier 5: Seed, Fertilizer & Krishi Seva Kendra (Farmer Touchpoint)",2695,1511,159
+Karnataka,"Tier 6: Rural Weighbridge, Collection Center & Procurement Hub",691,351,70
 Puducherry,"Tier 1B: Direct Commercial Farm, Seed Farm & Grower Association",3,1,0
 Puducherry,Tier 2: APMC Mandi Yard & Commission Agent / Origin Broker,1,1,0
 Puducherry,"Tier 6: Rural Weighbridge, Collection Center & Procurement Hub",1,1,0
-Tamil Nadu,Tier 1A: Farmer Producer Organization (FPO / FPC),191,50,8
-Tamil Nadu,"Tier 1B: Direct Commercial Farm, Seed Farm & Grower Association",1858,951,150
-Tamil Nadu,Tier 2: APMC Mandi Yard & Commission Agent / Origin Broker,149,80,2
+Tamil Nadu,Tier 1A: Farmer Producer Organization (FPO / FPC),192,50,8
+Tamil Nadu,"Tier 1B: Direct Commercial Farm, Seed Farm & Grower Association",2027,1017,158
+Tamil Nadu,Tier 2: APMC Mandi Yard & Commission Agent / Origin Broker,151,80,2
 Tamil Nadu,"Tier 3: Decorticator, Ginning & Primary Crop Processor",58,20,5
-Tamil Nadu,"Tier 4: PACS, Agri Cooperative & Village Kendra",102,17,4
-Tamil Nadu,"Tier 5: Seed, Fertilizer & Krishi Seva Kendra (Farmer Touchpoint)",2063,1251,185
-Tamil Nadu,"Tier 6: Rural Weighbridge, Collection Center & Procurement Hub",643,345,68
+Tamil Nadu,"Tier 4: PACS, Agri Cooperative & Village Kendra",112,20,4
+Tamil Nadu,"Tier 5: Seed, Fertilizer & Krishi Seva Kendra (Farmer Touchpoint)",2126,1284,188
+Tamil Nadu,"Tier 6: Rural Weighbridge, Collection Center & Procurement Hub",696,363,71
 Telangana,Tier 1A: Farmer Producer Organization (FPO / FPC),181,32,14
-Telangana,"Tier 1B: Direct Commercial Farm, Seed Farm & Grower Association",1131,448,54
-Telangana,Tier 2: APMC Mandi Yard & Commission Agent / Origin Broker,92,38,1
+Telangana,"Tier 1B: Direct Commercial Farm, Seed Farm & Grower Association",1164,457,56
+Telangana,Tier 2: APMC Mandi Yard & Commission Agent / Origin Broker,93,39,1
 Telangana,"Tier 3: Decorticator, Ginning & Primary Crop Processor",59,21,0
-Telangana,"Tier 4: PACS, Agri Cooperative & Village Kendra",213,76,2
-Telangana,"Tier 5: Seed, Fertilizer & Krishi Seva Kendra (Farmer Touchpoint)",1851,996,106
-Telangana,"Tier 6: Rural Weighbridge, Collection Center & Procurement Hub",374,194,50
+Telangana,"Tier 4: PACS, Agri Cooperative & Village Kendra",219,78,2
+Telangana,"Tier 5: Seed, Fertilizer & Krishi Seva Kendra (Farmer Touchpoint)",1881,1010,107
+Telangana,"Tier 6: Rural Weighbridge, Collection Center & Procurement Hub",385,198,50
