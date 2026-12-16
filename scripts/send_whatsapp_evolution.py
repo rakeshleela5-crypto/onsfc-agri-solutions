@@ -43,6 +43,7 @@ PACK_PATHS: Dict[str, Path] = {
     "canada-supply": ROOT / "data" / "launch_packs" / "ONSFC_India_Canada_CEPA_Supply_Aggregators.csv",
     "cepa-boom": ROOT / "data" / "launch_packs" / "ONSFC_CEPA_Industrial_Boom_Buyers.csv",
     "multisector-trade": ROOT / "data" / "launch_packs" / "ONSFC_MultiSector_TradeDeal_Partners.csv",
+    "multisector-makers": ROOT / "data" / "launch_packs" / "ONSFC_MultiSector_Original_Manufacturers_Supply.csv",
 }
 
 MOBILE_10_RE = re.compile(r"^[6-9]\d{9}$")

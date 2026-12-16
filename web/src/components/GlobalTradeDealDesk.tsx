@@ -1,6 +1,6 @@
 import React from 'react';
 import { Globe, ArrowUpRight, ShieldCheck, Ship, Factory, CheckCircle2 } from 'lucide-react';
-import { GLOBAL_TRADE_SECTORS, GlobalTradeSector, TOTAL_MULTISECTOR_PARTNERS } from '../data/globalTradeSectors';
+import { GLOBAL_TRADE_SECTORS, GlobalTradeSector, TOTAL_MULTISECTOR_MAKERS, TOTAL_MULTISECTOR_PARTNERS } from '../data/globalTradeSectors';
 
 interface GlobalTradeDealDeskProps {
   onSelectTradeSector: (sector: GlobalTradeSector) => void;
@@ -26,7 +26,7 @@ export const GlobalTradeDealDesk: React.FC<GlobalTradeDealDeskProps> = ({ onSele
 
           <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
             Beyond our core Gooty NH-44 dry agricultural commodities hub, ONSFC aggregates &amp; merchant-exports{' '}
-            <strong>all 9 bilateral Trade Deal product verticals ({TOTAL_MULTISECTOR_PARTNERS.toLocaleString()}+ verified factory, EXIM &amp; logistics partners)</strong> across Karnataka, Andhra Pradesh,
+            <strong>all 9 bilateral Trade Deal product verticals ({TOTAL_MULTISECTOR_MAKERS.toLocaleString()}+ South India original manufacturers → {TOTAL_MULTISECTOR_PARTNERS.toLocaleString()}+ export buyers &amp; EXIM houses)</strong> across Karnataka, Andhra Pradesh,
             Telangana, and Tamil Nadu—linking verified South Indian factories with US, Canadian &amp; EXIM buyers.
           </p>
 
@@ -59,8 +59,8 @@ export const GlobalTradeDealDesk: React.FC<GlobalTradeDealDeskProps> = ({ onSele
                     <Factory className="w-3.5 h-3.5 text-emerald-600" />
                     <span>{sector.badge}</span>
                   </span>
-                  <span className="text-xs font-extrabold text-amber-700">
-                    {sector.partnerCount.toLocaleString()} Partners
+                  <span className="text-[11px] font-extrabold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md">
+                    {sector.makerCount.toLocaleString()} Makers → {sector.partnerCount.toLocaleString()} Buyers
                   </span>
                 </div>
 

@@ -8,9 +8,11 @@ export interface GlobalTradeSector {
   onsfcModel: string;
   badge: string;
   partnerCount: number;
+  makerCount: number;
 }
 
 export const TOTAL_MULTISECTOR_PARTNERS = 5154;
+export const TOTAL_MULTISECTOR_MAKERS = 5226;
 
 export const GLOBAL_TRADE_SECTORS: GlobalTradeSector[] = [
   {
@@ -23,6 +25,7 @@ export const GLOBAL_TRADE_SECTORS: GlobalTradeSector[] = [
     onsfcModel: 'Merchant export & private-label garment aggregation from Tier-2 knitting & stitching units.',
     badge: 'Job-Rich Relief',
     partnerCount: 1158,
+    makerCount: 1028,
   },
   {
     id: 'leather-footwear',
@@ -34,6 +37,7 @@ export const GLOBAL_TRADE_SECTORS: GlobalTradeSector[] = [
     onsfcModel: 'Finished shoe uppers, safety footwear & leather goods consolidated for US/CA distributors.',
     badge: 'Zero Duty Export',
     partnerCount: 126,
+    makerCount: 208,
   },
   {
     id: 'ev-batteries-auto',
@@ -45,6 +49,7 @@ export const GLOBAL_TRADE_SECTORS: GlobalTradeSector[] = [
     onsfcModel: 'Tier-2/3 CNC precision components, wiring harnesses & EV spares sourced across Karnataka EV belt.',
     badge: '25% Tariff Slash',
     partnerCount: 242,
+    makerCount: 275,
   },
   {
     id: 'aerospace-machinery-electronics',
@@ -56,6 +61,7 @@ export const GLOBAL_TRADE_SECTORS: GlobalTradeSector[] = [
     onsfcModel: 'Contract aerospace machining, switchgear, transformers & PCB electronics merchant export.',
     badge: 'Karnataka #1 Cluster',
     partnerCount: 533,
+    makerCount: 1112,
   },
   {
     id: 'gems-jewellery',
@@ -67,6 +73,7 @@ export const GLOBAL_TRADE_SECTORS: GlobalTradeSector[] = [
     onsfcModel: 'Wholesale silver, diamond & studded jewellery export linkage via verified buying houses.',
     badge: '$65B+ Combined Mkt',
     partnerCount: 378,
+    makerCount: 415,
   },
   {
     id: 'furniture-toys-decor',
@@ -78,6 +85,7 @@ export const GLOBAL_TRADE_SECTORS: GlobalTradeSector[] = [
     onsfcModel: 'Solid-wood furniture, eco coir mats, artisan decor & toys aggregated for North American retail.',
     badge: '18% Tariff Relief',
     partnerCount: 321,
+    makerCount: 658,
   },
   {
     id: 'generic-pharma',
@@ -89,6 +97,7 @@ export const GLOBAL_TRADE_SECTORS: GlobalTradeSector[] = [
     onsfcModel: 'Merchant export partnerships with WHO-GMP / EU-GMP contract pharma manufacturers.',
     badge: 'Tariff-Free Access',
     partnerCount: 334,
+    makerCount: 256,
   },
   {
     id: 'marine-seafood',
@@ -100,6 +109,7 @@ export const GLOBAL_TRADE_SECTORS: GlobalTradeSector[] = [
     onsfcModel: 'Cold-chain container brokerage with EIA-approved Coastal Karnataka & Andhra packers.',
     badge: 'Coastal Coast Boom',
     partnerCount: 439,
+    makerCount: 355,
   },
   {
     id: 'digital-exim-logistics',
@@ -111,5 +121,6 @@ export const GLOBAL_TRADE_SECTORS: GlobalTradeSector[] = [
     onsfcModel: 'Integrated customs clearing, CFS container consolidation & engineering outsourcing desk.',
     badge: '111 Sectors Open',
     partnerCount: 1623,
+    makerCount: 919,
   },
 ];
