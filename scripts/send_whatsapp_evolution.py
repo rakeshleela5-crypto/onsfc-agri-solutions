@@ -39,6 +39,8 @@ PACK_PATHS: Dict[str, Path] = {
     "supply-all": ROOT / "data" / "supply" / "ONSFC_Supply_Pack_3_Mobile_Only_Supply_Aggregators.csv",
     "trade-buyers": ROOT / "data" / "launch_packs" / "ONSFC_US_India_TradeDeal_EXIM_Buyers.csv",
     "trade-supply": ROOT / "data" / "launch_packs" / "ONSFC_US_India_TradeDeal_Supply_Aggregators.csv",
+    "canada-buyers": ROOT / "data" / "launch_packs" / "ONSFC_India_Canada_CEPA_EXIM_Buyers.csv",
+    "canada-supply": ROOT / "data" / "launch_packs" / "ONSFC_India_Canada_CEPA_Supply_Aggregators.csv",
 }
 
 MOBILE_10_RE = re.compile(r"^[6-9]\d{9}$")
@@ -96,6 +98,7 @@ def extract_recipient_message(row: Dict[str, str]) -> str:
         or row.get("procurement_whatsapp_bilingual")
         or row.get("whatsapp_pitch")
         or row.get("trade_procurement_pitch")
+        or row.get("cepa_procurement_pitch")
         or ""
     ).strip()
 

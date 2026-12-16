@@ -17,6 +17,7 @@ DATA_DIR = r"C:\Users\rakes\.gemini\antigravity\scratch\onsfc-agri-solutions\dat
 RAW_CSV = os.path.join(DATA_DIR, "onsfc_5000_live_gmaps_verified.csv")
 FAST_CSV = os.path.join(DATA_DIR, "onsfc_fast_gmaps_verified.csv")
 TRADE_DEAL_BUYERS_RAW = os.path.join(DATA_DIR, "_us_india_trade_buyers_raw.csv")
+CANADA_CEPA_BUYERS_RAW = os.path.join(DATA_DIR, "_india_canada_cepa_buyers_raw.csv")
 CALL_READY_CSV = os.path.join(DATA_DIR, "ONSFC_CallReady_Phone_Verified_Buyers.csv")
 MOBILE_ONLY_CSV = os.path.join(DATA_DIR, "ONSFC_Mobile_Only_Buyers.csv")
 DB_PATH = os.path.join(DATA_DIR, "onsfc_database.db")
@@ -44,7 +45,7 @@ def classify_group(row):
 
 
 INDUSTRIAL_RULES = [
-    ("Exporters, EXIM, Ports & CFS/ICD Logistics", ("export", "exim", "importer", "overseas", "international trade", "apeda", "merchandise", "container freight", "inland container", "customs house", "customs broker", "freight forward", "spices board", "commodity trade")),
+    ("Exporters, EXIM, Ports & CFS/ICD Logistics", ("export", "exim", "importer", "overseas", "international trade", "apeda", "merchandise", "container freight", "inland container", "customs house", "customs broker", "freight forward", "spices board", "commodity trade", "rice exporter", "basmati exporter")),
     ("Distillery, Ethanol, Brewery & Maize/Tapioca Starch", ("distiller", "ethanol", "brewery", "breweries", "starch", "glucose", "malting", "tapioca", "corn product")),
     ("Cotton Ginning, Pressing, Spinning & Sizing Mills", ("ginning", "pressing", "spinning mill", "textile mill", "cotton mill", "sizing")),
     ("Corrugated Box, Kraft Paper & Starch Packaging", ("corrugated", "kraft paper", "packaging box", "carton box", "paper mill")),
@@ -52,7 +53,7 @@ INDUSTRIAL_RULES = [
     ("Cold Storage, Agro Warehouses, Sortex & APMCs", ("cold storage", "warehouse", "godown", "silo", "apmc", "mandi", "market yard", "commission agent", "sortex", "grading")),
     ("Aquafeed, Shrimp, Poultry & Cattle Feed Mills", ("aquafeed", "aqua feed", "shrimp feed", "prawn feed", "seafood", "prawn", "shrimp", "fish feed", "poultry feed", "cattle feed", "animal feed", "feed mill", "hatchery")),
     ("Edible Oil Refinery, VCO, Sesame & Castor Oil Extraction", ("solvent extraction", "oil refinery", "oil industry", "edible oil", "oil mill", "expeller", "groundnut oil", "rice bran", "cottonseed oil", "sesame oil", "gingelly", "castor oil", "coconut oil", "virgin coconut", "copra")),
-    ("Food Processing, Cashew, Tamarind, Flour, Soy & Seeds", ("food processing", "agro food", "food product", "food industries", "food factory", "foods pvt", "ready to eat", "instant mix", "dehydrat", "roller flour", "wheat mill", "fried gram", "dalia", "putnalu", "roasted gram", "bengal gram", "peanut butter", "groundnut", "millet", "cashew", "tamarind", "papad", "appalam", "vermicelli", "semiya", "sago", "sabudana", "poha", "puffed rice", "murmura", "mandakki", "besan", "namkeen", "snacks", "chikki", "batter", "seed company", "hybrid seed", "seed processing", "soy", "protein")),
+    ("Food Processing, Cashew, Tamarind, Flour, Soy & Seeds", ("food processing", "agro food", "food product", "food industries", "food factory", "foods pvt", "ready to eat", "instant mix", "dehydrat", "roller flour", "wheat mill", "fried gram", "dalia", "putnalu", "roasted gram", "bengal gram", "peanut butter", "groundnut", "millet", "cashew", "tamarind", "papad", "appalam", "vermicelli", "semiya", "sago", "sabudana", "poha", "puffed rice", "murmura", "mandakki", "besan", "namkeen", "snacks", "chikki", "batter", "seed company", "hybrid seed", "seed processing", "soy", "protein", "pickle", "chutney", "modern rice mill", "rice mill", "dal mill", "pulse mill", "basmati", "sona masoori")),
     ("Spice, Turmeric, Oleoresin, Moringa, Coffee & Tea Processing", ("oleoresin", "curcumin", "spice", "masala", "chilli", "turmeric", "pepper", "cardamom", "coriander", "coffee", "chicory", "tea factory", "tea estate", "moringa", "herbal extract", "nutraceutical")),
     ("Industrial, Corporate & Factory Canteen Contractors", ("industrial catering", "corporate catering", "factory canteen", "canteen contractor", "railway cater", "flight cater")),
 ]
@@ -68,7 +69,7 @@ def classify_industrial_vertical(row):
 
 def main():
     frames = []
-    for src in (RAW_CSV, FAST_CSV, TRADE_DEAL_BUYERS_RAW):
+    for src in (RAW_CSV, FAST_CSV, TRADE_DEAL_BUYERS_RAW, CANADA_CEPA_BUYERS_RAW):
         if os.path.exists(src):
             part = pd.read_csv(
                 src,
