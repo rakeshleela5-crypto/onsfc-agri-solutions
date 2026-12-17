@@ -248,7 +248,7 @@ class DispatchLedger:
 class EvolutionClient:
     """Thin HTTP client for Evolution API v2.3.x endpoints."""
 
-    def __init__(self, base_url: str, api_key: str, timeout: int = 20) -> None:
+    def __init__(self, base_url: str, api_key: str, timeout: int = 45) -> None:
         self.base_url = base_url.rstrip("/")
         self.api_key = api_key
         self.timeout = timeout
@@ -279,6 +279,8 @@ class EvolutionClient:
             except Exception:
                 body = {"error": raw or str(err)}
             return err.code, body
+        except Exception as err:
+            return 0, {"error": str(err)}
 
     def create_instance(self, instance_name: str, qrcode: bool = True) -> Tuple[int, Any]:
         return self._request(
