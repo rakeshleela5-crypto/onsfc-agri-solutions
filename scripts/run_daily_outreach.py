@@ -50,6 +50,7 @@ from run_day2_morning_launch import (  # noqa: E402
     get_logged_phones,
     select_verified_whatsapp_slice,
 )
+from dotenv import load_dotenv  # noqa: E402
 from sellbird.agents.sender import Sender  # noqa: E402
 from sellbird.brain import Brain  # noqa: E402
 from sellbird.config import compliance_footer_lines, compliance_of, live_do_not_contact, load_config, load_env  # noqa: E402
@@ -59,6 +60,8 @@ from sellbird.state import StateManager  # noqa: E402
 
 QUEUE_WA_CSV = LAUNCH_DIR / "ONSFC_Day2_930AM_90_WhatsApp_Queue.csv"
 CALL_SHEET_CSV = LAUNCH_DIR / "ONSFC_Day2_Staff_Priority_Call_Sheet.csv"
+
+NON_INDUSTRIAL_RETAIL_RE = re.compile(r"lenskart|optician|eyewear|optical", re.I)
 
 CLEAN_CAMPAIGN_TEMPLATES: Dict[str, Tuple[str, str]] = {
     "camp_onsfc_div1_group_a_wholesalers": (
@@ -355,6 +358,8 @@ async def stage_balanced_50_sellbird(send_at_utc: str | None = None, force_repla
                 continue
             if skip_brews and BREW_EXCLUDE_RE.search(f"{comp} {ind} {notes}"):
                 continue
+            if cid == "camp_onsfc_byproducts_b2b_cfs" and NON_INDUSTRIAL_RETAIL_RE.search(f"{comp} {ind} {em}"):
+                continue
             if only_ap_ka and not any(st in str(notes) for st in ("Andhra Pradesh", "Karnataka")):
                 continue
             if style_problems(subj, body_base, kind="cold", names=(), shape=False):
@@ -401,6 +406,7 @@ async def stage_balanced_50_sellbird(send_at_utc: str | None = None, force_repla
 
 
 async def drain_sellbird_daily() -> Dict[str, object]:
+    load_dotenv(SELLBIRD_DIR / ".env", override=False)
     cfg = load_config()
     env = load_env()
     st = StateManager()
