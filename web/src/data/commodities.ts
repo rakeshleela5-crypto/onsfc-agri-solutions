@@ -218,6 +218,25 @@ export const COMMODITIES: Commodity[] = [
     icon: "🥣"
   },
   {
+    id: "groundnut-haulms-bales",
+    name: "Sun-Dried Groundnut Haulms, Hydraulic Bales & Shells",
+    teluguName: "ఎండిన వేరుశనగ కట్టలు (పశుగ్రాసం బేల్స్) & పొట్టు",
+    category: "Millets & Feed",
+    grade: "Grade-A Leafy Sun-Cured Fodder & Grade-B Fuel",
+    aging: "Gooty / Rayalaseema Sun-Cured (< 12% Moisture)",
+    cookingExpansion: "High Digestible Protein & Fiber Roughage",
+    specifications: [
+      "Moisture Control: < 12.0% Sun-Dried (Zero Aflatoxin Risk)",
+      "Freight Optimization: Hydraulic-Compressed Bales or Chopped 50 kg Bags",
+      "Dual Grades: Leafy Dairy/Goat Fodder + Weathered Shells/Haulms for Biofuel",
+      "Procurement Core: Direct from Anantapur, Gooty, Chitradurga & TN Belts"
+    ],
+    packaging: ["Hydraulic Compressed Bales (30-45 kg)", "Chopped 50 kg PP Bags", "10-20 MT Lorry Loads"],
+    targetSectors: ["Commercial Dairy Farms & Gaushalas", "Sheep & Goat Farms / TMR Block Units", "Cattle Feed Pellet Plants", "Biomass Briquette, Mushroom & Vermicompost Units"],
+    icon: "🌿",
+    isPopular: true
+  },
+  {
     id: "guntur-teja-chilies",
     name: "Sun-Dried Red Chilies (Guntur Teja & Byadgi)",
     teluguName: "ఎండబెట్టిన ఎర్ర మిరపకాయలు (తేజ / బ్యాడగి)",
