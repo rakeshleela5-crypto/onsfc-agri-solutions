@@ -50,7 +50,24 @@ QUEUE_WA_CSV = LAUNCH_DIR / "ONSFC_Day2_930AM_90_WhatsApp_Queue.csv"
 CALL_SHEET_CSV = LAUNCH_DIR / "ONSFC_Day2_Staff_Priority_Call_Sheet.csv"
 
 SEND_AT_UTC_TOMORROW = "2026-12-18T04:00:00"  # 09:30 AM IST on 2026-12-18
-BREW_EXCLUDE_RE = re.compile(r"brewer|microbrewer|pub\b|taproom|craft beer|cafe|coffee|bistro", re.IGNORECASE)
+BREW_EXCLUDE_RE = re.compile(
+    r"brewer|microbrewer|pub\b|taproom|craft beer|cafe|coffee|bistro|"
+    r"thermal\s*paper|billing\s*roll|stationery|xerox|book\s*stall|"
+    r"shopping\s*mall|\bmall\b|parlour|ice\s*cream|texs|apparel|fashion|cinema",
+    re.IGNORECASE,
+)
+PAPER_BOILER_INCLUDE_RE = re.compile(
+    r"kraft|duplex|paper\s*mill|paper\s*board|briquette|pellet|biomass|boiler|co-?gen|power\s*plant|solvent|dyeing|bleaching|sizing|plywood|packaging",
+    re.IGNORECASE,
+)
+WHOLESALE_CAT_KEEP_RE = re.compile(
+    r"grocery|wholesal|rice|grain|dal|pulse|kirana|provision|supermarket|trading|commodity|seed|spice|oil|mill|merchant|provision|bazar|mart",
+    re.IGNORECASE,
+)
+HOSTEL_CAT_KEEP_RE = re.compile(
+    r"hostel|dormitory|pg|mess|cater|canteen|hotel|resort|choultry|mandapam|school|college|ashram|annadhanam|tiffin|lodge|dining",
+    re.IGNORECASE,
+)
 RICE_INDUSTRIAL_TIERS = {
     "Tier 5: Brick Kilns, Fly Ash Bricks & AAC Block Plants",
     "Tier 4: Kraft Paper & Duplex Board Mills",
@@ -166,32 +183,29 @@ def build_whatsapp_queue_and_callsheet() -> Dict[str, object]:
         "husk_buyer_tier",
     )
     paper_bio_rows = df_to_targets(
-        rh_df[~rh_df["husk_buyer_tier"].str.startswith("Tier 5:")],
+        rh_df[
+            (~rh_df["husk_buyer_tier"].str.startswith("Tier 5:"))
+            & (rh_df["title"] + " " + rh_df["category"]).str.contains(PAPER_BOILER_INCLUDE_RE)
+        ],
         "whatsapp_pitch_bilingual",
         "husk_buyer_tier",
     )
 
-    gb_ap_ka = [
-        {**t, "mobile_10_digit": t["phone_e164"][2:], "whatsapp_e164": "+" + t["phone_e164"],
-         "category": "Hostel / Hotel / Caterer", "tier_or_group": "Group B: Hostels, Messes & Hotels",
-         "preferred_language": "Telugu / Kannada", "address": t["state_region"],
-         "whatsapp_message_bilingual": t["message"], "cold_call_opener_local": t["message"]}
-        for t in (
-            swe.load_unique_targets(swe.PACK_PATHS["core-group-b-hostels-hotels"], strict_dry=True, state_filter="Andhra Pradesh")
-            + swe.load_unique_targets(swe.PACK_PATHS["core-group-b-hostels-hotels"], strict_dry=True, state_filter="Karnataka")
-        )
-    ]
+    gb_df = pd.read_csv(LAUNCH_DIR / "ONSFC_Div1_GroupB_Hostels_Hotels_Caterers_Mobile_Only.csv", dtype=str).fillna("")
+    gb_df = gb_df[
+        gb_df["state_region"].isin(["Andhra Pradesh", "Karnataka"])
+        & gb_df["category"].str.contains(HOSTEL_CAT_KEEP_RE)
+        & (~(gb_df["title"] + " " + gb_df["category"]).str.contains(BREW_EXCLUDE_RE))
+    ].copy()
+    gb_ap_ka = df_to_targets(gb_df, "whatsapp_message_bilingual", "onsfc_buyer_group")
 
-    ga_ap_ka = [
-        {**t, "mobile_10_digit": t["phone_e164"][2:], "whatsapp_e164": "+" + t["phone_e164"],
-         "category": "Wholesale Rice / Dal / Kirana", "tier_or_group": "Group A: Rice, Dal & Kirana Wholesalers",
-         "preferred_language": "Telugu / Kannada", "address": t["state_region"],
-         "whatsapp_message_bilingual": t["message"], "cold_call_opener_local": t["message"]}
-        for t in (
-            swe.load_unique_targets(swe.PACK_PATHS["core-group-a-wholesalers"], strict_dry=True, state_filter="Andhra Pradesh")
-            + swe.load_unique_targets(swe.PACK_PATHS["core-group-a-wholesalers"], strict_dry=True, state_filter="Karnataka")
-        )
-    ]
+    ga_df = pd.read_csv(LAUNCH_DIR / "ONSFC_Div1_GroupA_Wholesalers_Kirana_Mobile_Only.csv", dtype=str).fillna("")
+    ga_df = ga_df[
+        ga_df["state_region"].isin(["Andhra Pradesh", "Karnataka"])
+        & ga_df["category"].str.contains(WHOLESALE_CAT_KEEP_RE)
+        & (~(ga_df["title"] + " " + ga_df["category"]).str.contains(BREW_EXCLUDE_RE))
+    ].copy()
+    ga_ap_ka = df_to_targets(ga_df, "whatsapp_message_bilingual", "onsfc_buyer_group")
 
     s_brick = select_verified_whatsapp_slice(client, brick_aac_rows, 30, used_phones, "Brick_Kilns_and_AAC_Blocks")
     s_paper = select_verified_whatsapp_slice(client, paper_bio_rows, 25, used_phones, "Paper_Mills_and_Briquette_Boilers")
@@ -243,10 +257,10 @@ def build_whatsapp_queue_and_callsheet() -> Dict[str, object]:
         },
     ]
 
-    # Add 50 local AP/KA Anantapur, Kurnool, Bellary, Gooty, Bengaluru priority targets across Brick/AAC, Group A & Group B
-    local_ga = pd.read_csv(LAUNCH_DIR / "ONSFC_Div1_GroupA_Wholesalers_Kirana_Mobile_Only.csv", dtype=str).fillna("")
-    local_gb = pd.read_csv(LAUNCH_DIR / "ONSFC_Div1_GroupB_Hostels_Hotels_Caterers_Mobile_Only.csv", dtype=str).fillna("")
-    near_re = re.compile(r"gooty|anantapur|kurnool|nandyal|tadepatri|guntakal|adoni|ballari|bellary|hindupur|bengaluru|hyderabad", re.IGNORECASE)
+    # Add 50 genuine Rayalaseema & Ballari-corridor priority callers BEFORE distant metros
+    local_ga = ga_df
+    local_gb = gb_df
+    near_re = re.compile(r"gooty|anantapur|kurnool|nandyal|tadepatri|tadipatri|guntakal|adoni|ballari|bellary|hindupur|dharmavaram|kadiri|penukonda|raichur", re.IGNORECASE)
 
     for lbl, src_df, col_g, n_take in (
         ("P1_NEAR_GOOTY_WHOLESALER", local_ga[local_ga["address"].str.contains(near_re)], "onsfc_buyer_group", 20),
