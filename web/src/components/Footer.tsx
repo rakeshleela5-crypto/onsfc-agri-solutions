@@ -25,7 +25,7 @@ export const Footer: React.FC = () => {
               Rayalaseema's premier farmer-first agricultural aggregation, pneumatic de-stoning, and dry godown facility. Dedicated to eliminating middlemen and securing reliable B2B supply for South India.
             </p>
             <div className="text-[11px] text-amber-300 font-semibold">
-              100% Dry Agri Core + 9-Sector US–India &amp; Canada EXIM Desk
+              100% Dry Agri Core + 15-Sector US–India &amp; Canada EXIM Desk
             </div>
           </div>
 

@@ -50,6 +50,8 @@ PACK_PATHS: Dict[str, Path] = {
     "rice-husk-buyers": ROOT / "data" / "launch_packs" / "ONSFC_Rice_Husk_Destination_Buyers_Mobile_Only.csv",
     "groundnut-haulms-buyers": ROOT / "data" / "launch_packs" / "ONSFC_Groundnut_Haulms_Buyers_Mobile_Only.csv",
     "groundnut-haulms-supply": ROOT / "data" / "supply" / "ONSFC_Groundnut_Haulms_Origin_Supply_Mobile_Only.csv",
+    "tracks10-15-makers": ROOT / "data" / "launch_packs" / "ONSFC_Tracks10_15_Original_Makers_Mobile_Only.csv",
+    "tracks10-15-buyers": ROOT / "data" / "launch_packs" / "ONSFC_Tracks10_15_Pure_Buyers_Mobile_Only.csv",
 }
 
 MOBILE_10_RE = re.compile(r"^[6-9]\d{9}$")

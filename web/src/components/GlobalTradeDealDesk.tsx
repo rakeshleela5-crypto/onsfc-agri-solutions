@@ -26,8 +26,7 @@ export const GlobalTradeDealDesk: React.FC<GlobalTradeDealDeskProps> = ({ onSele
 
           <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
             Beyond our core Gooty NH-44 dry agricultural commodities hub, ONSFC aggregates &amp; merchant-exports{' '}
-            <strong>all 9 bilateral Trade Deal product verticals ({TOTAL_MULTISECTOR_MAKERS.toLocaleString()} South India original manufacturers → {TOTAL_MULTISECTOR_PARTNERS.toLocaleString()} Pan-India, US &amp; Canada buyers)</strong> across Karnataka, Andhra Pradesh,
-            Telangana, and Tamil Nadu—linking verified South Indian factories with US, Canadian &amp; EXIM buyers.
+            <strong>all 15 bilateral Trade Deal product verticals ({TOTAL_MULTISECTOR_MAKERS.toLocaleString()} Original Manufacturers → {TOTAL_MULTISECTOR_PARTNERS.toLocaleString()} Pan-India, US &amp; Canada Buyers)</strong> across South India &amp; key national industrial clusters—linking audited factories with US, Canadian &amp; EXIM buyers.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2 text-xs font-semibold">
@@ -46,7 +45,7 @@ export const GlobalTradeDealDesk: React.FC<GlobalTradeDealDeskProps> = ({ onSele
           </div>
         </div>
 
-        {/* 9 Multi-Sector Cards Grid */}
+        {/* 15 Multi-Sector Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {GLOBAL_TRADE_SECTORS.map((sector) => (
             <div

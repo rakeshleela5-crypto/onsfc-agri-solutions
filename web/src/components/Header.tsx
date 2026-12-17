@@ -134,7 +134,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenRfq, onOpenFarmer }) => {
             onClick={() => setMobileMenuOpen(false)}
             className="block py-2 text-amber-800 font-bold hover:text-emerald-700"
           >
-            Global Trade Deals Desk (USA &amp; Canada 9-Sector EXIM)
+            Global Trade Deals Desk (USA &amp; Canada 15-Sector EXIM)
           </a>
           <a
             href="#farmer-sell"

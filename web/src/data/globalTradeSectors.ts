@@ -11,8 +11,8 @@ export interface GlobalTradeSector {
   makerCount: number;
 }
 
-export const TOTAL_MULTISECTOR_PARTNERS = 6856;
-export const TOTAL_MULTISECTOR_MAKERS = 5794;
+export const TOTAL_MULTISECTOR_PARTNERS = 8068;
+export const TOTAL_MULTISECTOR_MAKERS = 6598;
 
 export const GLOBAL_TRADE_SECTORS: GlobalTradeSector[] = [
   {
@@ -122,5 +122,77 @@ export const GLOBAL_TRADE_SECTORS: GlobalTradeSector[] = [
     badge: '111 Sectors Open',
     partnerCount: 1881,
     makerCount: 926,
+  },
+  {
+    id: 'ceramics-tiles-glassware',
+    title: 'Ceramics, Vitrified Tiles & Glassware',
+    rfqProductName: 'Porcelain & Vitrified Tiles, Sanitaryware & Industrial/Household Glassware',
+    canadaDeal: 'Tariff Cut to 0%',
+    usDeal: '$30B Decor & Glass Push',
+    southIndiaHubs: 'Morbi (GJ), Peddapuram (AP), Karaikal, Bengaluru, Chennai, Hyderabad',
+    onsfcModel: 'Container-load ceramic slabs, sanitaryware & glassware aggregated direct from plant kilns.',
+    badge: 'Zero Duty Export',
+    partnerCount: 188,
+    makerCount: 150,
+  },
+  {
+    id: 'granite-quartz-stone',
+    title: 'Natural Granite, Quartz & Engineered Stone',
+    rfqProductName: 'Galaxy Granite, Tan Brown Slabs, Quartz Countertops & Monument Blocks',
+    canadaDeal: 'Construction & Decor',
+    usDeal: 'High-Demand US Housing',
+    southIndiaHubs: 'Ongole, Chimakurthy, Karimnagar, Khammam, Hosur, Krishnagiri, Ilkal',
+    onsfcModel: 'Direct quarry gangsaw slabs, flamed tiles & quartz engineered countertops for US/CA importers.',
+    badge: 'AP/TS Stone Belt',
+    partnerCount: 681,
+    makerCount: 52,
+  },
+  {
+    id: 'plastics-fibc-packaging',
+    title: 'Plastics, FIBC Export Bags & Safety Gear',
+    rfqProductName: 'PP Woven FIBC Jumbo Bags, Moulded Packaging, Protective & Optical Gear',
+    canadaDeal: '0% CEPA Tariff Lines',
+    usDeal: 'Industrial Supply Push',
+    southIndiaHubs: 'Peenya, Jeedimetla, Patancheru, Ambattur, Coimbatore, Sri City, Vapi',
+    onsfcModel: 'UN-certified FIBC bulk bags, food-grade PET/HDPE packaging & industrial PPE consolidated ex-plant.',
+    badge: 'CEPA Packaging',
+    partnerCount: 50,
+    makerCount: 76,
+  },
+  {
+    id: 'specialty-chemicals-dyes',
+    title: 'Specialty Chemicals, Dyes & Pigments',
+    rfqProductName: 'Textile Dyes, Organic Pigments, Agrochemicals & Industrial Intermediates',
+    canadaDeal: '15.5% -> 0% Duty Slash',
+    usDeal: 'Allied Supply Chain',
+    southIndiaHubs: 'Jeedimetla, Pashamylaram, Vizag Pharma City, Cuddalore, Erode, Mettur, Vapi',
+    onsfcModel: 'REACH/export-ready specialty intermediates & reactive dyes linked directly to Canadian/US formulators.',
+    badge: 'Up to 15.5% Relief',
+    partnerCount: 252,
+    makerCount: 292,
+  },
+  {
+    id: 'foundry-castings-kitchenware',
+    title: 'Foundry Castings & SS Kitchenware',
+    rfqProductName: 'Ductile/Grey Iron Castings, Precision Forgings & Stainless Steel Cookware',
+    canadaDeal: 'Engineering 0% Access',
+    usDeal: 'Industrial Hardware Deal',
+    southIndiaHubs: 'Belagavi, Coimbatore, Peenya, Hosur, Ambattur, Salem, Kumbakonam, Rajkot',
+    onsfcModel: 'ISO foundry castings & commercial stainless steel cookware packed for North American distributors.',
+    badge: 'Precision Metals',
+    partnerCount: 14,
+    makerCount: 122,
+  },
+  {
+    id: 'herbal-extracts-oleoresins-rugs',
+    title: 'Herbal Extracts, Oleoresins & Handloom Rugs',
+    rfqProductName: 'Spice Oleoresins, Essential Oils, Botanical Extracts & Woven Dhurries/Rugs',
+    canadaDeal: 'Wellness & Crafts 0%',
+    usDeal: 'Spices/Tea/Botanical BTA',
+    southIndiaHubs: 'Kochi, Erode, Guntur, Chikkamagaluru, Adoni, Warangal, Panipat, Jaipur',
+    onsfcModel: 'Supercritical CO2 spice oleoresins, coffee/herbal extracts & artisanal flat-weave rugs for global buyers.',
+    badge: 'Value-Added MSME',
+    partnerCount: 27,
+    makerCount: 112,
   },
 ];
