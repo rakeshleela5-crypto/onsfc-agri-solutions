@@ -46,6 +46,8 @@ PACK_PATHS: Dict[str, Path] = {
     "multisector-makers": ROOT / "data" / "launch_packs" / "ONSFC_MultiSector_Original_Manufacturers_Supply.csv",
     "makers-mobile": ROOT / "data" / "launch_packs" / "ONSFC_Original_Makers_Mobile_Only.csv",
     "pure-buyers": ROOT / "data" / "launch_packs" / "ONSFC_MultiSector_Pure_Buyers_India_US_Canada.csv",
+    "rice-husk-mills": ROOT / "data" / "supply" / "ONSFC_Rice_Mills_Husk_Supply_Mobile_Only.csv",
+    "rice-husk-buyers": ROOT / "data" / "launch_packs" / "ONSFC_Rice_Husk_Destination_Buyers_Mobile_Only.csv",
 }
 
 MOBILE_10_RE = re.compile(r"^[6-9]\d{9}$")
@@ -88,6 +90,8 @@ def normalize_indian_e164_digits(raw_phone: str) -> str:
 
 def is_perishable_row(row: Dict[str, str]) -> bool:
     """Return True if a row lists perishable produce excluded by ONSFC mandate."""
+    if row.get("husk_buyer_tier") or row.get("milling_belt"):
+        return False
     crops = " ".join([
         row.get("primary_origin_crops", ""),
         row.get("suggested_hero_commodities", ""),

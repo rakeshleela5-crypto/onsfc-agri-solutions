@@ -89,6 +89,25 @@ export const COMMODITIES: Commodity[] = [
     isPopular: true
   },
   {
+    id: "rice-husk-biomass",
+    name: "Mill-Gate Rice Husk, 90mm Briquettes & Husk Ash",
+    teluguName: "వరి ఊక, బయోమాస్ బ్రికెట్స్ మరియు బూడిద",
+    category: "Paddy & Rice",
+    grade: "Low-Moisture Mill-Direct Boiler Fuel",
+    aging: "Continuous Daily Mill Lifting (1,911+ Rice Mills)",
+    cookingExpansion: "3,400–4,200 kcal/kg GCV Fuel Output",
+    specifications: [
+      "Moisture Content: < 10.0% Dry Raw & Boiled Husk",
+      "Clean Ash / Low Silica Slag for Fluidized-Bed Boilers",
+      "Available SKUs: Loose Husk, Bagged Husk, 90mm Briquettes & Rice Husk Ash",
+      "Sourced Direct Across AP, Telangana, Karnataka & Tamil Nadu Milling Bowls"
+    ],
+    packaging: ["10-30 MT Bulk Tipper / Truck Loads", "40 kg Compressed Gunny Bales", "90mm Jumbo Briquettes"],
+    targetSectors: ["Biomass Power & Co-Gen Plants", "Paper & Kraft Mills", "Brick Kilns & AAC Block Plants", "Solvent Extraction & Dyeing Boilers", "Poultry Farms & Distilleries"],
+    icon: "🔥",
+    isPopular: true
+  },
+  {
     id: "unpolished-toor-dal",
     name: "Sortex Unpolished Toor Dal (Red Gram / Kandi Pappu)",
     teluguName: "పాలిష్ లేని నాటు కంది పప్పు",
