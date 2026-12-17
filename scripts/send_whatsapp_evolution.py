@@ -110,6 +110,7 @@ def is_perishable_row(row: Dict[str, str]) -> bool:
         or row.get("b2b_cfs_solar_segment")
         or row.get("core_maker_vertical")
         or str(row.get("onsfc_buyer_group", "")).startswith("Group D:")
+        or str(row.get("day2_segment", "")).startswith(("Div2_", "Div3_"))
     ):
         return False
     crops = " ".join([

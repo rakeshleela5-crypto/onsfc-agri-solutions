@@ -55,6 +55,7 @@ SOUTH_STATES = {"Tamil Nadu", "Karnataka", "Andhra Pradesh", "Telangana", "Keral
 MAKER_NOISE_RE = (
     r"petrol\s*pump|petrol\s*bunk|gas\s*station|cng\s*station|fuel\s*station|diesel\s*station|ev\s*charg|"
     r"indianoil|indian\s*oil|bharat\s*petroleum|hindustan\s*petroleum|\bbpcl\b|\bhpcl\b|\biocl\b|"
+    r"lenskart|optician|eyewear|spectacle|eye\s*care|"
     r"tire\s*shop|tyre\s*shop|puncture\s*shop|wheel\s*alignment|"
     r"salon|beauty|coaching|tuition|school|college|hospital|clinic|restaurant|hotel\b|"
     r"bakery|cafe|tea\s*stall|kirana|grocery|supermarket|dry\s*clean|laundry|cobbler|"

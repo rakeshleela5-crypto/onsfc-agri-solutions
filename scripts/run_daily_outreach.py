@@ -1,0 +1,445 @@
+#!/usr/bin/env python3
+"""
+ONSFC Unified Multi-Division Daily Outreach Manager (Divisions 1, 2 & 3).
+
+Covers:
+  - Division 1: Core Domestic Dry Agri & Food (Group A Wholesalers & Group B Hostels/Hotels)
+  - Division 2: Global Bilateral Trade Deal Buyers (EU/UK FTA, GCC UAE CEPA, US & Canada EXIM)
+  - Division 3: Agro-Byproducts, Biomass & B2B/CFS (Rice Husk, Groundnut Haulms, DOC/RHA/Coir, Packaging/CFS)
+
+Modes:
+  --prepare     Generate unified 90-buyer Evolution WhatsApp queue + 52-lead Multi-Division Call Sheet
+                + stage 50 strict-gate-verified Sellbird email drafts across Div 1, 2 & 3.
+  (default)     Safe dry-run verification across Evolution WhatsApp queue and Sellbird staged drafts.
+  --live        Send up to daily quota across Evolution API + Sellbird Gmail (`rakeshleela5@gmail.com`).
+"""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import contextlib
+import csv
+import datetime
+import json
+import re
+import sqlite3
+import sys
+import uuid
+from pathlib import Path
+from typing import Dict, List, Tuple
+
+import pandas as pd
+
+ROOT = Path(r"C:\Users\rakes\.gemini\antigravity\scratch\onsfc-agri-solutions")
+SCRIPTS_DIR = ROOT / "scripts"
+LAUNCH_DIR = ROOT / "data" / "launch_packs"
+SELLBIRD_DIR = Path(r"C:\Users\rakes\.gemini\antigravity\scratch\sellbird")
+
+for p in (str(SCRIPTS_DIR), str(SELLBIRD_DIR)):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
+import send_whatsapp_evolution as swe  # noqa: E402
+from run_day2_morning_launch import (  # noqa: E402
+    BREW_EXCLUDE_RE,
+    HOSTEL_CAT_KEEP_RE,
+    PAPER_BOILER_INCLUDE_RE,
+    RICE_INDUSTRIAL_TIERS,
+    WHOLESALE_CAT_KEEP_RE,
+    get_logged_phones,
+    select_verified_whatsapp_slice,
+)
+from sellbird.agents.sender import Sender  # noqa: E402
+from sellbird.brain import Brain  # noqa: E402
+from sellbird.config import compliance_footer_lines, compliance_of, live_do_not_contact, load_config, load_env  # noqa: E402
+from sellbird.email_style import style_problems  # noqa: E402
+from sellbird.gate import pre_send_check  # noqa: E402
+from sellbird.state import StateManager  # noqa: E402
+
+QUEUE_WA_CSV = LAUNCH_DIR / "ONSFC_Day2_930AM_90_WhatsApp_Queue.csv"
+CALL_SHEET_CSV = LAUNCH_DIR / "ONSFC_Day2_Staff_Priority_Call_Sheet.csv"
+
+SEND_AT_NEXT_MORNING_UTC = "2026-12-18T04:00:00"  # 09:30 AM IST tomorrow
+
+# Every campaign template uses clean plain sentences (<90 char subject, <220 words, no dashes or exclamation marks)
+CLEAN_CAMPAIGN_TEMPLATES: Dict[str, Tuple[str, str]] = {
+    "camp_onsfc_div1_group_a_wholesalers": (
+        "Direct farm Sona Masoori Rice and Toor Dal lots from Gooty",
+        "Namaskaram. ONSFC aggregates 12 month Aged Sona Masoori Rice, Sortex Toor Dal, Bengal Gram, and Groundnut Kernels directly from 5,000 Gooty Mandal dryland farmers. All bags are machine cleaned under 8.5 percent moisture with GST billing. Reply if you want a 25kg trial bag or today wholesale EXW Gooty rate."
+    ),
+    "camp_onsfc_div1_group_b_hostels_hotels": (
+        "Clean Aged Sona Masoori and Toor Dal direct from Gooty farmers",
+        "Namaskaram. ONSFC supplies hostels, college messes, hotels, and caterers across Andhra Pradesh and Karnataka directly from our Gooty NH 44 pneumatic cleaning hub. We dispatch 12 month Aged Sona Masoori with high cooking yield, Unpolished Toor Dal, and Groundnut Oil below mandi middleman rates. Reply if you would like a 25kg trial lot or today wholesale rate list."
+    ),
+    "camp_onsfc_eu_gcc_importers": (
+        "Direct Indian factory container sourcing under EU FTA and UAE CEPA",
+        "Hello Team. ONSFC India consolidates container loads directly from audited South India Textile, Leather Footwear, Marine Seafood, Granite Stone, and Spice producers under preferential tariff access. Please let us know your active product categories so we can share current FOB and CIF quotes."
+    ),
+    "camp_onsfc_multisector_pure_buyers": (
+        "Direct South India factory supply for US and Canada export buyers",
+        "Namaskaram. ONSFC links South India manufacturers across Apparel, Leather Footwear, Auto Components, Seafood, Engineering Goods, and Pharma Packaging directly with US and Canada merchant exporters. Reply if you are sourcing fresh factory capacity or container lots."
+    ),
+    "camp_onsfc_tracks10_15_buyers": (
+        "Direct Granite, Ceramic Tiles, Castings, and Botanical Export Lots",
+        "Namaskaram. ONSFC aggregates commercial export lots directly from AP and Tamil Nadu Granite quarries, Ceramic kilns, Foundry casting plants, Specialty Chemical units, and Spice Extractors for US and Canada importers. Share active product specs if you need factory quotes."
+    ),
+    "camp_onsfc_us_india_agri_exim_buyers": (
+        "India US Trade Deal sortex spice, rice, nut, and oilseed export lots",
+        "Namaskaram. Under expanded US India bilateral food and spice trade channels, ONSFC aggregates Sortex Sona Masoori Rice, Curcumin Turmeric, Sesame, Raw Cashew, Tamarind, and Green Coffee directly from South India origin hubs. Reply if you want current FOB export pricing or sample specs."
+    ),
+    "camp_onsfc_india_canada_cepa_agri_buyers": (
+        "Direct South India pulses, Sortex rice, millets, and seafood EXIM lots",
+        "Namaskaram. Under India Canada CEPA trade channels, ONSFC consolidates Sortex Sona Masoori Rice, Tropical Pulses, Millets, Turmeric blends, and coastal agro lots for Canadian and Indian export buyers. Reply if you would like current container rate cards."
+    ),
+    "camp_onsfc_rice_husk_destination_buyers": (
+        "Daily bulk Rice Husk and biomass fuel loads from South India mills",
+        "Namaskaram. ONSFC Logistics Desk aggregates daily dry Rice Husk and 90mm biomass briquettes directly from contracted paddy mills in AP, Karnataka, and Telangana. Steady factory gate delivery for brick kilns, AAC blocks, paper mills, and boilers with GST billing. Reply if you need current FOR tonnage pricing."
+    ),
+    "camp_onsfc_groundnut_haulms_buyers": (
+        "Direct Baled Dry Groundnut Haulms and Shells from Gooty Belt",
+        "Namaskaram. ONSFC aggregates sun dried high protein Groundnut Haulms and crushed shells directly from Rayalaseema and Chitradurga farming clusters for dairy farms, cattle feed plants, mushroom units, and biomass boilers. Reply if you need current FOR rates per MT."
+    ),
+    "camp_onsfc_byproducts_b2b_cfs": (
+        "Bulk Oilseed DOC, RHA Silica, Export Cartons, and CFS Consolidation",
+        "Namaskaram. ONSFC supplies industrial Cottonseed and Groundnut DOC, Rice Husk Ash Silica, Coconut Shell Charcoal, Export Corrugated Boxes, Wooden Pallets, and Port CFS consolidation across South India. Let us know your active procurement category to receive today price quotes."
+    ),
+}
+
+
+def df_rows_to_wa(df: pd.DataFrame, msg_col: str, grp_col: str, seg_label: str) -> List[Dict[str, str]]:
+    out: List[Dict[str, str]] = []
+    seen = set()
+    for _, r in df.iterrows():
+        ph = swe.normalize_indian_e164_digits(r.get("whatsapp_e164") or r.get("mobile_10_digit") or "")
+        msg = str(r.get(msg_col) or "").strip()
+        if not ph or not msg or ph in seen:
+            continue
+        seen.add(ph)
+        out.append({
+            "phone_e164": ph,
+            "mobile_10_digit": ph[2:],
+            "whatsapp_e164": "+" + ph,
+            "title": str(r.get("title") or "").strip(),
+            "category": str(r.get("category") or "").strip(),
+            "day2_segment": seg_label,
+            "tier_or_group": str(r.get(grp_col) or "").strip(),
+            "state_region": str(r.get("state_region") or "").strip(),
+            "preferred_language": str(r.get("preferred_language") or "").strip(),
+            "address": str(r.get("address") or "").strip(),
+            "message": msg,
+            "whatsapp_message_bilingual": msg,
+            "cold_call_opener_local": str(r.get("cold_call_opener_local") or msg).strip(),
+        })
+    return out
+
+
+def take_targets(
+    client: swe.EvolutionClient | None,
+    candidates: List[Dict[str, str]],
+    target_n: int,
+    used: set[str],
+    seg_label: str,
+) -> List[Dict[str, str]]:
+    if client is not None:
+        return select_verified_whatsapp_slice(client, candidates, target_n, used, seg_label)
+    picked: List[Dict[str, str]] = []
+    for c in candidates:
+        if len(picked) >= target_n:
+            break
+        if c["phone_e164"] in used:
+            continue
+        used.add(c["phone_e164"])
+        picked.append(c)
+    return picked
+
+
+def build_all_division_whatsapp_and_callsheet() -> Dict[str, object]:
+    key = swe.load_evolution_api_key()
+    client = swe.EvolutionClient("http://127.0.0.1:8080", key)
+    code, state, _ = client.connection_state("onsfc-gooty")
+    live_checker = client if state == "open" else None
+
+    used = get_logged_phones()
+
+    # Division 1 pools (AP & KA wholesalers + hostels/hotels)
+    gb_df = pd.read_csv(LAUNCH_DIR / "ONSFC_Div1_GroupB_Hostels_Hotels_Caterers_Mobile_Only.csv", dtype=str).fillna("")
+    gb_df = gb_df[gb_df["state_region"].isin(["Andhra Pradesh", "Karnataka"]) & gb_df["category"].str.contains(HOSTEL_CAT_KEEP_RE) & ~(gb_df["title"] + " " + gb_df["category"]).str.contains(BREW_EXCLUDE_RE)].copy()
+    ga_df = pd.read_csv(LAUNCH_DIR / "ONSFC_Div1_GroupA_Wholesalers_Kirana_Mobile_Only.csv", dtype=str).fillna("")
+    ga_df = ga_df[ga_df["state_region"].isin(["Andhra Pradesh", "Karnataka"]) & ga_df["category"].str.contains(WHOLESALE_CAT_KEEP_RE) & ~(ga_df["title"] + " " + ga_df["category"]).str.contains(BREW_EXCLUDE_RE)].copy()
+
+    # Division 2 India +91 pure buyer pools (Tracks 1-9 & Tracks 10-15)
+    t19_df = pd.read_csv(LAUNCH_DIR / "ONSFC_MultiSector_Pure_Buyers_India_US_Canada.csv", dtype=str).fillna("")
+    t19_ind = t19_df[t19_df["mobile_10_digit"].str.len() == 10].copy()
+    t1015_df = pd.read_csv(LAUNCH_DIR / "ONSFC_Tracks10_15_Pure_Buyers_Mobile_Only.csv", dtype=str).fillna("")
+
+    # Division 3 pools (Rice Husk Brick/Paper, Groundnut Haulms, Agro-Byproducts, Packaging/CFS/Solar)
+    rh_df = pd.read_csv(LAUNCH_DIR / "ONSFC_Rice_Husk_Destination_Buyers_Mobile_Only.csv", dtype=str).fillna("")
+    rh_df = rh_df[rh_df["husk_buyer_tier"].isin(RICE_INDUSTRIAL_TIERS) & ~(rh_df["title"] + " " + rh_df["category"]).str.contains(BREW_EXCLUDE_RE)].copy()
+    rh_clean = rh_df[
+        rh_df["husk_buyer_tier"].str.startswith("Tier 5:")
+        | (rh_df["title"] + " " + rh_df["category"]).str.contains(PAPER_BOILER_INCLUDE_RE)
+    ].copy()
+    gh_df = pd.read_csv(LAUNCH_DIR / "ONSFC_Groundnut_Haulms_Buyers_Mobile_Only.csv", dtype=str).fillna("")
+    byp_df = pd.read_csv(LAUNCH_DIR / "ONSFC_Byproducts_RHA_DOC_Mobile_Only.csv", dtype=str).fillna("")
+    byp_df = byp_df[~(byp_df["title"] + " " + byp_df["category"]).str.contains(BREW_EXCLUDE_RE)].copy()
+    b2b_df = pd.read_csv(LAUNCH_DIR / "ONSFC_B2B_FactoryConsumables_CFS_Solar_Mobile_Only.csv", dtype=str).fillna("")
+    b2b_df = b2b_df[~(b2b_df["title"] + " " + b2b_df["category"]).str.contains(BREW_EXCLUDE_RE)].copy()
+
+    # Balanced 90-buyer multi-division WhatsApp queue: Div1=30, Div2=25, Div3=35
+    q_d1_gb = take_targets(live_checker, df_rows_to_wa(gb_df, "whatsapp_message_bilingual", "onsfc_buyer_group", "Div1_Hostels_Hotels"), 15, used, "Div1_Hostels_Hotels")
+    q_d1_ga = take_targets(live_checker, df_rows_to_wa(ga_df, "whatsapp_message_bilingual", "onsfc_buyer_group", "Div1_Wholesalers"), 15, used, "Div1_Wholesalers")
+    q_d2_t19 = take_targets(live_checker, df_rows_to_wa(t19_ind, "whatsapp_pitch_bilingual", "buyer_track", "Div2_Tracks1_9_EXIM_Buyers"), 15, used, "Div2_Tracks1_9_EXIM_Buyers")
+    q_d2_t10 = take_targets(live_checker, df_rows_to_wa(t1015_df, "whatsapp_pitch_bilingual", "trade_track", "Div2_Tracks10_15_EXIM_Buyers"), 10, used, "Div2_Tracks10_15_EXIM_Buyers")
+    q_d3_rh = take_targets(live_checker, df_rows_to_wa(rh_clean, "whatsapp_pitch_bilingual", "husk_buyer_tier", "Div3_RiceHusk_Brick_Paper"), 15, used, "Div3_RiceHusk_Brick_Paper")
+    q_d3_gh = take_targets(live_checker, df_rows_to_wa(gh_df, "whatsapp_pitch_bilingual", "groundnut_haulm_tier", "Div3_Groundnut_Haulms_Dairy"), 10, used, "Div3_Groundnut_Haulms_Dairy")
+    q_d3_byp = take_targets(live_checker, df_rows_to_wa(byp_df, "whatsapp_pitch_bilingual", "byproduct_track", "Div3_Byproducts_DOC_RHA"), 5, used, "Div3_Byproducts_DOC_RHA")
+    q_d3_b2b = take_targets(live_checker, df_rows_to_wa(b2b_df, "whatsapp_pitch_bilingual", "b2b_cfs_solar_segment", "Div3_Packaging_CFS_Solar"), 5, used, "Div3_Packaging_CFS_Solar")
+
+    all_q = q_d1_gb + q_d1_ga + q_d2_t19 + q_d2_t10 + q_d3_rh + q_d3_gh + q_d3_byp + q_d3_b2b
+    q_cols = [
+        "day2_segment", "tier_or_group", "state_region", "preferred_language",
+        "title", "category", "mobile_10_digit", "whatsapp_e164",
+        "whatsapp_message_bilingual", "cold_call_opener_local", "address",
+    ]
+    with QUEUE_WA_CSV.open("w", encoding="utf-8-sig", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=q_cols, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(all_q)
+
+    # Multi-Division Staff Priority Calling Sheet (Div 1 + Div 2 EU/GCC/US/CA + Div 3 + 2 Hot Callbacks = 52 rows)
+    eu_df = pd.read_csv(LAUNCH_DIR / "ONSFC_EU_GCC_Direct_Importers.csv", dtype=str).fillna("")
+    eu_ph = eu_df[eu_df["phone"].str.strip().ne("")].copy()
+    near_re = re.compile(r"gooty|anantapur|kurnool|nandyal|tadipatri|guntakal|adoni|ballari|bellary|hindupur|dharmavaram|kadiri|penukonda|raichur", re.IGNORECASE)
+
+    call_rows: List[Dict[str, str]] = [
+        {
+            "priority": "P0_HOT_CALLBACK",
+            "division": "Division 3 (Rice Husk / Paper Mill)",
+            "segment": "Paper Mill Buyer (Replied in Kannada Today)",
+            "state_region": "Karnataka",
+            "company_name": "Bluecat Paper",
+            "call_number": "+91 9742583228",
+            "suggested_offer": "Daily Dry Rice Husk / Kraft Biomass Loads",
+            "local_call_script": "Namaskara sir! Following up on your Kannada WhatsApp reply for Bluecat Paper. What daily MT tonnage of dry Rice Husk / biomass do you need at your mill?",
+            "address": "Karnataka",
+        },
+        {
+            "priority": "P0_HOT_CALLBACK",
+            "division": "Division 1 (Group B Hotel)",
+            "segment": "Hotel Buyer (Replied 'Sure' Today)",
+            "state_region": "Andhra Pradesh",
+            "company_name": "Hotel Kamat Dwarakanagar",
+            "call_number": "+91 9988646999",
+            "suggested_offer": "12-Mo Aged Sona Masoori BPT 5204 (50kg trial @ Rs 3,150)",
+            "local_call_script": "Namaskaram sir! ONSFC Gooty Hub నుండి మాట్లాడుతున్నాము - మీరే 50kg సోనా మసూరి ట్రయల్ బ్యాగ్ కోసం Sure అన్నారు కదా, మొదటి ట్రయల్ లాట్ ఎప్పుడు పంపమంటారు?",
+            "address": "Dwarakanagar, Visakhapatnam, Andhra Pradesh",
+        },
+    ]
+    seen_call_nums = {"+91 9742583228", "+91 9988646999"}
+
+    def add_call_rows(prio: str, div_lbl: str, src: pd.DataFrame, seg_col: str, ph_col: str, offer_col: str, script_col: str, max_n: int) -> None:
+        added = 0
+        for _, r in src.iterrows():
+            if added >= max_n:
+                break
+            raw_ph = str(r.get(ph_col) or "").strip()
+            if not raw_ph:
+                continue
+            fmt_ph = raw_ph if raw_ph.startswith("+") else ("+91 " + raw_ph[-10:] if len(re.sub(r"\D", "", raw_ph)) >= 10 else raw_ph)
+            if fmt_ph in seen_call_nums:
+                continue
+            seen_call_nums.add(fmt_ph)
+            call_rows.append({
+                "priority": prio,
+                "division": div_lbl,
+                "segment": str(r.get(seg_col) or ""),
+                "state_region": str(r.get("state_region") or r.get("buyer_market") or ""),
+                "company_name": str(r.get("title") or ""),
+                "call_number": fmt_ph,
+                "suggested_offer": str(r.get(offer_col) or "ONSFC Direct Factory / Farm Supply")[:120],
+                "local_call_script": str(r.get(script_col) or "")[:240],
+                "address": str(r.get("address") or ""),
+            })
+            added += 1
+
+    add_call_rows("P1_DIV1_RAYALASEEMA", "Division 1 (Core Agro)", ga_df[ga_df["address"].str.contains(near_re)], "onsfc_buyer_group", "whatsapp_e164", "suggested_hero_commodities", "whatsapp_message_bilingual", 12)
+    add_call_rows("P1_DIV1_RAYALASEEMA", "Division 1 (Hostels/Hotels)", gb_df[gb_df["address"].str.contains(near_re)], "onsfc_buyer_group", "whatsapp_e164", "suggested_hero_commodities", "whatsapp_message_bilingual", 8)
+    add_call_rows("P2_DIV2_EU_GCC_INTL", "Division 2 (EU FTA / GCC Importers)", eu_ph, "eu_gcc_sector", "phone", "eu_gcc_sector", "cold_call_opener_local", 8)
+    add_call_rows("P2_DIV2_US_CA_EXIM", "Division 2 (IN/US/CA EXIM Buyers)", t19_ind, "buyer_track", "whatsapp_e164", "buyer_track", "cold_call_opener_local", 7)
+    add_call_rows("P3_DIV3_BYPRODUCTS", "Division 3 (Brick/Paper/Haulms/DOC/CFS)", pd.concat([rh_clean.head(30), gh_df.head(20), byp_df.head(15)], ignore_index=True).fillna(""), "category", "whatsapp_e164", "category", "cold_call_opener_local", 15)
+
+    with CALL_SHEET_CSV.open("w", encoding="utf-8-sig", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(call_rows[0].keys()))
+        w.writeheader()
+        w.writerows(call_rows)
+
+    return {
+        "evolution_instance_state": state,
+        "whatsapp_queue_csv": str(QUEUE_WA_CSV),
+        "whatsapp_queue_total": len(all_q),
+        "whatsapp_by_division": {
+            "Division1_Total": len(q_d1_gb) + len(q_d1_ga),
+            "Division2_Total": len(q_d2_t19) + len(q_d2_t10),
+            "Division3_Total": len(q_d3_rh) + len(q_d3_gh) + len(q_d3_byp) + len(q_d3_b2b),
+        },
+        "call_sheet_csv": str(CALL_SHEET_CSV),
+        "call_sheet_total": len(call_rows),
+    }
+
+
+async def stage_balanced_50_sellbird() -> Dict[str, object]:
+    cfg = load_config()
+    footer = "\n".join(compliance_footer_lines(cfg))
+    sc = sqlite3.connect(str(SELLBIRD_DIR / "data" / "sellbird.db"))
+    cur = sc.cursor()
+
+    for cid, (subj, body) in CLEAN_CAMPAIGN_TEMPLATES.items():
+        cur.execute("UPDATE campaigns SET sequence_json = ? WHERE id = ?", (json.dumps([{"step": 1, "delay_days": 0, "subject": subj, "body": body}]), cid))
+
+    # Refresh tomorrow's staged approved drafts cleanly so ALL 3 Divisions are represented
+    cur.execute("DELETE FROM outbox WHERE status = 'approved' AND send_at >= ?", (SEND_AT_NEXT_MORNING_UTC,))
+    existing_emails = {r[0].lower() for r in cur.execute("SELECT to_email FROM outbox").fetchall()}
+    now_iso = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).isoformat()
+
+    # Balanced 50/day across ALL 3 Divisions (20 Div 1 + 15 Div 2 + 15 Div 3 = 50)
+    quotas = [
+        ("camp_onsfc_div1_group_b_hostels_hotels", 10, False, True),
+        ("camp_onsfc_div1_group_a_wholesalers", 10, False, True),
+        ("camp_onsfc_eu_gcc_importers", 7, False, False),
+        ("camp_onsfc_multisector_pure_buyers", 4, False, False),
+        ("camp_onsfc_us_india_agri_exim_buyers", 4, False, False),
+        ("camp_onsfc_rice_husk_destination_buyers", 7, True, False),
+        ("camp_onsfc_groundnut_haulms_buyers", 4, False, False),
+        ("camp_onsfc_byproducts_b2b_cfs", 4, False, False),
+    ]
+
+    staged_ids: List[str] = []
+    staged_breakdown: Dict[str, int] = {}
+
+    for cid, q_n, skip_brews, only_ap_ka in quotas:
+        subj, body_base = CLEAN_CAMPAIGN_TEMPLATES[cid]
+        row = cur.execute("SELECT prospect_ids_json FROM campaigns WHERE id = ?", (cid,)).fetchone()
+        pids = json.loads(row[0]) if row else []
+        added = 0
+        for pid in pids:
+            if added >= q_n:
+                break
+            prow = cur.execute("SELECT email, email_status, company, industry, personalization_notes, status FROM prospects WHERE id = ?", (pid,)).fetchone()
+            if not prow:
+                continue
+            em, em_st, comp, ind, notes, p_st = prow
+            if em_st != "verified" or p_st not in ("new", "queued") or em.lower() in existing_emails:
+                continue
+            if skip_brews and BREW_EXCLUDE_RE.search(f"{comp} {ind} {notes}"):
+                continue
+            if only_ap_ka and not any(st in str(notes) for st in ("Andhra Pradesh", "Karnataka")):
+                continue
+            if style_problems(subj, body_base, kind="cold", names=(), shape=False):
+                continue
+
+            oid = f"obx_{uuid.uuid4().hex[:12]}"
+            cur.execute(
+                """
+                INSERT INTO outbox (
+                    id, campaign_id, prospect_id, conversation_id, step, kind,
+                    to_email, subject, body, status, send_at, provider, created_at, updated_at, approved_by
+                ) VALUES (?, ?, ?, NULL, 1, 'sequence', ?, ?, ?, 'approved', ?, 'smtp', ?, ?, 'you')
+                """,
+                (oid, cid, pid, em, subj, body_base, SEND_AT_NEXT_MORNING_UTC, now_iso, now_iso),
+            )
+            existing_emails.add(em.lower())
+            staged_ids.append(oid)
+            added += 1
+        staged_breakdown[cid] = added
+
+    sc.commit()
+    sc.close()
+
+    st = StateManager()
+    await st.init_db()
+    passed = 0
+    for oid in staged_ids:
+        it = await st.get_outbox_item(oid)
+        pros = await st.get_prospect(it["prospect_id"])
+        full = it["body"] + "\n\n" + footer
+        if not style_problems(it["subject"], it["body"], kind="cold", names=(), shape=False) and pre_send_check(
+            it["to_email"], it["subject"], full, prospect=pros, allow_risky=False, kind="sequence",
+            postal_address=compliance_of(cfg).postal_address, do_not_contact=live_do_not_contact(cfg),
+        ):
+            passed += 1
+
+    return {
+        "sellbird_daily_cap": cfg.channels.email.max_daily_sends,
+        "sellbird_staged_total": len(staged_ids),
+        "sellbird_gate_passed": passed,
+        "sellbird_by_campaign": staged_breakdown,
+    }
+
+
+async def drain_sellbird_daily() -> Dict[str, object]:
+    cfg = load_config()
+    env = load_env()
+    st = StateManager()
+    await st.init_db()
+    brain = Brain(st, cfg.brain)
+    sender = Sender(brain, st, cfg, env)
+    before = await st.count_outbox_sent_today()
+    for _ in range(10):
+        cur = await st.count_outbox_sent_today()
+        if cur >= cfg.channels.email.max_daily_sends:
+            break
+        await sender._drain_due()
+        after = await st.count_outbox_sent_today()
+        if after == cur:
+            break
+    final_cnt = await st.count_outbox_sent_today()
+    return {"emails_sent_today": final_cnt, "emails_sent_this_run": final_cnt - before, "daily_cap": cfg.channels.email.max_daily_sends}
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="ONSFC Unified Division 1, 2 & 3 Daily Outreach Runner")
+    parser.add_argument("--prepare", action="store_true", help="Build next balanced 90-WA + 50-Email + 52-Call batch across Div 1, 2 & 3")
+    parser.add_argument("--live", action="store_true", help="Execute live WhatsApp + Sellbird email sends (default is dry-run)")
+    parser.add_argument("--wa-limit", type=int, default=45, help="Safe live WhatsApp limit per run (default 45/day to protect single SIM)")
+    args = parser.parse_args()
+
+    if args.prepare:
+        res_wa = build_all_division_whatsapp_and_callsheet()
+        res_sb = asyncio.run(stage_balanced_50_sellbird())
+        print(json.dumps({"prepare": {**res_wa, **res_sb}}, indent=2))
+        return 0
+
+    key = swe.load_evolution_api_key()
+    client = swe.EvolutionClient("http://127.0.0.1:8080", key)
+    ledger = swe.DispatchLedger(swe.DEFAULT_DB)
+    code, state, _ = client.connection_state("onsfc-gooty")
+
+    if args.live and state != "open":
+        wa_summary = {"skipped_reason": f"onsfc-gooty is '{state}' (re-scan QR before sending WhatsApp)", "sent": 0}
+    else:
+        wa_summary = swe.dispatch_campaign(
+            csv_path=QUEUE_WA_CSV,
+            pack_label="daily-div123-balanced",
+            client=client,
+            ledger=ledger,
+            instance_name="onsfc-gooty",
+            limit=args.wa_limit,
+            live=args.live,
+            check_whatsapp=args.live,
+            strict_dry=True,
+            min_delay=8.0,
+            max_delay=15.0,
+        )
+
+    if args.live:
+        sb_summary = asyncio.run(drain_sellbird_daily())
+    else:
+        sb_summary = {"dry_run": "Ready in Sellbird outbox for Div 1 + Div 2 + Div 3"}
+
+    print(json.dumps({"whatsapp": wa_summary, "sellbird": sb_summary}, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

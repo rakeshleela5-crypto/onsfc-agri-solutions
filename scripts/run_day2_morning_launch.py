@@ -53,7 +53,8 @@ SEND_AT_UTC_TOMORROW = "2026-12-18T04:00:00"  # 09:30 AM IST on 2026-12-18
 BREW_EXCLUDE_RE = re.compile(
     r"brewer|microbrewer|pub\b|taproom|craft beer|cafe|coffee|bistro|"
     r"thermal\s*paper|billing\s*roll|stationery|xerox|book\s*stall|"
-    r"shopping\s*mall|\bmall\b|parlour|ice\s*cream|texs|apparel|fashion|cinema",
+    r"shopping\s*mall|\bmall\b|parlour|ice\s*cream|texs|apparel|fashion|cinema|"
+    r"lenskart|optician|eyewear|spectacle|eye\s*care|hospital|clinic|dental|pharmacy",
     re.IGNORECASE,
 )
 PAPER_BOILER_INCLUDE_RE = re.compile(
