@@ -51,3 +51,4 @@ data/ONSFC_CallReady_Phone_Verified_Buyers.csv
 data/onsfc_database.db
 data/_*
 data/*.resume.json
+data/logs/

@@ -1,17 +1,13 @@
 #!/usr/bin/env python3
 """
-ONSFC Unified Multi-Division Daily Outreach Manager (Divisions 1, 2 & 3).
+ONSFC Permanent Rolling Daily Multi-Division Outreach Manager (Divisions 1, 2 & 3).
 
-Covers:
-  - Division 1: Core Domestic Dry Agri & Food (Group A Wholesalers & Group B Hostels/Hotels)
-  - Division 2: Global Bilateral Trade Deal Buyers (EU/UK FTA, GCC UAE CEPA, US & Canada EXIM)
-  - Division 3: Agro-Byproducts, Biomass & B2B/CFS (Rice Husk, Groundnut Haulms, DOC/RHA/Coir, Packaging/CFS)
-
-Modes:
-  --prepare     Generate unified 90-buyer Evolution WhatsApp queue + 52-lead Multi-Division Call Sheet
-                + stage 50 strict-gate-verified Sellbird email drafts across Div 1, 2 & 3.
-  (default)     Safe dry-run verification across Evolution WhatsApp queue and Sellbird staged drafts.
-  --live        Send up to daily quota across Evolution API + Sellbird Gmail (`rakeshleela5@gmail.com`).
+Designed to run automatically every morning at 09:30 AM IST via Windows Task Scheduler
+(`scripts/onsfc_daily_930am.ps1`), or manually via CLI:
+  python scripts/run_daily_outreach.py --prepare   # Build fresh Div 1+2+3 WhatsApp/Email/Call queues
+  python scripts/run_daily_outreach.py             # Safe dry-run verification
+  python scripts/run_daily_outreach.py --live      # Live send today's 50 Sellbird + up to 45 WhatsApp,
+                                                   # then auto-stage next morning's fresh batch
 """
 
 from __future__ import annotations
@@ -22,9 +18,11 @@ import contextlib
 import csv
 import datetime
 import json
+import os
 import re
 import sqlite3
 import sys
+import urllib.request
 import uuid
 from pathlib import Path
 from typing import Dict, List, Tuple
@@ -34,6 +32,8 @@ import pandas as pd
 ROOT = Path(r"C:\Users\rakes\.gemini\antigravity\scratch\onsfc-agri-solutions")
 SCRIPTS_DIR = ROOT / "scripts"
 LAUNCH_DIR = ROOT / "data" / "launch_packs"
+LOGS_DIR = ROOT / "data" / "logs"
+LOCK_FILE = ROOT / "data" / "_daily_outreach.lock"
 SELLBIRD_DIR = Path(r"C:\Users\rakes\.gemini\antigravity\scratch\sellbird")
 
 for p in (str(SCRIPTS_DIR), str(SELLBIRD_DIR)):
@@ -60,9 +60,6 @@ from sellbird.state import StateManager  # noqa: E402
 QUEUE_WA_CSV = LAUNCH_DIR / "ONSFC_Day2_930AM_90_WhatsApp_Queue.csv"
 CALL_SHEET_CSV = LAUNCH_DIR / "ONSFC_Day2_Staff_Priority_Call_Sheet.csv"
 
-SEND_AT_NEXT_MORNING_UTC = "2026-12-18T04:00:00"  # 09:30 AM IST tomorrow
-
-# Every campaign template uses clean plain sentences (<90 char subject, <220 words, no dashes or exclamation marks)
 CLEAN_CAMPAIGN_TEMPLATES: Dict[str, Tuple[str, str]] = {
     "camp_onsfc_div1_group_a_wholesalers": (
         "Direct farm Sona Masoori Rice and Toor Dal lots from Gooty",
@@ -105,6 +102,19 @@ CLEAN_CAMPAIGN_TEMPLATES: Dict[str, Tuple[str, str]] = {
         "Namaskaram. ONSFC supplies industrial Cottonseed and Groundnut DOC, Rice Husk Ash Silica, Coconut Shell Charcoal, Export Corrugated Boxes, Wooden Pallets, and Port CFS consolidation across South India. Let us know your active procurement category to receive today price quotes."
     ),
 }
+
+
+def compute_next_930am_ist_utc() -> str:
+    """Compute next 09:30 AM IST converted to naive UTC ISO string (never hardcoded)."""
+    ist_tz = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
+    now_ist = datetime.datetime.now(ist_tz)
+    target_date = now_ist.date() + datetime.timedelta(days=1) if now_ist.time() >= datetime.time(9, 25) else now_ist.date()
+    next_ist = datetime.datetime.combine(target_date, datetime.time(9, 30), tzinfo=ist_tz)
+    return next_ist.astimezone(datetime.timezone.utc).replace(tzinfo=None).isoformat(timespec="seconds")
+
+
+def compute_now_utc() -> str:
+    return datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).isoformat(timespec="seconds")
 
 
 def df_rows_to_wa(df: pd.DataFrame, msg_col: str, grp_col: str, seg_label: str) -> List[Dict[str, str]]:
@@ -163,22 +173,19 @@ def build_all_division_whatsapp_and_callsheet() -> Dict[str, object]:
     key = swe.load_evolution_api_key()
     client = swe.EvolutionClient("http://127.0.0.1:8080", key)
     code, state, _ = client.connection_state("onsfc-gooty")
-    live_checker = client if state == "open" else None
+    live_checker = client if (code == 200 and state == "open") else None
 
     used = get_logged_phones()
 
-    # Division 1 pools (AP & KA wholesalers + hostels/hotels)
     gb_df = pd.read_csv(LAUNCH_DIR / "ONSFC_Div1_GroupB_Hostels_Hotels_Caterers_Mobile_Only.csv", dtype=str).fillna("")
     gb_df = gb_df[gb_df["state_region"].isin(["Andhra Pradesh", "Karnataka"]) & gb_df["category"].str.contains(HOSTEL_CAT_KEEP_RE) & ~(gb_df["title"] + " " + gb_df["category"]).str.contains(BREW_EXCLUDE_RE)].copy()
     ga_df = pd.read_csv(LAUNCH_DIR / "ONSFC_Div1_GroupA_Wholesalers_Kirana_Mobile_Only.csv", dtype=str).fillna("")
     ga_df = ga_df[ga_df["state_region"].isin(["Andhra Pradesh", "Karnataka"]) & ga_df["category"].str.contains(WHOLESALE_CAT_KEEP_RE) & ~(ga_df["title"] + " " + ga_df["category"]).str.contains(BREW_EXCLUDE_RE)].copy()
 
-    # Division 2 India +91 pure buyer pools (Tracks 1-9 & Tracks 10-15)
     t19_df = pd.read_csv(LAUNCH_DIR / "ONSFC_MultiSector_Pure_Buyers_India_US_Canada.csv", dtype=str).fillna("")
     t19_ind = t19_df[t19_df["mobile_10_digit"].str.len() == 10].copy()
     t1015_df = pd.read_csv(LAUNCH_DIR / "ONSFC_Tracks10_15_Pure_Buyers_Mobile_Only.csv", dtype=str).fillna("")
 
-    # Division 3 pools (Rice Husk Brick/Paper, Groundnut Haulms, Agro-Byproducts, Packaging/CFS/Solar)
     rh_df = pd.read_csv(LAUNCH_DIR / "ONSFC_Rice_Husk_Destination_Buyers_Mobile_Only.csv", dtype=str).fillna("")
     rh_df = rh_df[rh_df["husk_buyer_tier"].isin(RICE_INDUSTRIAL_TIERS) & ~(rh_df["title"] + " " + rh_df["category"]).str.contains(BREW_EXCLUDE_RE)].copy()
     rh_clean = rh_df[
@@ -191,7 +198,6 @@ def build_all_division_whatsapp_and_callsheet() -> Dict[str, object]:
     b2b_df = pd.read_csv(LAUNCH_DIR / "ONSFC_B2B_FactoryConsumables_CFS_Solar_Mobile_Only.csv", dtype=str).fillna("")
     b2b_df = b2b_df[~(b2b_df["title"] + " " + b2b_df["category"]).str.contains(BREW_EXCLUDE_RE)].copy()
 
-    # Balanced 90-buyer multi-division WhatsApp queue: Div1=30, Div2=25, Div3=35
     q_d1_gb = take_targets(live_checker, df_rows_to_wa(gb_df, "whatsapp_message_bilingual", "onsfc_buyer_group", "Div1_Hostels_Hotels"), 15, used, "Div1_Hostels_Hotels")
     q_d1_ga = take_targets(live_checker, df_rows_to_wa(ga_df, "whatsapp_message_bilingual", "onsfc_buyer_group", "Div1_Wholesalers"), 15, used, "Div1_Wholesalers")
     q_d2_t19 = take_targets(live_checker, df_rows_to_wa(t19_ind, "whatsapp_pitch_bilingual", "buyer_track", "Div2_Tracks1_9_EXIM_Buyers"), 15, used, "Div2_Tracks1_9_EXIM_Buyers")
@@ -212,7 +218,6 @@ def build_all_division_whatsapp_and_callsheet() -> Dict[str, object]:
         w.writeheader()
         w.writerows(all_q)
 
-    # Multi-Division Staff Priority Calling Sheet (Div 1 + Div 2 EU/GCC/US/CA + Div 3 + 2 Hot Callbacks = 52 rows)
     eu_df = pd.read_csv(LAUNCH_DIR / "ONSFC_EU_GCC_Direct_Importers.csv", dtype=str).fillna("")
     eu_ph = eu_df[eu_df["phone"].str.strip().ne("")].copy()
     near_re = re.compile(r"gooty|anantapur|kurnool|nandyal|tadipatri|guntakal|adoni|ballari|bellary|hindupur|dharmavaram|kadiri|penukonda|raichur", re.IGNORECASE)
@@ -221,7 +226,7 @@ def build_all_division_whatsapp_and_callsheet() -> Dict[str, object]:
         {
             "priority": "P0_HOT_CALLBACK",
             "division": "Division 3 (Rice Husk / Paper Mill)",
-            "segment": "Paper Mill Buyer (Replied in Kannada Today)",
+            "segment": "Paper Mill Buyer (Replied in Kannada)",
             "state_region": "Karnataka",
             "company_name": "Bluecat Paper",
             "call_number": "+91 9742583228",
@@ -232,7 +237,7 @@ def build_all_division_whatsapp_and_callsheet() -> Dict[str, object]:
         {
             "priority": "P0_HOT_CALLBACK",
             "division": "Division 1 (Group B Hotel)",
-            "segment": "Hotel Buyer (Replied 'Sure' Today)",
+            "segment": "Hotel Buyer (Replied 'Sure')",
             "state_region": "Andhra Pradesh",
             "company_name": "Hotel Kamat Dwarakanagar",
             "call_number": "+91 9988646999",
@@ -280,7 +285,7 @@ def build_all_division_whatsapp_and_callsheet() -> Dict[str, object]:
         w.writerows(call_rows)
 
     return {
-        "evolution_instance_state": state,
+        "evolution_instance_state": state if code == 200 else "unreachable",
         "whatsapp_queue_csv": str(QUEUE_WA_CSV),
         "whatsapp_queue_total": len(all_q),
         "whatsapp_by_division": {
@@ -293,7 +298,7 @@ def build_all_division_whatsapp_and_callsheet() -> Dict[str, object]:
     }
 
 
-async def stage_balanced_50_sellbird() -> Dict[str, object]:
+async def stage_balanced_50_sellbird(send_at_utc: str | None = None, force_replace_future: bool = True) -> Dict[str, object]:
     cfg = load_config()
     footer = "\n".join(compliance_footer_lines(cfg))
     sc = sqlite3.connect(str(SELLBIRD_DIR / "data" / "sellbird.db"))
@@ -302,12 +307,24 @@ async def stage_balanced_50_sellbird() -> Dict[str, object]:
     for cid, (subj, body) in CLEAN_CAMPAIGN_TEMPLATES.items():
         cur.execute("UPDATE campaigns SET sequence_json = ? WHERE id = ?", (json.dumps([{"step": 1, "delay_days": 0, "subject": subj, "body": body}]), cid))
 
-    # Refresh tomorrow's staged approved drafts cleanly so ALL 3 Divisions are represented
-    cur.execute("DELETE FROM outbox WHERE status = 'approved' AND send_at >= ?", (SEND_AT_NEXT_MORNING_UTC,))
-    existing_emails = {r[0].lower() for r in cur.execute("SELECT to_email FROM outbox").fetchall()}
-    now_iso = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).isoformat()
+    now_utc = compute_now_utc()
+    target_send_at = send_at_utc or compute_next_930am_ist_utc()
 
-    # Balanced 50/day across ALL 3 Divisions (20 Div 1 + 15 Div 2 + 15 Div 3 = 50)
+    if force_replace_future:
+        cur.execute("DELETE FROM outbox WHERE status = 'approved' AND send_at > ?", (now_utc,))
+
+    existing_emails = {r[0].lower() for r in cur.execute("SELECT to_email FROM outbox").fetchall()}
+    existing_due_approved = cur.execute(
+        "SELECT COUNT(*) FROM outbox WHERE status = 'approved' AND send_at <= ?",
+        (now_utc,),
+    ).fetchone()[0]
+
+    # When called during live run (send_at <= now) with existing due drafts already >= daily cap, skip re-staging
+    if target_send_at <= now_utc and existing_due_approved >= cfg.channels.email.max_daily_sends:
+        sc.commit()
+        sc.close()
+        return {"sellbird_daily_cap": cfg.channels.email.max_daily_sends, "sellbird_staged_total": 0, "existing_due": existing_due_approved}
+
     quotas = [
         ("camp_onsfc_div1_group_b_hostels_hotels", 10, False, True),
         ("camp_onsfc_div1_group_a_wholesalers", 10, False, True),
@@ -351,7 +368,7 @@ async def stage_balanced_50_sellbird() -> Dict[str, object]:
                     to_email, subject, body, status, send_at, provider, created_at, updated_at, approved_by
                 ) VALUES (?, ?, ?, NULL, 1, 'sequence', ?, ?, ?, 'approved', ?, 'smtp', ?, ?, 'you')
                 """,
-                (oid, cid, pid, em, subj, body_base, SEND_AT_NEXT_MORNING_UTC, now_iso, now_iso),
+                (oid, cid, pid, em, subj, body_base, target_send_at, now_utc, now_utc),
             )
             existing_emails.add(em.lower())
             staged_ids.append(oid)
@@ -376,6 +393,7 @@ async def stage_balanced_50_sellbird() -> Dict[str, object]:
 
     return {
         "sellbird_daily_cap": cfg.channels.email.max_daily_sends,
+        "sellbird_send_at_utc": target_send_at,
         "sellbird_staged_total": len(staged_ids),
         "sellbird_gate_passed": passed,
         "sellbird_by_campaign": staged_breakdown,
@@ -402,48 +420,111 @@ async def drain_sellbird_daily() -> Dict[str, object]:
     return {"emails_sent_today": final_cnt, "emails_sent_this_run": final_cnt - before, "daily_cap": cfg.channels.email.max_daily_sends}
 
 
+def remaining_unsent_in_queue() -> int:
+    if not QUEUE_WA_CSV.exists():
+        return 0
+    sent_set = get_logged_phones()
+    df = pd.read_csv(QUEUE_WA_CSV, dtype=str).fillna("")
+    return sum(
+        1
+        for x in df["whatsapp_e164"]
+        if swe.normalize_indian_e164_digits(x) and swe.normalize_indian_e164_digits(x) not in sent_set
+    )
+
+
+def acquire_lock() -> bool:
+    LOCK_FILE.parent.mkdir(parents=True, exist_ok=True)
+    if LOCK_FILE.exists():
+        try:
+            pid = int(LOCK_FILE.read_text().strip() or "0")
+            # Ignore stale lock older than 2 hours
+            age = datetime.datetime.now().timestamp() - LOCK_FILE.stat().st_mtime
+            if age < 7200 and pid > 0:
+                return False
+        except Exception:
+            pass
+    LOCK_FILE.write_text(str(os.getpid()), encoding="utf-8")
+    return True
+
+
+def release_lock() -> None:
+    try:
+        if LOCK_FILE.exists():
+            LOCK_FILE.unlink()
+    except Exception:
+        pass
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="ONSFC Unified Division 1, 2 & 3 Daily Outreach Runner")
-    parser.add_argument("--prepare", action="store_true", help="Build next balanced 90-WA + 50-Email + 52-Call batch across Div 1, 2 & 3")
-    parser.add_argument("--live", action="store_true", help="Execute live WhatsApp + Sellbird email sends (default is dry-run)")
-    parser.add_argument("--wa-limit", type=int, default=45, help="Safe live WhatsApp limit per run (default 45/day to protect single SIM)")
+    parser = argparse.ArgumentParser(description="ONSFC Permanent Rolling Daily Outreach Runner (Div 1, 2 & 3)")
+    parser.add_argument("--prepare", action="store_true", help="Prepare & stage next 09:30 AM IST batch across Div 1, 2 & 3")
+    parser.add_argument("--live", action="store_true", help="Execute live sends for today's batch, then auto-prepare tomorrow's")
+    parser.add_argument("--wa-limit", type=int, default=45, help="Safe live WhatsApp limit per run (default 45/day)")
     args = parser.parse_args()
+
+    LOGS_DIR.mkdir(parents=True, exist_ok=True)
 
     if args.prepare:
         res_wa = build_all_division_whatsapp_and_callsheet()
-        res_sb = asyncio.run(stage_balanced_50_sellbird())
+        res_sb = asyncio.run(stage_balanced_50_sellbird(force_replace_future=True))
         print(json.dumps({"prepare": {**res_wa, **res_sb}}, indent=2))
         return 0
 
-    key = swe.load_evolution_api_key()
-    client = swe.EvolutionClient("http://127.0.0.1:8080", key)
-    ledger = swe.DispatchLedger(swe.DEFAULT_DB)
-    code, state, _ = client.connection_state("onsfc-gooty")
+    if not acquire_lock():
+        print(json.dumps({"skipped": "Another daily outreach run holds _daily_outreach.lock"}))
+        return 0
 
-    if args.live and state != "open":
-        wa_summary = {"skipped_reason": f"onsfc-gooty is '{state}' (re-scan QR before sending WhatsApp)", "sent": 0}
-    else:
-        wa_summary = swe.dispatch_campaign(
-            csv_path=QUEUE_WA_CSV,
-            pack_label="daily-div123-balanced",
-            client=client,
-            ledger=ledger,
-            instance_name="onsfc-gooty",
-            limit=args.wa_limit,
-            live=args.live,
-            check_whatsapp=args.live,
-            strict_dry=True,
-            min_delay=8.0,
-            max_delay=15.0,
-        )
+    try:
+        # Auto-replenish if queue or today's outbox is empty
+        if remaining_unsent_in_queue() < args.wa_limit:
+            build_all_division_whatsapp_and_callsheet()
+        if args.live:
+            asyncio.run(stage_balanced_50_sellbird(send_at_utc=compute_now_utc(), force_replace_future=False))
 
-    if args.live:
-        sb_summary = asyncio.run(drain_sellbird_daily())
-    else:
-        sb_summary = {"dry_run": "Ready in Sellbird outbox for Div 1 + Div 2 + Div 3"}
+        key = swe.load_evolution_api_key()
+        client = swe.EvolutionClient("http://127.0.0.1:8080", key)
+        ledger = swe.DispatchLedger(swe.DEFAULT_DB)
+        code, state, _ = client.connection_state("onsfc-gooty")
 
-    print(json.dumps({"whatsapp": wa_summary, "sellbird": sb_summary}, indent=2))
-    return 0
+        if args.live and (code != 200 or state != "open"):
+            wa_summary = {"skipped_reason": f"onsfc-gooty is '{state if code == 200 else 'offline'}' (re-scan QR before WhatsApp dispatch)", "sent": 0}
+        else:
+            wa_summary = swe.dispatch_campaign(
+                csv_path=QUEUE_WA_CSV,
+                pack_label="daily-div123-balanced",
+                client=client,
+                ledger=ledger,
+                instance_name="onsfc-gooty",
+                limit=args.wa_limit,
+                live=args.live,
+                check_whatsapp=args.live,
+                strict_dry=True,
+                min_delay=8.0,
+                max_delay=15.0,
+            )
+
+        if args.live:
+            sb_summary = asyncio.run(drain_sellbird_daily())
+            # Self-healing rollover: stage tomorrow's fresh un-contacted Div 1+2+3 batch immediately after today completes
+            next_wa = build_all_division_whatsapp_and_callsheet()
+            next_sb = asyncio.run(stage_balanced_50_sellbird(send_at_utc=compute_next_930am_ist_utc(), force_replace_future=True))
+            rollover = {"next_wa_total": next_wa["whatsapp_queue_total"], "next_sellbird_staged": next_sb.get("sellbird_staged_total", 0)}
+        else:
+            sb_summary = {"dry_run": "Ready in Sellbird outbox for Div 1 + Div 2 + Div 3"}
+            rollover = {"dry_run": True}
+
+        out = {
+            "timestamp_utc": compute_now_utc(),
+            "whatsapp": wa_summary,
+            "sellbird": sb_summary,
+            "rollover_for_next_day": rollover,
+        }
+        log_file = LOGS_DIR / f"daily_outreach_{datetime.date.today().isoformat()}.json"
+        log_file.write_text(json.dumps(out, indent=2), encoding="utf-8")
+        print(json.dumps(out, indent=2))
+        return 0
+    finally:
+        release_lock()
 
 
 if __name__ == "__main__":
