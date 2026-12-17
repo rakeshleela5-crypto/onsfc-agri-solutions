@@ -55,6 +55,10 @@ PACK_PATHS: Dict[str, Path] = {
     "southindia-4core-makers": ROOT / "data" / "launch_packs" / "ONSFC_SouthIndia_4Core_TradeDeal_Makers_Mobile_Only.csv",
     "byproducts-rha-doc": ROOT / "data" / "launch_packs" / "ONSFC_Byproducts_RHA_DOC_Mobile_Only.csv",
     "factory-b2b-cfs-solar": ROOT / "data" / "launch_packs" / "ONSFC_B2B_FactoryConsumables_CFS_Solar_Mobile_Only.csv",
+    "core-group-a-wholesalers": ROOT / "data" / "launch_packs" / "ONSFC_Div1_GroupA_Wholesalers_Kirana_Mobile_Only.csv",
+    "core-group-b-hostels-hotels": ROOT / "data" / "launch_packs" / "ONSFC_Div1_GroupB_Hostels_Hotels_Caterers_Mobile_Only.csv",
+    "core-group-c-mills-bakeries": ROOT / "data" / "launch_packs" / "ONSFC_Div1_GroupC_Mills_Snacks_Bakeries_Mobile_Only.csv",
+    "core-group-d-feed-biomass": ROOT / "data" / "launch_packs" / "ONSFC_Div1_GroupD_Feed_Hatchery_Biomass_Mobile_Only.csv",
 }
 
 MOBILE_10_RE = re.compile(r"^[6-9]\d{9}$")
@@ -105,6 +109,7 @@ def is_perishable_row(row: Dict[str, str]) -> bool:
         or row.get("byproduct_track")
         or row.get("b2b_cfs_solar_segment")
         or row.get("core_maker_vertical")
+        or str(row.get("onsfc_buyer_group", "")).startswith("Group D:")
     ):
         return False
     crops = " ".join([
