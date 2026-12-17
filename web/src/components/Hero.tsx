@@ -30,12 +30,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenRfq, onOpenFarmer }) => {
 
           {/* Subheading */}
           <p className="text-base sm:text-xl text-slate-300 max-w-3xl mx-auto font-normal leading-relaxed">
-            Directly aggregating from <strong>5,000+ dryland farming families across all 24 villages of Gooty Mandal</strong> &amp; <strong>19,817+ FPO/mandi supply partners</strong> to supply <strong>231,285+ verified commercial agri/food buyers</strong> across 135 tiers—plus our dedicated <strong>Global EXIM Division</strong> scaling across 15 bilateral US–India &amp; India–Canada Trade Deal sectors.
+            Directly aggregating from <strong>5,000+ dryland farming families across all 24 villages of Gooty Mandal</strong> &amp; <strong>19,817+ FPO/mandi supply partners</strong> to supply <strong>231,285+ verified commercial agri/food buyers</strong> across 135 tiers—plus our dedicated <strong>Global EXIM Division</strong> scaling across 16 bilateral EU FTA, GCC Gulf, US &amp; Canada Trade Deal sectors.
           </p>
 
           {/* Zero Perishables Mandate Banner */}
           <div className="inline-block bg-amber-950/70 border border-amber-500/40 rounded-xl px-5 py-3 text-amber-200 text-xs sm:text-sm font-medium">
-            🛡️ <strong>Dual Commercial Architecture:</strong> 100% Dry Staples Agri Hub (Zero Perishables) + 15-Sector US–India &amp; India–Canada EXIM Trade Desk.
+            🛡️ <strong>Dual Commercial Architecture:</strong> 100% Dry Staples &amp; High-Margin Agro-Byproducts Hub + 16-Sector EU FTA, GCC, US &amp; Canada EXIM Trade Desk.
           </div>
 
           {/* CTA Buttons */}

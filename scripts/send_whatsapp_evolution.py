@@ -52,6 +52,9 @@ PACK_PATHS: Dict[str, Path] = {
     "groundnut-haulms-supply": ROOT / "data" / "supply" / "ONSFC_Groundnut_Haulms_Origin_Supply_Mobile_Only.csv",
     "tracks10-15-makers": ROOT / "data" / "launch_packs" / "ONSFC_Tracks10_15_Original_Makers_Mobile_Only.csv",
     "tracks10-15-buyers": ROOT / "data" / "launch_packs" / "ONSFC_Tracks10_15_Pure_Buyers_Mobile_Only.csv",
+    "southindia-4core-makers": ROOT / "data" / "launch_packs" / "ONSFC_SouthIndia_4Core_TradeDeal_Makers_Mobile_Only.csv",
+    "byproducts-rha-doc": ROOT / "data" / "launch_packs" / "ONSFC_Byproducts_RHA_DOC_Mobile_Only.csv",
+    "factory-b2b-cfs-solar": ROOT / "data" / "launch_packs" / "ONSFC_B2B_FactoryConsumables_CFS_Solar_Mobile_Only.csv",
 }
 
 MOBILE_10_RE = re.compile(r"^[6-9]\d{9}$")
@@ -94,7 +97,15 @@ def normalize_indian_e164_digits(raw_phone: str) -> str:
 
 def is_perishable_row(row: Dict[str, str]) -> bool:
     """Return True if a row lists perishable produce excluded by ONSFC mandate."""
-    if row.get("husk_buyer_tier") or row.get("milling_belt") or row.get("groundnut_haulm_tier") or row.get("haulm_origin_belt"):
+    if (
+        row.get("husk_buyer_tier")
+        or row.get("milling_belt")
+        or row.get("groundnut_haulm_tier")
+        or row.get("haulm_origin_belt")
+        or row.get("byproduct_track")
+        or row.get("b2b_cfs_solar_segment")
+        or row.get("core_maker_vertical")
+    ):
         return False
     crops = " ".join([
         row.get("primary_origin_crops", ""),

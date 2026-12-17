@@ -56,7 +56,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenRfq, onOpenFarmer }) => {
               <span className="bg-emerald-100 text-emerald-800 text-[10px] px-1.5 py-0.5 rounded-full font-bold">135 Tiers</span>
             </a>
             <a href="#global-trade-deals" className="hover:text-emerald-700 transition-colors flex items-center gap-1">
-              <span>US &amp; Canada EXIM</span>
+              <span>EU · GCC · US · CA EXIM</span>
               <span className="bg-amber-100 text-amber-900 text-[10px] px-1.5 py-0.5 rounded font-bold">0% Deal</span>
             </a>
             <a href="#farmer-sell" className="hover:text-emerald-700 transition-colors flex items-center gap-1 text-emerald-800">
@@ -134,7 +134,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenRfq, onOpenFarmer }) => {
             onClick={() => setMobileMenuOpen(false)}
             className="block py-2 text-amber-800 font-bold hover:text-emerald-700"
           >
-            Global Trade Deals Desk (USA &amp; Canada 15-Sector EXIM)
+            Global Trade Deals Desk (EU, GCC, USA &amp; Canada 16-Sector EXIM)
           </a>
           <a
             href="#farmer-sell"

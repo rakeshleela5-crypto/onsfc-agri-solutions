@@ -417,5 +417,24 @@ export const COMMODITIES: Commodity[] = [
     packaging: ["25 kg Poly-Lined Kraft Bags", "50 kg HDPE Sacks"],
     targetSectors: ["Castor Oil & Sebacic Acid Exporters", "Non-GM Soy Protein & Aquafeed Mills", "US Nutraceutical & Superfood Brands"],
     icon: "🌿"
+  },
+  {
+    id: "agro-byproducts-doc-rha-charcoal",
+    name: "Oilseed DOC, Rice Husk Ash (RHA) Silica & Coconut Shell Charcoal",
+    teluguName: "నూనె గింజల చెక్క (DOC), RHA సిలికా & కొబ్బరి చిప్పల బొగ్గు",
+    category: "Oilseeds & Oils",
+    grade: "Industrial Carbon, Silica & High-Protein Feed Grade",
+    aging: "Kiln Dry & Moisture Controlled (< 8%)",
+    cookingExpansion: "High Fixed Carbon / 88%+ RHA Silica / 42% Protein DOC",
+    specifications: [
+      "Oilseed DOC: Cottonseed & Groundnut De-Oiled Cake for Aquafeed & Dairy Plants",
+      "Rice Husk Ash (RHA): 85%–92% Amorphous Silica for Rubber, Tyre & AAC Block Plants",
+      "Coconut Shell Charcoal & Coir Pith Blocks: Pollachi/Konaseema Direct Kiln & Filter Carbon",
+      "Tamarind Kernel Powder (TKP): Textile Sizing Starch & Pet/Cattle Feed Grade"
+    ],
+    packaging: ["50 kg PP Sacks", "1 MT Jumbo FIBC Bags", "5 kg Coir Coco-Peat Blocks"],
+    targetSectors: ["Tyre, Rubber & AAC Cement Plants (RHA)", "Coastal Aquafeed & Dairy Mills (DOC)", "Activated Carbon & GCC/EU Coir Importers"],
+    icon: "♻️",
+    isPopular: true
   }
 ];

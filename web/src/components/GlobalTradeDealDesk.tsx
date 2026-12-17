@@ -21,12 +21,12 @@ export const GlobalTradeDealDesk: React.FC<GlobalTradeDealDeskProps> = ({ onSele
           </div>
 
           <h2 className="text-3xl sm:text-4xl font-extrabold font-serif text-slate-900 tracking-tight">
-            India × Canada (0% Duty) &amp; India × USA ($500B) Multi-Sector Trade Desk
+            EU/UK FTA (0% Duty), GCC CEPA, USA &amp; Canada 16-Sector EXIM Desk
           </h2>
 
           <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
-            Beyond our core Gooty NH-44 dry agricultural commodities hub, ONSFC aggregates &amp; merchant-exports{' '}
-            <strong>all 15 bilateral Trade Deal product verticals ({TOTAL_MULTISECTOR_MAKERS.toLocaleString()} Original Manufacturers → {TOTAL_MULTISECTOR_PARTNERS.toLocaleString()} Pan-India, US &amp; Canada Buyers)</strong> across South India &amp; key national industrial clusters—linking audited factories with US, Canadian &amp; EXIM buyers.
+            Beyond our core Gooty NH-44 dry agricultural commodities &amp; agro-byproducts hub, ONSFC aggregates &amp; merchant-exports{' '}
+            <strong>all 16 bilateral Trade Deal &amp; EXIM verticals ({TOTAL_MULTISECTOR_MAKERS.toLocaleString()} Audited Makers &amp; CFS Partners → {TOTAL_MULTISECTOR_PARTNERS.toLocaleString()} US, Canada, EU/UK, GCC &amp; India Buyers)</strong>—linking South India's factories directly with global importers.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2 text-xs font-semibold">
