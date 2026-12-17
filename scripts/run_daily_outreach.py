@@ -110,17 +110,22 @@ CLEAN_CAMPAIGN_TEMPLATES: Dict[str, Tuple[str, str]] = {
 def df_rows_to_wa(df: pd.DataFrame, msg_col: str, grp_col: str, seg_label: str) -> List[Dict[str, str]]:
     out: List[Dict[str, str]] = []
     seen = set()
+    seen_names = set()
     for _, r in df.iterrows():
         ph = swe.normalize_indian_e164_digits(r.get("whatsapp_e164") or r.get("mobile_10_digit") or "")
         msg = str(r.get(msg_col) or "").strip()
-        if not ph or not msg or ph in seen:
+        title_clean = str(r.get("title") or "").strip()
+        brand_key = re.sub(r"[^a-z0-9]", "", title_clean.lower())[:20]
+        if not ph or not msg or ph in seen or (brand_key and brand_key in seen_names):
             continue
         seen.add(ph)
+        if brand_key:
+            seen_names.add(brand_key)
         out.append({
             "phone_e164": ph,
             "mobile_10_digit": ph[2:],
             "whatsapp_e164": "+" + ph,
-            "title": str(r.get("title") or "").strip(),
+            "title": title_clean,
             "category": str(r.get("category") or "").strip(),
             "day2_segment": seg_label,
             "tier_or_group": str(r.get(grp_col) or "").strip(),

@@ -54,7 +54,8 @@ BREW_EXCLUDE_RE = re.compile(
     r"brewer|microbrewer|pub\b|taproom|craft beer|cafe|coffee|bistro|"
     r"thermal\s*paper|billing\s*roll|stationery|xerox|book\s*stall|"
     r"shopping\s*mall|\bmall\b|parlour|ice\s*cream|texs|apparel|fashion|cinema|"
-    r"lenskart|optician|eyewear|spectacle|eye\s*care|hospital|clinic|dental|pharmacy",
+    r"lenskart|optician|eyewear|spectacle|eye\s*care|hospital|clinic|dental|pharmacy|"
+    r"chicken\s*shop|tender\s*chicken|mutton|butcher|fish\s*shop",
     re.IGNORECASE,
 )
 PAPER_BOILER_INCLUDE_RE = re.compile(
