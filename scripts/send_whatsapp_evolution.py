@@ -353,6 +353,17 @@ class EvolutionClient:
         )
 
 
+def _is_connection_closed(code: int, resp: Any) -> bool:
+    """Return True when Evolution indicates the WhatsApp session logged out or dropped."""
+    if code == 200 or code == 201:
+        return False
+    blob = json.dumps(resp, ensure_ascii=False).lower() if not isinstance(resp, str) else resp.lower()
+    return any(
+        needle in blob
+        for needle in ("connection closed", "device_removed", "logout", "not open", "not connected")
+    )
+
+
 def dispatch_campaign(
     csv_path: Path,
     pack_label: str,
@@ -381,6 +392,7 @@ def dispatch_campaign(
         "skipped_no_whatsapp": 0,
         "failed": 0,
         "dry_run": 0 if live else len(pending),
+        "aborted_connection_closed": 0,
     }
 
     if not live:
@@ -429,6 +441,9 @@ def dispatch_campaign(
                 phone, pack_label, target["title"], target["message"],
                 instance_name, "failed", error_text=json.dumps(resp, ensure_ascii=False),
             )
+            if _is_connection_closed(code, resp):
+                summary["aborted_connection_closed"] = 1
+                break
 
         if idx < len(pending) - 1 and max_delay > 0:
             sleep_fn(random.uniform(min_delay, max_delay))

@@ -590,7 +590,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="ONSFC Permanent Rolling Daily Outreach Runner (Div 1, 2 & 3)")
     parser.add_argument("--prepare", action="store_true", help="Prepare & stage next 09:30 AM IST batch across Div 1, 2 & 3")
     parser.add_argument("--live", action="store_true", help="Execute live sends for today's batch, then auto-prepare tomorrow's")
-    parser.add_argument("--wa-limit", type=int, default=45, help="Safe live WhatsApp limit per run (default 45/day)")
+    parser.add_argument("--wa-limit", type=int, default=20, help="Safe live WhatsApp limit per run (default 20/day to protect linked session)")
     args = parser.parse_args()
 
     LOGS_DIR.mkdir(parents=True, exist_ok=True)
@@ -620,6 +620,8 @@ def main() -> int:
         if args.live and (code != 200 or state != "open"):
             wa_summary = {"skipped_reason": f"onsfc-gooty is '{state if code == 200 else 'offline'}' (re-scan QR before WhatsApp dispatch)", "sent": 0}
         else:
+            # Queue rows were already WhatsApp-verified when built in build_all_division_whatsapp_and_callsheet();
+            # skip duplicate bulk whatsappNumbers probes and use gentle human pacing (20-35s) to prevent 401 device_removed.
             wa_summary = swe.dispatch_campaign(
                 csv_path=QUEUE_WA_CSV,
                 pack_label="daily-div123-balanced",
@@ -628,10 +630,10 @@ def main() -> int:
                 instance_name="onsfc-gooty",
                 limit=args.wa_limit,
                 live=args.live,
-                check_whatsapp=args.live,
+                check_whatsapp=False,
                 strict_dry=True,
-                min_delay=8.0,
-                max_delay=15.0,
+                min_delay=20.0,
+                max_delay=35.0,
             )
 
         if args.live:

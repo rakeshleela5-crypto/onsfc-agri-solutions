@@ -23,6 +23,7 @@ class MockEvolutionState:
         self.sent = []
         self.state = "open"
         self.expected_key = "TEST_EVO_KEY_123"
+        self.fail_connection_closed = False
 
 
 def make_handler(state_obj: MockEvolutionState):
@@ -65,6 +66,8 @@ def make_handler(state_obj: MockEvolutionState):
                 ]
                 return self._write_json(200, resp)
             if self.path == "/message/sendText/onsfc-gooty":
+                if state_obj.fail_connection_closed:
+                    return self._write_json(500, {"status": 500, "error": "Internal Server Error", "response": {"message": "Connection Closed"}})
                 state_obj.sent.append(body)
                 return self._write_json(201, {"key": {"id": f"msg_{len(state_obj.sent)}"}})
             return self._write_json(404, {"error": "Not found"})
@@ -183,6 +186,26 @@ class SendWhatsappEvolutionTests(unittest.TestCase):
                 self.csv_path, "test-pack", client, ledger, "onsfc-gooty",
                 limit=10, live=True, strict_dry=True, min_delay=0.0, max_delay=0.0,
             )
+
+    def test_aborts_immediately_on_connection_closed(self) -> None:
+        csv_two = self.tmp / "two_targets.csv"
+        with csv_two.open("w", encoding="utf-8-sig", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=["title", "whatsapp_e164", "whatsapp_message_bilingual"])
+            w.writeheader()
+            w.writerow({"title": "Buyer A", "whatsapp_e164": "+919876541111", "whatsapp_message_bilingual": "Hi A"})
+            w.writerow({"title": "Buyer B", "whatsapp_e164": "+919876542222", "whatsapp_message_bilingual": "Hi B"})
+            w.writerow({"title": "Buyer C", "whatsapp_e164": "+919876543333", "whatsapp_message_bilingual": "Hi C"})
+        ledger = swe.DispatchLedger(self.tmp / "abort.db")
+        client = swe.EvolutionClient(self.base_url, self.mock_state.expected_key)
+        self.mock_state.fail_connection_closed = True
+        res = swe.dispatch_campaign(
+            csv_two, "test-abort", client, ledger, "onsfc-gooty",
+            limit=10, live=True, check_whatsapp=False, strict_dry=False,
+            min_delay=0.0, max_delay=0.0, sleep_fn=lambda _: None,
+        )
+        self.assertEqual(res["queued"], 3)
+        self.assertEqual(res["failed"], 1)
+        self.assertEqual(res["aborted_connection_closed"], 1)
 
 
 if __name__ == "__main__":
