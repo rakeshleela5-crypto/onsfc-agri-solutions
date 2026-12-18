@@ -136,10 +136,9 @@ class DailyOpsStackTests(unittest.TestCase):
             feeds = rsp.export_public_web_feed([pack], "2026-12-18", public_dir=tdir)
             self.assertTrue(Path(feeds["social_updates_json"]).exists())
             self.assertTrue(Path(feeds["rss_xml"]).exists())
-            share_json = tdir / "share.json"
-            share_json.write_text('{"folder_url":"https://drive.google.com/drive/folders/abc123"}', encoding="utf-8")
-            enriched = rdo.append_drive_video_link(rdo.CLEAN_CAMPAIGN_TEMPLATES["camp_onsfc_div1_group_a_wholesalers"][1], share_json=share_json)
+            enriched = rdo.append_portal_link(rdo.CLEAN_CAMPAIGN_TEMPLATES["camp_onsfc_div1_group_a_wholesalers"][1])
             self.assertEqual(enriched.count("https://"), 1)
+            self.assertIn("https://onsfc-agri-solutions.rakeshleela5.workers.dev/", enriched)
             self.assertEqual(rdo.style_problems("Test subject", enriched, kind="cold", names=(), shape=False), [])
 
 
