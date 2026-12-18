@@ -332,6 +332,16 @@ def append_drive_video_link(body: str, share_json: Path | None = None) -> str:
     return append_portal_link(body)
 
 
+ACTIVE_OUTBOX_STATUSES = ("sent", "approved", "sending", "queued", "paused")
+
+
+def fetch_active_outbox_emails(cur: sqlite3.Cursor) -> set[str]:
+    """Return lowercased emails already sent or actively queued (ignoring stale pending_review drafts)."""
+    ph = ",".join("?" * len(ACTIVE_OUTBOX_STATUSES))
+    rows = cur.execute(f"SELECT to_email FROM outbox WHERE status IN ({ph})", ACTIVE_OUTBOX_STATUSES).fetchall()
+    return {str(r[0]).lower() for r in rows if r[0]}
+
+
 async def stage_balanced_50_sellbird(send_at_utc: str | None = None, force_replace_future: bool = True) -> Dict[str, object]:
     cfg = load_config()
     footer = "\n".join(compliance_footer_lines(cfg))
@@ -347,7 +357,7 @@ async def stage_balanced_50_sellbird(send_at_utc: str | None = None, force_repla
     if force_replace_future:
         cur.execute("DELETE FROM outbox WHERE status = 'approved' AND send_at > ?", (now_utc,))
 
-    existing_emails = {r[0].lower() for r in cur.execute("SELECT to_email FROM outbox").fetchall()}
+    existing_emails = fetch_active_outbox_emails(cur)
     existing_due_approved = cur.execute(
         "SELECT COUNT(*) FROM outbox WHERE status = 'approved' AND send_at <= ?",
         (now_utc,),
@@ -360,18 +370,22 @@ async def stage_balanced_50_sellbird(send_at_utc: str | None = None, force_repla
         return {"sellbird_daily_cap": cfg.channels.email.max_daily_sends, "sellbird_staged_total": 0, "existing_due": existing_due_approved}
 
     quotas = [
-        ("camp_onsfc_div1_group_b_hostels_hotels", 10, False, True),
-        ("camp_onsfc_div1_group_a_wholesalers", 10, False, True),
-        ("camp_onsfc_div1_group_c_mills_bakeries", 6, False, False),
-        ("camp_onsfc_div1_group_d_feed_biomass", 4, False, False),
-        ("camp_onsfc_eu_gcc_importers", 4, False, False),
-        ("camp_onsfc_multisector_pure_buyers", 4, False, False),
-        ("camp_onsfc_us_india_agri_exim_buyers", 4, False, False),
+        # Div 1 Domestic Agri & Institutional Food (18/day)
+        ("camp_onsfc_div1_group_b_hostels_hotels", 6, False, True),
+        ("camp_onsfc_div1_group_a_wholesalers", 6, False, True),
+        ("camp_onsfc_div1_group_c_mills_bakeries", 4, False, False),
+        ("camp_onsfc_div1_group_d_feed_biomass", 2, False, False),
+        # Div 2 Both US-India & India-Canada CEPA + EU/GCC Trade Deals (22/day)
+        ("camp_onsfc_us_india_agri_exim_buyers", 5, False, False),
+        ("camp_onsfc_multisector_pure_buyers", 5, False, False),
         ("camp_onsfc_india_canada_cepa_agri_buyers", 4, False, False),
-        ("camp_onsfc_cepa_industrial_boom_buyers", 4, False, False),
+        ("camp_onsfc_eu_gcc_importers", 4, False, False),
+        ("camp_onsfc_cepa_industrial_boom_buyers", 2, False, False),
+        ("camp_onsfc_tracks10_15_buyers", 2, False, False),
+        # Div 3 Industrial Rice Husk, Haulms & Byproducts (10/day)
         ("camp_onsfc_rice_husk_destination_buyers", 4, True, False),
-        ("camp_onsfc_groundnut_haulms_buyers", 2, False, False),
-        ("camp_onsfc_byproducts_b2b_cfs", 2, False, False),
+        ("camp_onsfc_groundnut_haulms_buyers", 3, False, False),
+        ("camp_onsfc_byproducts_b2b_cfs", 3, False, False),
     ]
 
     daily_target = cfg.channels.email.max_daily_sends
@@ -408,6 +422,7 @@ async def stage_balanced_50_sellbird(send_at_utc: str | None = None, force_repla
                 continue
 
             oid = f"obx_{uuid.uuid4().hex[:12]}"
+            cur.execute("DELETE FROM outbox WHERE status = 'pending_review' AND lower(to_email) = ?", (em.lower(),))
             cur.execute(
                 """
                 INSERT INTO outbox (

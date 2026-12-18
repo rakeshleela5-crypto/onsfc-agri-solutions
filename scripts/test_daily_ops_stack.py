@@ -141,6 +141,23 @@ class DailyOpsStackTests(unittest.TestCase):
             self.assertIn("https://onsfc-agri-solutions.rakeshleela5.workers.dev/", enriched)
             self.assertEqual(rdo.style_problems("Test subject", enriched, kind="cold", names=(), shape=False), [])
 
+            import sqlite3
+            dbp = tdir / "test_outbox.db"
+            conn = sqlite3.connect(str(dbp))
+            conn.execute("CREATE TABLE outbox (to_email TEXT, status TEXT)")
+            conn.executemany(
+                "INSERT INTO outbox (to_email, status) VALUES (?, ?)",
+                [
+                    ("sent@example.com", "sent"),
+                    ("approved@example.com", "approved"),
+                    ("draft@example.com", "pending_review"),
+                    ("cancelled@example.com", "cancelled"),
+                ],
+            )
+            active = rdo.fetch_active_outbox_emails(conn.cursor())
+            conn.close()
+            self.assertEqual(active, {"sent@example.com", "approved@example.com"})
+
 
 if __name__ == "__main__":
     unittest.main()
