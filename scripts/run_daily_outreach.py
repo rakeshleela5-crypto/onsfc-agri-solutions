@@ -92,6 +92,18 @@ CLEAN_CAMPAIGN_TEMPLATES: Dict[str, Tuple[str, str]] = {
         "Direct South India pulses, Sortex rice, millets, and seafood EXIM lots",
         "Namaskaram. Under India Canada CEPA trade channels, ONSFC consolidates Sortex Sona Masoori Rice, Tropical Pulses, Millets, Turmeric blends, and coastal agro lots for Canadian and Indian export buyers. Reply if you would like current container rate cards."
     ),
+    "camp_onsfc_cepa_industrial_boom_buyers": (
+        "Direct raw starch, broken rice, and canteen staples from South India",
+        "Namaskaram. ONSFC supplies industrial broken raw rice, yellow maize, Sortex besan, tapioca starch, and factory canteen food staples across South India directly from origin mills and farmer clusters. Reply if you want today ex mill or delivered factory quotes."
+    ),
+    "camp_onsfc_div1_group_c_mills_bakeries": (
+        "Raw paddy, groundnut kernels, cottonseed, and pulses for processing mills",
+        "Namaskaram. ONSFC aggregates clean dryland paddy, bold groundnut kernels, Bengal gram, maize, and sesame directly from contracted AP and Karnataka farmer belts for dal, oil, flour, snack, and bakery processors. Reply for today spot lot availability."
+    ),
+    "camp_onsfc_div1_group_d_feed_biomass": (
+        "Low moisture yellow maize, broken rice, DOC, and rice husk for feed plants",
+        "Namaskaram. ONSFC supplies consistent dryland yellow maize, sorted broken raw rice, cottonseed cake, groundnut haulms, and dry rice husk directly to cattle feed, poultry feed, hatchery, and biomass boiler units. Reply if you need today FOR pricing."
+    ),
     "camp_onsfc_rice_husk_destination_buyers": (
         "Daily bulk Rice Husk and biomass fuel loads from South India mills",
         "Namaskaram. ONSFC Logistics Desk aggregates daily dry Rice Husk and 90mm biomass briquettes directly from contracted paddy mills in AP, Karnataka, and Telangana. Steady factory gate delivery for brick kilns, AAC blocks, paper mills, and boilers with GST billing. Reply if you need current FOR tonnage pricing."
@@ -331,26 +343,36 @@ async def stage_balanced_50_sellbird(send_at_utc: str | None = None, force_repla
     quotas = [
         ("camp_onsfc_div1_group_b_hostels_hotels", 10, False, True),
         ("camp_onsfc_div1_group_a_wholesalers", 10, False, True),
-        ("camp_onsfc_eu_gcc_importers", 7, False, False),
+        ("camp_onsfc_div1_group_c_mills_bakeries", 6, False, False),
+        ("camp_onsfc_div1_group_d_feed_biomass", 4, False, False),
+        ("camp_onsfc_eu_gcc_importers", 4, False, False),
         ("camp_onsfc_multisector_pure_buyers", 4, False, False),
         ("camp_onsfc_us_india_agri_exim_buyers", 4, False, False),
-        ("camp_onsfc_rice_husk_destination_buyers", 7, True, False),
-        ("camp_onsfc_groundnut_haulms_buyers", 4, False, False),
-        ("camp_onsfc_byproducts_b2b_cfs", 4, False, False),
+        ("camp_onsfc_india_canada_cepa_agri_buyers", 4, False, False),
+        ("camp_onsfc_cepa_industrial_boom_buyers", 4, False, False),
+        ("camp_onsfc_rice_husk_destination_buyers", 4, True, False),
+        ("camp_onsfc_groundnut_haulms_buyers", 2, False, False),
+        ("camp_onsfc_byproducts_b2b_cfs", 2, False, False),
     ]
 
+    daily_target = cfg.channels.email.max_daily_sends
     staged_ids: List[str] = []
     staged_breakdown: Dict[str, int] = {}
 
-    for cid, q_n, skip_brews, only_ap_ka in quotas:
+    def _fill_from_campaign(cid: str, need: int, skip_brews: bool, only_ap_ka: bool) -> int:
+        if need <= 0 or len(staged_ids) >= daily_target:
+            return 0
         subj, body_base = CLEAN_CAMPAIGN_TEMPLATES[cid]
         row = cur.execute("SELECT prospect_ids_json FROM campaigns WHERE id = ?", (cid,)).fetchone()
         pids = json.loads(row[0]) if row else []
         added = 0
         for pid in pids:
-            if added >= q_n:
+            if added >= need or len(staged_ids) >= daily_target:
                 break
-            prow = cur.execute("SELECT email, email_status, company, industry, personalization_notes, status FROM prospects WHERE id = ?", (pid,)).fetchone()
+            prow = cur.execute(
+                "SELECT email, email_status, company, industry, personalization_notes, status FROM prospects WHERE id = ?",
+                (pid,),
+            ).fetchone()
             if not prow:
                 continue
             em, em_st, comp, ind, notes, p_st = prow
@@ -377,8 +399,22 @@ async def stage_balanced_50_sellbird(send_at_utc: str | None = None, force_repla
             )
             existing_emails.add(em.lower())
             staged_ids.append(oid)
+            staged_breakdown[cid] = staged_breakdown.get(cid, 0) + 1
             added += 1
-        staged_breakdown[cid] = added
+        return added
+
+    # Pass 1: primary balanced quotas across Div 1, Div 2 and Div 3
+    for cid, q_n, skip_brews, only_ap_ka in quotas:
+        if len(staged_ids) >= daily_target:
+            break
+        _fill_from_campaign(cid, min(q_n, daily_target - len(staged_ids)), skip_brews, only_ap_ka)
+
+    # Pass 2: if depleted niche campaigns left < daily_target, top up across remaining verified Div 1/2/3 pools (including TS/TN)
+    if len(staged_ids) < daily_target:
+        for cid, _, skip_brews, _ in quotas:
+            if len(staged_ids) >= daily_target:
+                break
+            _fill_from_campaign(cid, daily_target - len(staged_ids), skip_brews, False)
 
     sc.commit()
     sc.close()

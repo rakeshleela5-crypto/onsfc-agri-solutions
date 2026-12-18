@@ -21,6 +21,8 @@ if ($LASTEXITCODE -ne 0) {
             docker info *> $null
             if ($LASTEXITCODE -eq 0) {
                 docker compose -f "C:\Users\rakes\antigravity-tools\agency-stack\evolution-api\docker-compose.onsfc.yml" up -d | Out-Null
+                docker compose -f "C:\Users\rakes\antigravity-tools\agency-stack\twenty\packages\twenty-docker\docker-compose.onsfc.yml" up -d | Out-Null
+                docker compose -f "C:\Users\rakes\antigravity-tools\agency-stack\huginn\docker\single-process\docker-compose.onsfc.yml" up -d | Out-Null
                 Start-Sleep -Seconds 5
                 break
             }
@@ -34,8 +36,12 @@ if ($LASTEXITCODE -ne 0) {
 Set-Location $RepoRoot
 if ($DryRun) {
     python scripts\run_daily_outreach.py *>> $LogFile
+    $MainExit = $LASTEXITCODE
+    python scripts\sync_twenty_crm.py --export-csv *>> $LogFile
 } else {
     python scripts\run_daily_outreach.py --live --wa-limit 45 *>> $LogFile
+    $MainExit = $LASTEXITCODE
+    python scripts\sync_twenty_crm.py --export-csv --sync-api *>> $LogFile
 }
-Add-Content -Path $LogFile -Value "[$(Get-Date -Format 's')] Completed ONSFC Daily Outreach Runner (Exit=$LASTEXITCODE)"
-exit $LASTEXITCODE
+Add-Content -Path $LogFile -Value "[$(Get-Date -Format 's')] Completed ONSFC Daily Outreach Runner (Exit=$MainExit)"
+exit $MainExit
