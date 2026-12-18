@@ -51,7 +51,8 @@ CALL_SHEET_CSV = LAUNCH_DIR / "ONSFC_Day2_Staff_Priority_Call_Sheet.csv"
 
 SEND_AT_UTC_TOMORROW = "2026-12-18T04:00:00"  # 09:30 AM IST on 2026-12-18
 BREW_EXCLUDE_RE = re.compile(
-    r"brewer|microbrewer|pub\b|taproom|craft beer|cafe|coffee|bistro|"
+    r"brewer|microbrewer|\bpub\b|taproom|craft beer|cafe|coffee|bistro|\b(?:bar|bars|lounge|nightclub|liquor|wine\s*shop)\b|"
+    r"wedding\s*venue|banquet|marriage\s*hall|function\s*hall|zoo\b|water\s*park|airport|"
     r"thermal\s*paper|billing\s*roll|stationery|xerox|book\s*stall|"
     r"shopping\s*mall|\bmall\b|parlour|ice\s*cream|texs|apparel|fashion|cinema|"
     r"lenskart|optician|eyewear|spectacle|eye\s*care|hospital|clinic|dental|pharmacy|"

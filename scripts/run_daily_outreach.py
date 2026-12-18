@@ -408,28 +408,44 @@ async def stage_balanced_50_sellbird(send_at_utc: str | None = None, force_repla
             return 0
         subj, raw_body = CLEAN_CAMPAIGN_TEMPLATES[cid]
         body_base = append_portal_link(raw_body)
+        if style_problems(subj, body_base, kind="cold", names=(), shape=False):
+            return 0
         row = cur.execute("SELECT prospect_ids_json FROM campaigns WHERE id = ?", (cid,)).fetchone()
         pids = json.loads(row[0]) if row else []
+        if not pids:
+            return 0
+
+        # Prioritize brand-new (`new` + newest `created_at`) verified buyers before older queued leads
+        candidates = []
+        for i in range(0, len(pids), 500):
+            chunk = pids[i:i + 500]
+            ph = ",".join("?" * len(chunk))
+            candidates.extend(
+                cur.execute(
+                    f"""
+                    SELECT id, email, email_status, company, industry, personalization_notes, status, coalesce(created_at, '')
+                    FROM prospects
+                    WHERE id IN ({ph}) AND email_status = 'verified' AND status IN ('new', 'queued')
+                    """,
+                    chunk,
+                ).fetchall()
+            )
+        candidates.sort(key=lambda r: (0 if r[6] == "new" else 1, "" if not r[7] else str(r[7])), reverse=False)
+        # Keep status='new' first while sorting each bucket newest created_at descending
+        candidates.sort(key=lambda r: str(r[7]), reverse=True)
+        candidates.sort(key=lambda r: 0 if r[6] == "new" else 1)
+
         added = 0
-        for pid in pids:
+        for pid, em, em_st, comp, ind, notes, p_st, _cr in candidates:
             if added >= need or len(staged_ids) >= daily_target:
                 break
-            prow = cur.execute(
-                "SELECT email, email_status, company, industry, personalization_notes, status FROM prospects WHERE id = ?",
-                (pid,),
-            ).fetchone()
-            if not prow:
+            if em.lower() in existing_emails:
                 continue
-            em, em_st, comp, ind, notes, p_st = prow
-            if em_st != "verified" or p_st not in ("new", "queued") or em.lower() in existing_emails:
-                continue
-            if skip_brews and BREW_EXCLUDE_RE.search(f"{comp} {ind} {notes}"):
+            if BREW_EXCLUDE_RE.search(f"{comp} {ind} {notes}"):
                 continue
             if cid == "camp_onsfc_byproducts_b2b_cfs" and NON_INDUSTRIAL_RETAIL_RE.search(f"{comp} {ind} {em}"):
                 continue
             if only_ap_ka and not any(st in str(notes) for st in ("Andhra Pradesh", "Karnataka")):
-                continue
-            if style_problems(subj, body_base, kind="cold", names=(), shape=False):
                 continue
 
             oid = f"obx_{uuid.uuid4().hex[:12]}"

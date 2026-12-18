@@ -168,6 +168,8 @@ class DailyOpsStackTests(unittest.TestCase):
         self.assertIn("Tier 4:", brh.classify_husk_buyer_tier("Sri Sai Egg Tray Moulded Pulp", "Packaging"))
         self.assertIn("Tier 2:", brh.classify_husk_buyer_tier("Green Bio Biomass Briquette", "Fuel"))
         self.assertIn("Tier 7:", brh.classify_husk_buyer_tier("Venkateswara Poha Murmura Mill", "Food"))
+        self.assertTrue(rdo.BREW_EXCLUDE_RE.search("Peanuts Bar | Bar"))
+        self.assertTrue(rdo.BREW_EXCLUDE_RE.search("Shree Swargha Heritage Wedding Venue"))
 
 
 if __name__ == "__main__":
