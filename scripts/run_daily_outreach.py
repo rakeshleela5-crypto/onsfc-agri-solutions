@@ -196,33 +196,42 @@ def build_all_division_whatsapp_and_callsheet() -> Dict[str, object]:
     gb_df = gb_df[gb_df["state_region"].isin(["Andhra Pradesh", "Karnataka"]) & gb_df["category"].str.contains(HOSTEL_CAT_KEEP_RE) & ~(gb_df["title"] + " " + gb_df["category"]).str.contains(BREW_EXCLUDE_RE)].copy()
     ga_df = pd.read_csv(LAUNCH_DIR / "ONSFC_Div1_GroupA_Wholesalers_Kirana_Mobile_Only.csv", dtype=str).fillna("")
     ga_df = ga_df[ga_df["state_region"].isin(["Andhra Pradesh", "Karnataka"]) & ga_df["category"].str.contains(WHOLESALE_CAT_KEEP_RE) & ~(ga_df["title"] + " " + ga_df["category"]).str.contains(BREW_EXCLUDE_RE)].copy()
+    gc_df = pd.read_csv(LAUNCH_DIR / "ONSFC_Div1_GroupC_Mills_Snacks_Bakeries_Mobile_Only.csv", dtype=str).fillna("")
+    gc_df = gc_df[~(gc_df["title"] + " " + gc_df["category"]).str.contains(BREW_EXCLUDE_RE)].copy()
+    # Prioritize groundnut kernels, peanut chikki/butter, oil mills, solvent & dal mills first
+    gc_df["_gn_prio"] = (gc_df["title"] + " " + gc_df["category"]).str.contains(
+        r"groundnut|peanut|chikki|oil\s*mill|expeller|solvent|dal\s*mill|poha|murmura", case=False, regex=True
+    ).astype(int)
+    gc_df = gc_df.sort_values(by=["_gn_prio"], ascending=False).drop(columns=["_gn_prio"]).copy()
+    gd_df = pd.read_csv(LAUNCH_DIR / "ONSFC_Div1_GroupD_Feed_Hatchery_Biomass_Mobile_Only.csv", dtype=str).fillna("")
+    gd_df = gd_df[~(gd_df["title"] + " " + gd_df["category"]).str.contains(BREW_EXCLUDE_RE)].copy()
 
     t19_df = pd.read_csv(LAUNCH_DIR / "ONSFC_MultiSector_Pure_Buyers_India_US_Canada.csv", dtype=str).fillna("")
     t19_ind = t19_df[t19_df["mobile_10_digit"].str.len() == 10].copy()
     t1015_df = pd.read_csv(LAUNCH_DIR / "ONSFC_Tracks10_15_Pure_Buyers_Mobile_Only.csv", dtype=str).fillna("")
 
     rh_df = pd.read_csv(LAUNCH_DIR / "ONSFC_Rice_Husk_Destination_Buyers_Mobile_Only.csv", dtype=str).fillna("")
-    rh_df = rh_df[rh_df["husk_buyer_tier"].isin(RICE_INDUSTRIAL_TIERS) & ~(rh_df["title"] + " " + rh_df["category"]).str.contains(BREW_EXCLUDE_RE)].copy()
-    rh_clean = rh_df[
-        rh_df["husk_buyer_tier"].str.startswith("Tier 5:")
-        | (rh_df["title"] + " " + rh_df["category"]).str.contains(PAPER_BOILER_INCLUDE_RE)
-    ].copy()
+    # Unlock ALL 7 Rice Husk destination tiers (Briquettes, Co-Gen, Solvent/Rice Bran Oil, Paper, Brick/AAC, Dyeing, Distillery/Dairy)
+    rh_clean = rh_df[rh_df["husk_buyer_tier"].str.startswith("Tier ") & ~(rh_df["title"] + " " + rh_df["category"]).str.contains(BREW_EXCLUDE_RE)].copy()
     gh_df = pd.read_csv(LAUNCH_DIR / "ONSFC_Groundnut_Haulms_Buyers_Mobile_Only.csv", dtype=str).fillna("")
+    gh_df = gh_df[~(gh_df["title"] + " " + gh_df["category"]).str.contains(BREW_EXCLUDE_RE)].copy()
     byp_df = pd.read_csv(LAUNCH_DIR / "ONSFC_Byproducts_RHA_DOC_Mobile_Only.csv", dtype=str).fillna("")
     byp_df = byp_df[~(byp_df["title"] + " " + byp_df["category"]).str.contains(BREW_EXCLUDE_RE)].copy()
     b2b_df = pd.read_csv(LAUNCH_DIR / "ONSFC_B2B_FactoryConsumables_CFS_Solar_Mobile_Only.csv", dtype=str).fillna("")
     b2b_df = b2b_df[~(b2b_df["title"] + " " + b2b_df["category"]).str.contains(BREW_EXCLUDE_RE)].copy()
 
-    q_d1_gb = take_targets(live_checker, df_rows_to_wa(gb_df, "whatsapp_message_bilingual", "onsfc_buyer_group", "Div1_Hostels_Hotels"), 15, used, "Div1_Hostels_Hotels")
-    q_d1_ga = take_targets(live_checker, df_rows_to_wa(ga_df, "whatsapp_message_bilingual", "onsfc_buyer_group", "Div1_Wholesalers"), 15, used, "Div1_Wholesalers")
+    q_d1_gb = take_targets(live_checker, df_rows_to_wa(gb_df, "whatsapp_message_bilingual", "onsfc_buyer_group", "Div1_Hostels_Hotels"), 8, used, "Div1_Hostels_Hotels")
+    q_d1_ga = take_targets(live_checker, df_rows_to_wa(ga_df, "whatsapp_message_bilingual", "onsfc_buyer_group", "Div1_Wholesalers"), 8, used, "Div1_Wholesalers")
+    q_d1_gc = take_targets(live_checker, df_rows_to_wa(gc_df, "whatsapp_message_bilingual", "onsfc_buyer_group", "Div1_Groundnut_Oil_Mills_Snacks"), 8, used, "Div1_Groundnut_Oil_Mills_Snacks")
+    q_d1_gd = take_targets(live_checker, df_rows_to_wa(gd_df, "whatsapp_message_bilingual", "onsfc_buyer_group", "Div1_Feed_Poultry_Biomass"), 6, used, "Div1_Feed_Poultry_Biomass")
     q_d2_t19 = take_targets(live_checker, df_rows_to_wa(t19_ind, "whatsapp_pitch_bilingual", "buyer_track", "Div2_Tracks1_9_EXIM_Buyers"), 15, used, "Div2_Tracks1_9_EXIM_Buyers")
     q_d2_t10 = take_targets(live_checker, df_rows_to_wa(t1015_df, "whatsapp_pitch_bilingual", "trade_track", "Div2_Tracks10_15_EXIM_Buyers"), 10, used, "Div2_Tracks10_15_EXIM_Buyers")
-    q_d3_rh = take_targets(live_checker, df_rows_to_wa(rh_clean, "whatsapp_pitch_bilingual", "husk_buyer_tier", "Div3_RiceHusk_Brick_Paper"), 15, used, "Div3_RiceHusk_Brick_Paper")
+    q_d3_rh = take_targets(live_checker, df_rows_to_wa(rh_clean, "whatsapp_pitch_bilingual", "husk_buyer_tier", "Div3_RiceHusk_Brick_Paper_Solvent"), 15, used, "Div3_RiceHusk_Brick_Paper_Solvent")
     q_d3_gh = take_targets(live_checker, df_rows_to_wa(gh_df, "whatsapp_pitch_bilingual", "groundnut_haulm_tier", "Div3_Groundnut_Haulms_Dairy"), 10, used, "Div3_Groundnut_Haulms_Dairy")
     q_d3_byp = take_targets(live_checker, df_rows_to_wa(byp_df, "whatsapp_pitch_bilingual", "byproduct_track", "Div3_Byproducts_DOC_RHA"), 5, used, "Div3_Byproducts_DOC_RHA")
     q_d3_b2b = take_targets(live_checker, df_rows_to_wa(b2b_df, "whatsapp_pitch_bilingual", "b2b_cfs_solar_segment", "Div3_Packaging_CFS_Solar"), 5, used, "Div3_Packaging_CFS_Solar")
 
-    all_q = q_d1_gb + q_d1_ga + q_d2_t19 + q_d2_t10 + q_d3_rh + q_d3_gh + q_d3_byp + q_d3_b2b
+    all_q = q_d1_gb + q_d1_ga + q_d1_gc + q_d1_gd + q_d2_t19 + q_d2_t10 + q_d3_rh + q_d3_gh + q_d3_byp + q_d3_b2b
     q_cols = [
         "day2_segment", "tier_or_group", "state_region", "preferred_language",
         "title", "category", "mobile_10_digit", "whatsapp_e164",
@@ -288,8 +297,10 @@ def build_all_division_whatsapp_and_callsheet() -> Dict[str, object]:
             })
             added += 1
 
-    add_call_rows("P1_DIV1_RAYALASEEMA", "Division 1 (Core Agro)", ga_df[ga_df["address"].str.contains(near_re)], "onsfc_buyer_group", "whatsapp_e164", "suggested_hero_commodities", "whatsapp_message_bilingual", 12)
-    add_call_rows("P1_DIV1_RAYALASEEMA", "Division 1 (Hostels/Hotels)", gb_df[gb_df["address"].str.contains(near_re)], "onsfc_buyer_group", "whatsapp_e164", "suggested_hero_commodities", "whatsapp_message_bilingual", 8)
+    add_call_rows("P1_DIV1_RAYALASEEMA", "Division 1 (Core Agro)", ga_df[ga_df["address"].str.contains(near_re)], "onsfc_buyer_group", "whatsapp_e164", "suggested_hero_commodities", "whatsapp_message_bilingual", 8)
+    add_call_rows("P1_DIV1_GROUNDNUT_MILLS", "Division 1 (Groundnut Oil / Dal / Snacks)", gc_df, "onsfc_buyer_group", "whatsapp_e164", "suggested_hero_commodities", "whatsapp_message_bilingual", 6)
+    add_call_rows("P1_DIV1_FEED_BIOMASS", "Division 1 (Cattle Feed / Poultry / Biomass)", gd_df, "onsfc_buyer_group", "whatsapp_e164", "suggested_hero_commodities", "whatsapp_message_bilingual", 4)
+    add_call_rows("P1_DIV1_RAYALASEEMA", "Division 1 (Hostels/Hotels)", gb_df[gb_df["address"].str.contains(near_re)], "onsfc_buyer_group", "whatsapp_e164", "suggested_hero_commodities", "whatsapp_message_bilingual", 6)
     add_call_rows("P2_DIV2_EU_GCC_INTL", "Division 2 (EU FTA / GCC Importers)", eu_ph, "eu_gcc_sector", "phone", "eu_gcc_sector", "cold_call_opener_local", 8)
     add_call_rows("P2_DIV2_US_CA_EXIM", "Division 2 (IN/US/CA EXIM Buyers)", t19_ind, "buyer_track", "whatsapp_e164", "buyer_track", "cold_call_opener_local", 7)
     add_call_rows("P3_DIV3_BYPRODUCTS", "Division 3 (Brick/Paper/Haulms/DOC/CFS)", pd.concat([rh_clean.head(30), gh_df.head(20), byp_df.head(15)], ignore_index=True).fillna(""), "category", "whatsapp_e164", "category", "cold_call_opener_local", 15)
@@ -304,7 +315,7 @@ def build_all_division_whatsapp_and_callsheet() -> Dict[str, object]:
         "whatsapp_queue_csv": str(QUEUE_WA_CSV),
         "whatsapp_queue_total": len(all_q),
         "whatsapp_by_division": {
-            "Division1_Total": len(q_d1_gb) + len(q_d1_ga),
+            "Division1_Total": len(q_d1_gb) + len(q_d1_ga) + len(q_d1_gc) + len(q_d1_gd),
             "Division2_Total": len(q_d2_t19) + len(q_d2_t10),
             "Division3_Total": len(q_d3_rh) + len(q_d3_gh) + len(q_d3_byp) + len(q_d3_b2b),
         },

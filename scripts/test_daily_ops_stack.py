@@ -158,6 +158,17 @@ class DailyOpsStackTests(unittest.TestCase):
             conn.close()
             self.assertEqual(active, {"sent@example.com", "approved@example.com"})
 
+    def test_niche_harvester_queries_and_husk_tiers(self) -> None:
+        import harvest_groundnut_ricehusk_niches as hgr
+        import build_rice_husk_arbitrage_pack as brh
+        qs = hgr.build_queries()
+        self.assertGreaterEqual(len(qs), 300)
+        self.assertEqual(hgr.normalize_mobile_10("+91 98480 12345"), "9848012345")
+        self.assertEqual(hgr.normalize_mobile_10("040-23456789"), "")
+        self.assertIn("Tier 4:", brh.classify_husk_buyer_tier("Sri Sai Egg Tray Moulded Pulp", "Packaging"))
+        self.assertIn("Tier 2:", brh.classify_husk_buyer_tier("Green Bio Biomass Briquette", "Fuel"))
+        self.assertIn("Tier 7:", brh.classify_husk_buyer_tier("Venkateswara Poha Murmura Mill", "Food"))
+
 
 if __name__ == "__main__":
     unittest.main()

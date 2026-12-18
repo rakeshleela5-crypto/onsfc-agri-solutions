@@ -145,11 +145,11 @@ def classify_husk_buyer_tier(title: str, category: str) -> str:
         return ""
     if re.search(r"biomass\s*power|power\s*plant|co-?gen|thermal\s*power|steam\s*boiler|boiler\s*fuel", blob):
         return "Tier 1: Biomass Power & Co-Gen Plants"
-    if re.search(r"briquette|pellet|biomass\s*fuel|bio-?coal|white\s*coal|husk\s*supplier|rice\s*husk", blob):
+    if re.search(r"briquette|pellet|biomass\s*fuel|bio-?coal|white\s*coal|husk\s*supplier|rice\s*husk|activated\s*carbon|charcoal\s*(?:kiln|manuf|plant)", blob):
         return "Tier 2: Rice Husk Briquette & Biomass Pellet Plants"
     if re.search(r"solvent\s*extract|rice\s*bran\s*oil|bran\s*oil", blob):
         return "Tier 3: Solvent Extraction & Rice Bran Oil Refineries"
-    if re.search(r"paper\s*mill|kraft\s*paper|duplex\s*board|cardboard\s*mill|pulp\s*mill", blob):
+    if re.search(r"paper\s*mill|kraft\s*paper|duplex\s*board|cardboard\s*mill|pulp\s*mill|egg\s*tray|moulded\s*pulp|molded\s*fiber", blob):
         return "Tier 4: Kraft Paper & Duplex Board Mills"
     if re.search(r"brick\s*kiln|chamber\s*brick|clay\s*brick|fly\s*ash\s*brick|aac\s*block|brick\s*manufacturer|brick\s*works|bricks?\s*(?:ind|factory)", blob) or (
         "brick" in cat_l and "dealer" not in cat_l and "showroom" not in blob
@@ -157,7 +157,7 @@ def classify_husk_buyer_tier(title: str, category: str) -> str:
         return "Tier 5: Brick Kilns, Fly Ash Bricks & AAC Block Plants"
     if re.search(r"dyeing|bleaching|textile\s*processing|sizing\s*mill|fabric\s*processing|laundry\s*boiler", blob):
         return "Tier 6: Textile Dyeing, Bleaching & Sizing Boilers"
-    if re.search(r"distiller|ethanol|brewery|poultry\s*hatcher|poultry\s*farm|broiler|layer\s*farm|dairy\s*plant", blob):
+    if re.search(r"distiller|ethanol|brewery|poultry\s*hatcher|poultry\s*farm|broiler|layer\s*farm|dairy\s*plant|poha|murmura|puffed\s*rice|parboiled|cashew\s*process", blob):
         return "Tier 7: Distilleries, Dairy Boilers & Poultry Farms"
     return ""
 
