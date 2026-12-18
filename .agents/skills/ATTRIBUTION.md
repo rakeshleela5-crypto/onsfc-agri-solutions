@@ -26,3 +26,8 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## YouTube Agent Skills (`yt-*`)
+
+The 11 YouTube workflow skills (`yt-audit`, `yt-chapters`, `yt-comment`, `yt-edit`, `yt-package`, `yt-plan`, `yt-retention`, `yt-script`, `yt-seo`, `yt-shorts`, `yt-viral`) and their 6 Python helpers
+are installed from `https://github.com/Jakeschincariol/youtube-agent-skill` (MIT License).

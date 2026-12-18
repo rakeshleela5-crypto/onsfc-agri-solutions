@@ -114,6 +114,26 @@ class DailyOpsStackTests(unittest.TestCase):
         )
         self.assertIn("xfade=transition=", " ".join(ms_cmd))
         self.assertIn("aac", ms_cmd)
+        self.assertEqual(rop.select_scene_indices(6, 5), [0, 1, 2, 3, 5])
+        self.assertEqual(rop.select_scene_indices(6, 6), [0, 1, 2, 3, 4, 5])
+        with tempfile.TemporaryDirectory() as vtmp:
+            vp = Path(vtmp) / "v0.mp3"
+            vp.write_bytes(b"ID3")
+            v_cmd = rop.build_multiscene_ffmpeg_command(
+                [Path(f"s{i}.png") for i in range(5)],
+                Path("voiced.mp4"),
+                width=1920,
+                height=1080,
+                scene_dur=9.6,
+                fade_dur=0.75,
+                voice_tracks=[(vp, 0.0)],
+            )
+            fc = " ".join(v_cmd)
+            self.assertIn("adelay=0|0", fc)
+            self.assertIn("loudnorm=I=-14", fc)
+            srt = rop.build_srt_from_scenes(rop.VIDEO_SPECS["div1_staples"]["scenes"], [0, 1, 2, 3, 5], 9.6, 0.75)
+            self.assertIn("00:00:00,000 --> ", srt)
+            self.assertIn("9390553301", srt)
 
     def test_meta_google_ads_quick_board_web_feed_and_outbox_link(self) -> None:
         import datetime as dt

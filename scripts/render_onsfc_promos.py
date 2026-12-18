@@ -18,6 +18,7 @@ import html
 import json
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -58,36 +59,42 @@ VIDEO_SPECS: Dict[str, Dict[str, Any]] = {
                 "title": "Paying 12-18% Too Much to Mandi & Commission Middlemen?",
                 "body": "Wholesale kiranas, college hostels, dal mills & hotels across AP, Karnataka, Telangana & Tamil Nadu lose margin to multi-layer brokerage and moisture shrinkage.",
                 "cards": [("12-18%", "Hidden Broker Layers"), ("<8.5%", "Guaranteed Moisture"), ("0%", "Middleman Commission")],
+                "voice_script": "Paying twelve to eighteen percent extra to mandi middlemen? Hostels and kiranas in four states switch to Gooty direct.",
             },
             {
                 "kicker": "02 / ORIGIN FARM HUB",
                 "title": "Procured Straight from 5,000+ Gooty & Bagepalli Dryland Farmers",
                 "body": "Our NH-44 Gooty Corridor first-mile hub aggregates graded harvests directly from contracted village clusters with digital calibration.",
                 "cards": [("24", "Gooty Villages"), ("NH-44", "First-Mile Hub"), ("5,000+", "Contract Farmers")],
+                "voice_script": "Our Gooty NH-44 hub aggregates Sortex-cleaned dry harvests straight from five thousand contracted dryland farmers.",
             },
             {
                 "kicker": "03 / CORE DRY STAPLES",
                 "title": "Aged Sona Masoori Rice, Unpolished Toor Dal & Bold Groundnuts",
                 "body": "100% non-perishable dry commodities — pneumatic de-stoned, Sortex cleaned, and packed in uniform 25kg & 50kg machine-stitched bags.",
                 "cards": [("12-Mo Aged", "Sona Masoori"), ("Sortex Clean", "Toor & Chana Dal"), ("Bold Kernels", "Groundnut & Maize")],
+                "voice_script": "Get twelve-month aged Sona Masoori rice, unpolished Toor Dal, and bold groundnuts under eight point five percent moisture.",
             },
             {
                 "kicker": "04 / TRIAL TO FULL LORRY",
                 "title": "Start With a 25kg Kitchen Trial Bag Before Booking 10-25 MT Loads",
                 "body": "Zero-risk quality check for hostels, caterers, supermarkets & oil/dal processors. Full GST invoicing and transparent EXW / delivered billing.",
                 "cards": [("25 kg", "Trial Sample Bag"), ("10-25 MT", "Bulk Lorry Loads"), ("100% GST", "Compliant Billing")],
+                "voice_script": "Start zero-risk with one twenty-five kilo trial bag before booking ten to twenty-five metric ton lorry loads.",
             },
             {
                 "kicker": "05 / FOUR-STATE REACH",
                 "title": "Trusted Supply Architecture Across 231,285 Verified Domestic Buyers",
                 "body": "Dedicated overnight dispatch covering Anantapur, Kurnool, Bengaluru, Hyderabad & Chennai institutional and wholesale belts.",
                 "cards": [("134,812", "Kirana & Wholesalers"), ("43,756", "Hostels & Hotels"), ("40,662", "Mills & Food Units")],
+                "voice_script": "Over two point three lakh verified buyers trust our overnight GST-billed dispatch across Andhra, Karnataka, Telangana, and Tamil Nadu.",
             },
             {
                 "kicker": "06 / BOOK TODAY'S RATE CARD",
                 "title": "Lock Your 25kg Trial or Spot EXW Gooty Lorry Quote Now",
                 "body": "Message your required tonnage and delivery pincode on WhatsApp or our live portal for same-day mill & dispatch confirmation.",
                 "cards": ["+91 9390553301", "WhatsApp Direct", "25kg Trial", "Same-Day Quote", "Zero Brokers", "NH-44 Dispatch"],
+                "voice_script": "WhatsApp your pincode and tonnage to 9390553301, or visit onsfc-agri-solutions dot workers dot dev now.",
             },
         ],
     },
@@ -108,36 +115,42 @@ VIDEO_SPECS: Dict[str, Dict[str, Any]] = {
                 "title": "Capture 0% Duty Lanes Across USA, Canada CEPA, EU FTA & GCC",
                 "body": "Global importers & Indian merchant exporters are shifting orders to verified South India makers across tariff-cut export corridors.",
                 "cards": [("CA 18%->0%", "Apparel & Textiles"), ("CA 20%->0%", "Leather & Footwear"), ("US & EU", "Tariff-Free Lanes")],
+                "voice_script": "US, Canada, and EU buyers just cut import tariffs on South India goods. Are your export lots ready?",
             },
             {
                 "kicker": "02 / 9,169 AUDITED MAKERS",
                 "title": "Direct Factory Capacity Across Tamil Nadu, Karnataka, AP & Telangana",
                 "body": "ONSFC bridges audited Tirupur/Bengaluru/Ambur/Guntur manufacturers straight to merchant exporters and overseas buying desks.",
                 "cards": [("9,169", "Verified Makers"), ("16", "EXIM Trade Tracks"), ("10,365", "Tracked Importers")],
+                "voice_script": "ONSFC connects merchant exporters straight to over nine thousand audited factories across Tamil Nadu, Karnataka, Andhra, and Telangana.",
             },
             {
                 "kicker": "03 / 9 CORE EXPORT BASKETS",
                 "title": "Apparel, Leather, Seafood, Auto Parts, Pharma, Granite & Spices",
                 "body": "Export-grade consolidation across Garments, Tanneries, Frozen Marine, Precision Components, Wooden Decor, Curcumin, Rice & Pulses.",
                 "cards": [("Textiles & Leather", "Tirupur · Ambur"), ("Auto & Aerospace", "BLR · Chennai"), ("Spices & Rice", "Guntur · Gooty")],
+                "voice_script": "Source garments, leather footwear, frozen seafood, auto components, granite, spices, and rice from verified origin manufacturers.",
             },
             {
                 "kicker": "04 / PORT & CONTAINER DESK",
                 "title": "FOB / CIF Consolidation via Chennai, Krishnapatnam & Mangaluru",
                 "body": "Export packaging, CFS container stuffing, phytosanitary checks, and factory verification handled cleanly from origin plant to vessel.",
                 "cards": [("Chennai", "SEZ & Container"), ("Krishnapatnam", "AP Bulk Gate"), ("Mangaluru", "Marine & Cargo")],
+                "voice_script": "We coordinate port packaging, container stuffing, and factory checks cleanly through Chennai, Krishnapatnam, and Mangaluru gates.",
             },
             {
                 "kicker": "05 / SPEC-TO-QUOTE IN 24 HRS",
                 "title": "Share Your Buyer Target Price, HS Code & Container Volume",
                 "body": "We match audited South India factory slots within 24 hours with sample dispatch and transparent factory-gate costing.",
                 "cards": [("LCL / FCL", "Container Flexible"), ("Factory Direct", "Sample Approval"), ("100% Tracked", "Export Docs")],
+                "voice_script": "Share your buyer target price, HS code, and container volume to receive direct factory quotes within twenty-four hours.",
             },
             {
                 "kicker": "06 / SUBMIT EXPORT RFQ NOW",
                 "title": "Send Your Active Export Specs to ONSFC Trade Desk Today",
                 "body": "Message on WhatsApp +91 9390553301 or upload requirements on our live EXIM RFQ portal for factory quotations.",
                 "cards": ["+91 9390553301", "EXIM Trade Desk", "FOB / CIF", "9,169 Makers", "Zero Friction", "Fast Sample"],
+                "voice_script": "Submit your active export spec on onsfc-agri-solutions dot workers dot dev or WhatsApp 9390553301 today.",
             },
         ],
     },
@@ -158,36 +171,42 @@ VIDEO_SPECS: Dict[str, Dict[str, Any]] = {
                 "title": "Running Short on Low-Moisture Steam Fuel or Dairy Fodder?",
                 "body": "Brick kilns, AAC autoclaves, solvent plants & feed mills cannot afford wet fuel shutdowns or sudden seasonal price spikes.",
                 "cards": [("Dry Fuel", "Consistent GCV"), ("Year-Round", "Mill Aggregation"), ("On-Time", "FOR Factory Gate")],
+                "voice_script": "Wet rice husk or sudden boiler shutdowns cost lakhs daily. Lock dry, consistent factory-gate supply all year round.",
             },
             {
                 "kicker": "02 / RICE HUSK & BRIQUETTES",
                 "title": "Daily Bulk Dry Rice Husk, 90mm White Coal & RHA Silica",
                 "body": "Contracted directly at high-capacity AP, Telangana & Karnataka rice mills with steady daily tipper and container-body lorry flow.",
                 "cards": [("3,479", "Husk Buyers"), ("90mm", "Biomass Briquettes"), ("RHA Silica", "Industrial Ash")],
+                "voice_script": "We supply bulk dry rice husk, ninety millimeter briquettes, and RHA silica direct from high-capacity Andhra and Karnataka mills.",
             },
             {
                 "kicker": "03 / HAULMS & OILSEED DOC",
                 "title": "Sun-Dried Baled Groundnut Haulms, Cottonseed & Groundnut DOC",
                 "body": "High-protein dry fodder bales and solvent DOC sourced across Rayalaseema & Chitradurga belts for dairies & feed plants.",
                 "cards": [("3,082", "Feed & Dairy Units"), ("Sun-Dried", "Baled Haulms"), ("DOC & Cake", "Feed Mills")],
+                "voice_script": "Commercial dairies and cattle feed units also get sun-dried baled groundnut haulms and pure oilseed DOC daily.",
             },
             {
                 "kicker": "04 / MILL GATE TO PLANT GATE",
                 "title": "Hydraulic-Baled Fodder & Tarpaulin-Protected Lorry Dispatches",
                 "body": "Compact baled loading maximizes payload tonnage per trip and protects moisture integrity straight to your boiler yard.",
                 "cards": [("10-25 MT", "Flexible Tippers"), ("Moisture Safe", "Tarpaulin Covered"), ("GST Ready", "Weighbridge Slip")],
+                "voice_script": "Hydraulic baling and tarpaulin-covered tipper trucks protect moisture all the way to your boiler or dairy yard.",
             },
             {
                 "kicker": "05 / COMPLETE B2B ECOSYSTEM",
                 "title": "Serving 9,187 Verified Industrial & Agro-Processing Plants",
                 "body": "Plus Coconut Shell Charcoal, Export Corrugated Cartons, and Wooden Pallets aggregated cleanly across South India hubs.",
                 "cards": [("Brick & AAC", "Kiln Boilers"), ("Paper & Mills", "Steam Generation"), ("Dairy & Feed", "Compounded Units")],
+                "voice_script": "Over nine thousand brick kilns, AAC plants, paper mills, and feed factories rely on our weighbridge-verified supply.",
             },
             {
                 "kicker": "06 / BOOK WEEKLY TONNAGE NOW",
                 "title": "Lock Your Monthly Rice Husk, Briquette or Haulms Supply",
                 "body": "WhatsApp your unloading location and daily MT requirement to +91 9390553301 for today's delivered FOR plant quote.",
                 "cards": ["+91 9390553301", "FOR Plant Quote", "Daily Dispatches", "Weighbridge Proof", "Zero Delays", "Annual Supply"],
+                "voice_script": "WhatsApp your plant location and weekly tonnage to 9390553301 or request quotes at onsfc-agri-solutions dot workers dot dev.",
             },
         ],
     },
@@ -395,6 +414,91 @@ def build_ffmpeg_command(out_mp4: Path, fps: int = 24) -> List[str]:
     ]
 
 
+def select_scene_indices(total_available: int, n_scenes: int) -> List[int]:
+    """Always preserve Scene 0 (hook) and final scene (CTA), selecting n_scenes cleanly."""
+    if n_scenes <= 0 or total_available <= 0:
+        return []
+    if n_scenes >= total_available:
+        return list(range(total_available))
+    if n_scenes == 1:
+        return [0]
+    return list(range(n_scenes - 1)) + [total_available - 1]
+
+
+def find_edge_tts() -> Optional[str]:
+    """Locate zero-cost edge-tts CLI on PATH or active Python Scripts directory."""
+    found = shutil.which("edge-tts")
+    if found:
+        return found
+    py_dir = Path(sys.executable).resolve().parent
+    for cand in (py_dir / "Scripts" / "edge-tts.exe", py_dir / "edge-tts.exe", py_dir / "edge-tts"):
+        if cand.exists():
+            return str(cand)
+    return None
+
+
+def _format_srt_ts(sec: float) -> str:
+    ms_total = max(0, int(round(sec * 1000)))
+    hrs, rem = divmod(ms_total, 3600000)
+    mins, rem = divmod(rem, 60000)
+    secs, ms = divmod(rem, 1000)
+    return f"{hrs:02d}:{mins:02d}:{secs:02d},{ms:03d}"
+
+
+def build_srt_from_scenes(
+    scenes: List[Dict[str, Any]],
+    scene_indices: List[int],
+    scene_dur: float,
+    fade_dur: float,
+) -> str:
+    """Build synchronized .srt captions aligned to each visual scene beat."""
+    blocks: List[str] = []
+    step = max(1.0, scene_dur - fade_dur)
+    total_dur = max(step, len(scene_indices) * scene_dur - max(0, len(scene_indices) - 1) * fade_dur)
+    for pos, s_idx in enumerate(scene_indices):
+        sc = scenes[s_idx]
+        line = (sc.get("voice_script") or sc.get("title") or "").strip()
+        start = pos * step
+        end = min(total_dur, (pos + 1) * step if pos < len(scene_indices) - 1 else total_dur)
+        blocks.append(f"{pos + 1}\n{_format_srt_ts(start)} --> {_format_srt_ts(end)}\n{line}\n")
+    return "\n".join(blocks)
+
+
+def synthesize_scene_voices(
+    scenes: List[Dict[str, Any]],
+    scene_indices: List[int],
+    tmp_dir: Path,
+    scene_dur: float,
+    fade_dur: float,
+    voice: str = "en-IN-PrabhatNeural",
+    rate: str = "+6%",
+) -> List[Tuple[Path, float]]:
+    """Synthesize per-scene zero-cost Edge-TTS MP3s synced to visual beat start times."""
+    tts_bin = find_edge_tts()
+    if not tts_bin:
+        return []
+    step = scene_dur - fade_dur
+    tracks: List[Tuple[Path, float]] = []
+    for pos, s_idx in enumerate(scene_indices):
+        sc = scenes[s_idx]
+        spoken = (sc.get("voice_script") or sc.get("title") or "").strip()
+        if not spoken:
+            continue
+        out_mp3 = tmp_dir / f"voice_{pos + 1}.mp3"
+        try:
+            proc = subprocess.run(
+                [tts_bin, "--voice", voice, "--rate", rate, "--text", spoken, "--write-media", str(out_mp3)],
+                capture_output=True,
+                text=True,
+                timeout=30,
+            )
+            if proc.returncode == 0 and out_mp3.exists() and out_mp3.stat().st_size > 0:
+                tracks.append((out_mp3, round(pos * step, 3)))
+        except Exception:
+            continue
+    return tracks
+
+
 def build_multiscene_ffmpeg_command(
     scene_pngs: List[Path],
     out_mp4: Path,
@@ -403,8 +507,9 @@ def build_multiscene_ffmpeg_command(
     scene_dur: float,
     fade_dur: float,
     fps: int = 24,
+    voice_tracks: Optional[List[Tuple[Path, float]]] = None,
 ) -> List[str]:
-    """Stitch N scene PNGs with smooth xfade transitions, moving progress bar, and stereo AAC audio."""
+    """Stitch N scene PNGs with smooth xfade transitions, moving progress bar, and optional Edge-TTS narration (-14 LUFS AAC)."""
     ffmpeg_bin = find_ffmpeg()
     n = len(scene_pngs)
     total_sec = round(n * scene_dur - (n - 1) * fade_dur, 3)
@@ -412,8 +517,12 @@ def build_multiscene_ffmpeg_command(
     cmd: List[str] = [ffmpeg_bin, "-y"]
     for png in scene_pngs:
         cmd.extend(["-loop", "1", "-t", f"{scene_dur:.3f}", "-i", str(png)])
-    # Silent stereo audio stream so Meta Ads / Reels / YouTube never reject audio-less MP4
+    # Stereo base track guarantees exact length and valid AAC stream even during gaps/silence
     cmd.extend(["-f", "lavfi", "-t", f"{total_sec:.3f}", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"])
+
+    active_voices = [(Path(p), float(ts)) for p, ts in (voice_tracks or []) if Path(p).exists()]
+    for mp3_path, _ in active_voices:
+        cmd.extend(["-i", str(mp3_path)])
 
     transitions = ["smoothleft", "wipeup", "slideleft", "fadeblack", "smoothright"]
     filters: List[str] = [f"[{i}:v]fps={fps},format=yuv420p[v{i}]" for i in range(n)]
@@ -433,10 +542,30 @@ def build_multiscene_ffmpeg_command(
         f"[{prev}]drawbox=x=0:y={bar_y}:w='max(1,iw*t/{total_sec:.3f})':h={bar_h}:color=0x22c55e@0.95:t=fill[vout]"
     )
 
+    audio_map = f"{n}:a"
+    if active_voices:
+        filters.append(f"[{n}:a]aformat=sample_fmts=fltp:channel_layouts=stereo[vabase]")
+        mix_labels = ["[vabase]"]
+        step = max(1.0, scene_dur - fade_dur)
+        for j, (_, start_sec) in enumerate(active_voices):
+            in_idx = n + 1 + j
+            beat_cap = round((step - 0.15) if j < len(active_voices) - 1 else max(3.0, total_sec - start_sec - 0.1), 3)
+            delay_ms = max(0, int(round(start_sec * 1000)))
+            filters.append(
+                f"[{in_idx}:a]aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo,"
+                f"atrim=0:{beat_cap:.3f},asetpts=PTS-STARTPTS,adelay={delay_ms}|{delay_ms}[va{j}]"
+            )
+            mix_labels.append(f"[va{j}]")
+        filters.append(
+            f"{''.join(mix_labels)}amix=inputs={len(mix_labels)}:duration=first:normalize=0,"
+            f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[aout]"
+        )
+        audio_map = "[aout]"
+
     cmd.extend([
         "-filter_complex", ";".join(filters),
         "-map", "[vout]",
-        "-map", f"{n}:a",
+        "-map", audio_map,
         "-c:v", "libx264",
         "-preset", "fast",
         "-crf", "20",
@@ -457,8 +586,11 @@ def render_multiscene_cut(
     vid_dir: Path,
     src_dir: Path,
     fps: int = 24,
+    voice: str = "en-IN-PrabhatNeural",
+    rate: str = "+6%",
+    use_voice: bool = True,
 ) -> Dict[str, Any]:
-    """Snapshot HyperFrames scenes in Chromium and assemble fast multi-scene MP4 via FFmpeg."""
+    """Snapshot HyperFrames scenes in Chromium and assemble fast voiced multi-scene MP4 + SRT via FFmpeg."""
     from playwright.sync_api import sync_playwright
 
     prof = CUT_PROFILES[cut]
@@ -468,10 +600,16 @@ def render_multiscene_cut(
     total_sec = prof["total_sec"]
     w, h = ASPECTS[aspect]
 
+    scenes = VIDEO_SPECS[track_id]["scenes"]
+    scene_indices = select_scene_indices(len(scenes), n_scenes)
+
     vid_dir.mkdir(parents=True, exist_ok=True)
     comp_dir = src_dir / f"{track_id}_{aspect}_{cut}"
     comp_dir.mkdir(parents=True, exist_ok=True)
-    out_mp4 = vid_dir / f"onsfc_{track_id}_{aspect}_{cut}_{int(total_sec)}s.mp4"
+    stem = f"onsfc_{track_id}_{aspect}_{cut}_{int(total_sec)}s"
+    out_mp4 = vid_dir / f"{stem}.mp4"
+    out_srt = vid_dir / f"{stem}.srt"
+    out_srt.write_text(build_srt_from_scenes(scenes, scene_indices, scene_dur, fade_dur), encoding="utf-8")
 
     with tempfile.TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
@@ -480,22 +618,30 @@ def render_multiscene_cut(
             browser = p.chromium.launch(headless=True)
             try:
                 page = browser.new_page(viewport={"width": w, "height": h}, device_scale_factor=1)
-                for s_idx in range(n_scenes):
-                    html_file = comp_dir / f"scene_{s_idx + 1}.html"
+                for pos, s_idx in enumerate(scene_indices):
+                    html_file = comp_dir / f"scene_{pos + 1}.html"
                     html_file.write_text(
                         build_hyperframes_html(track_id, aspect, duration_sec=total_sec, scene_index=s_idx),
                         encoding="utf-8",
                     )
                     page.goto(html_file.resolve().as_uri(), wait_until="load")
                     page.evaluate("(sec) => window.__timelines['main'].seek(sec)", total_sec)
-                    png_path = tmp_dir / f"scene_{s_idx + 1}.png"
+                    png_path = tmp_dir / f"scene_{pos + 1}.png"
                     page.screenshot(path=str(png_path), type="png")
                     scene_pngs.append(png_path)
             finally:
                 browser.close()
 
-        cmd = build_multiscene_ffmpeg_command(scene_pngs, out_mp4, w, h, scene_dur, fade_dur, fps=fps)
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+        voice_tracks: List[Tuple[Path, float]] = []
+        if use_voice:
+            voice_tracks = synthesize_scene_voices(
+                scenes, scene_indices, tmp_dir, scene_dur, fade_dur, voice=voice, rate=rate
+            )
+
+        cmd = build_multiscene_ffmpeg_command(
+            scene_pngs, out_mp4, w, h, scene_dur, fade_dur, fps=fps, voice_tracks=voice_tracks
+        )
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
         if proc.returncode != 0:
             raise RuntimeError(f"FFmpeg failed ({proc.returncode}): {proc.stderr[-500:]}")
 
@@ -505,8 +651,11 @@ def render_multiscene_cut(
         "cut": cut,
         "duration_sec": total_sec,
         "resolution": f"{w}x{h}",
-        "scenes": n_scenes,
+        "scenes": len(scene_indices),
+        "voiced_beats": len(voice_tracks),
+        "voice": voice if voice_tracks else "silent",
         "mp4_path": str(out_mp4),
+        "srt_path": str(out_srt),
         "size_bytes": out_mp4.stat().st_size,
     }
 
@@ -543,6 +692,9 @@ def main() -> int:
     parser.add_argument("--cut", choices=["short", "long", "both"], default="both", help="short=45s (<60s), long=68s (>60s)")
     parser.add_argument("--with-posters", action="store_true", help="Also render 1080x1080 Meta/LinkedIn ad PNG cards")
     parser.add_argument("--fps", type=int, default=24)
+    parser.add_argument("--voice", default="en-IN-PrabhatNeural", help="Free Edge-TTS voice name (e.g. en-IN-PrabhatNeural, en-IN-NeerjaNeural)")
+    parser.add_argument("--rate", default="+6%", help="Edge-TTS speech rate adjustment (default +6%%)")
+    parser.add_argument("--no-voice", action="store_true", help="Render silent stereo AAC instead of Edge-TTS narration")
     parser.add_argument("--html-only", action="store_true", help="Only generate HyperFrames HTML compositions")
     args = parser.parse_args()
 
@@ -575,7 +727,19 @@ def main() -> int:
                     )
                     rendered_videos.append({"track_id": tid, "aspect": asp, "cut": cut, "html": str(h_path)})
                 else:
-                    rendered_videos.append(render_multiscene_cut(tid, asp, cut, vid_dir, src_dir, fps=args.fps))
+                    rendered_videos.append(
+                        render_multiscene_cut(
+                            tid,
+                            asp,
+                            cut,
+                            vid_dir,
+                            src_dir,
+                            fps=args.fps,
+                            voice=args.voice,
+                            rate=args.rate,
+                            use_voice=not args.no_voice,
+                        )
+                    )
 
     print(json.dumps({"date_ist": today_str, "videos": rendered_videos, "posters": rendered_posters}, indent=2))
     return 0
