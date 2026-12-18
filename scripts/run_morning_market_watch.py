@@ -146,7 +146,6 @@ def main() -> int:
     services = [
         probe_http("Paperclip", "http://127.0.0.1:3100/api/health"),
         probe_http("TwentyCRM", "http://127.0.0.1:3001/healthz"),
-        probe_http("Huginn", "http://127.0.0.1:3005/users/sign_in"),
         probe_http("EvolutionAPI", "http://127.0.0.1:8080/"),
         probe_http("SellbirdDashboard", "http://127.0.0.1:5555/"),
     ]

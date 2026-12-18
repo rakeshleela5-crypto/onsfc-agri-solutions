@@ -52,3 +52,4 @@ data/onsfc_database.db
 data/_*
 data/*.resume.json
 data/logs/
+data/social/

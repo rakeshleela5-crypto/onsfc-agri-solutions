@@ -9,5 +9,6 @@ Add-Content -Path $LogFile -Value "[$(Get-Date -Format 's')] Starting ONSFC 8:30
 Set-Location $RepoRoot
 python scripts\run_morning_market_watch.py *>> $LogFile
 $rc = $LASTEXITCODE
-Add-Content -Path $LogFile -Value "[$(Get-Date -Format 's')] Completed ONSFC 8:30 AM Market Watch (Exit=$rc)"
+python scripts\run_social_publisher.py *>> $LogFile
+Add-Content -Path $LogFile -Value "[$(Get-Date -Format 's')] Completed ONSFC 8:30 AM Market Watch & Social Pack (Exit=$rc)"
 exit $rc

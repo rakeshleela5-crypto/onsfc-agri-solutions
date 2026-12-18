@@ -22,7 +22,6 @@ if ($LASTEXITCODE -ne 0) {
             if ($LASTEXITCODE -eq 0) {
                 docker compose -f "C:\Users\rakes\antigravity-tools\agency-stack\evolution-api\docker-compose.onsfc.yml" up -d | Out-Null
                 docker compose -f "C:\Users\rakes\antigravity-tools\agency-stack\twenty\packages\twenty-docker\docker-compose.onsfc.yml" up -d | Out-Null
-                docker compose -f "C:\Users\rakes\antigravity-tools\agency-stack\huginn\docker\single-process\docker-compose.onsfc.yml" up -d | Out-Null
                 Start-Sleep -Seconds 5
                 break
             }

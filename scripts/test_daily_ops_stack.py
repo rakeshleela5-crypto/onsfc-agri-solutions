@@ -16,6 +16,8 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 import run_daily_outreach as rdo  # noqa: E402
 import run_morning_market_watch as rmw  # noqa: E402
+import run_social_publisher as rsp  # noqa: E402
+import render_onsfc_promos as rop  # noqa: E402
 import sync_twenty_crm as stc  # noqa: E402
 
 
@@ -60,6 +62,48 @@ class DailyOpsStackTests(unittest.TestCase):
         res = rmw.probe_http("UnusedPort", "http://127.0.0.1:59999/healthz", timeout=1)
         self.assertFalse(res["ok"])
         self.assertIn("error", res)
+
+    def test_social_publisher_6_platform_payload_and_kit_export(self) -> None:
+        import datetime as dt
+        tr = rsp.pick_track_for_date(dt.date(2026, 12, 18), "div2_exim")
+        pack = rsp.build_fallback_pack(tr, "2026-12-18")
+        self.assertLessEqual(len(pack["platforms"]["threads"]["text"]), 490)
+        self.assertLessEqual(len(pack["platforms"]["x"]["text"]), 280)
+        self.assertLessEqual(len(pack["platforms"]["youtube_shorts"]["title"]), 100)
+
+        integrations = [
+            {"id": "int_li", "identifier": "linkedin-page", "disabled": False},
+            {"id": "int_ig", "identifier": "instagram-standalone", "disabled": False},
+            {"id": "int_th", "identifier": "threads", "disabled": False},
+            {"id": "int_rd", "identifier": "reddit", "disabled": False},
+            {"id": "int_x", "identifier": "x", "disabled": False},
+            {"id": "int_dis", "identifier": "x", "disabled": True},
+        ]
+        payload = rsp.build_postiz_payload(pack, integrations, mode="draft", include_x=True)
+        self.assertEqual(payload["type"], "draft")
+        self.assertEqual(len(payload["posts"]), 5)
+        types = [p["settings"]["__type"] for p in payload["posts"]]
+        self.assertEqual(types, ["linkedin-page", "instagram-standalone", "threads", "reddit", "x"])
+        reddit_post = [p for p in payload["posts"] if p["settings"]["__type"] == "reddit"][0]
+        self.assertEqual(reddit_post["settings"]["subreddit"][0]["value"]["type"], "self")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = rsp.save_social_kit(pack, "2026-12-18", base_dir=Path(tmp))
+            self.assertTrue((out_dir / "div2_exim.json").exists())
+            self.assertTrue((out_dir / "div2_exim.md").exists())
+
+    def test_hyperframes_html_contract_and_ffmpeg_cmd(self) -> None:
+        html_9x16 = rop.build_hyperframes_html("div1_staples", "9x16", duration_sec=6.0)
+        self.assertIn('data-composition-id="main"', html_9x16)
+        self.assertIn('data-width="1080"', html_9x16)
+        self.assertIn('data-height="1920"', html_9x16)
+        self.assertIn('window.__timelines["main"]', html_9x16)
+        html_16x9 = rop.build_hyperframes_html("div3_byproducts", "16x9", duration_sec=6.0)
+        self.assertIn('data-width="1920"', html_16x9)
+        self.assertIn('data-height="1080"', html_16x9)
+        cmd = rop.build_ffmpeg_command(Path("demo.mp4"), fps=24)
+        self.assertIn("-movflags", cmd)
+        self.assertIn("+faststart", cmd)
 
 
 if __name__ == "__main__":
