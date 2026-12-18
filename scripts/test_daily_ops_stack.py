@@ -170,6 +170,8 @@ class DailyOpsStackTests(unittest.TestCase):
         self.assertIn("Tier 7:", brh.classify_husk_buyer_tier("Venkateswara Poha Murmura Mill", "Food"))
         self.assertTrue(rdo.BREW_EXCLUDE_RE.search("Peanuts Bar | Bar"))
         self.assertTrue(rdo.BREW_EXCLUDE_RE.search("Shree Swargha Heritage Wedding Venue"))
+        inter = rdo.interleave_division_queues([{"d": "1a"}, {"d": "1b"}], [{"d": "2a"}], [{"d": "3a"}, {"d": "3b"}])
+        self.assertEqual([x["d"] for x in inter[:3]], ["1a", "2a", "3a"])
 
 
 if __name__ == "__main__":

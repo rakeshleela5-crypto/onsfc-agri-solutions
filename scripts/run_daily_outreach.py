@@ -184,6 +184,22 @@ def take_targets(
     return picked
 
 
+def interleave_division_queues(*pools: List[Dict[str, str]]) -> List[Dict[str, str]]:
+    """Round-robin interleave items across multiple sub-queues so any slice covers every segment."""
+    out: List[Dict[str, str]] = []
+    idx = 0
+    while True:
+        added = False
+        for p in pools:
+            if idx < len(p):
+                out.append(p[idx])
+                added = True
+        if not added:
+            break
+        idx += 1
+    return out
+
+
 def build_all_division_whatsapp_and_callsheet() -> Dict[str, object]:
     key = swe.load_evolution_api_key()
     client = swe.EvolutionClient("http://127.0.0.1:8080", key)
@@ -231,7 +247,10 @@ def build_all_division_whatsapp_and_callsheet() -> Dict[str, object]:
     q_d3_byp = take_targets(live_checker, df_rows_to_wa(byp_df, "whatsapp_pitch_bilingual", "byproduct_track", "Div3_Byproducts_DOC_RHA"), 5, used, "Div3_Byproducts_DOC_RHA")
     q_d3_b2b = take_targets(live_checker, df_rows_to_wa(b2b_df, "whatsapp_pitch_bilingual", "b2b_cfs_solar_segment", "Div3_Packaging_CFS_Solar"), 5, used, "Div3_Packaging_CFS_Solar")
 
-    all_q = q_d1_gb + q_d1_ga + q_d1_gc + q_d1_gd + q_d2_t19 + q_d2_t10 + q_d3_rh + q_d3_gh + q_d3_byp + q_d3_b2b
+    div1_interleaved = interleave_division_queues(q_d1_gc, q_d1_gb, q_d1_ga, q_d1_gd)
+    div2_interleaved = interleave_division_queues(q_d2_t19, q_d2_t10)
+    div3_interleaved = interleave_division_queues(q_d3_rh, q_d3_gh, q_d3_byp, q_d3_b2b)
+    all_q = interleave_division_queues(div1_interleaved, div2_interleaved, div3_interleaved)
     q_cols = [
         "day2_segment", "tier_or_group", "state_region", "preferred_language",
         "title", "category", "mobile_10_digit", "whatsapp_e164",
@@ -373,12 +392,20 @@ async def stage_balanced_50_sellbird(send_at_utc: str | None = None, force_repla
         "SELECT COUNT(*) FROM outbox WHERE status = 'approved' AND send_at <= ?",
         (now_utc,),
     ).fetchone()[0]
+    sent_today = cur.execute(
+        "SELECT COUNT(*) FROM outbox WHERE status = 'sent' AND date(sent_at) = date('now')",
+    ).fetchone()[0]
 
-    # When called during live run (send_at <= now) with existing due drafts already >= daily cap, skip re-staging
-    if target_send_at <= now_utc and existing_due_approved >= cfg.channels.email.max_daily_sends:
+    # When called during live run (send_at <= now) if today's daily cap is already met, do not stage duplicates
+    if target_send_at <= now_utc and (sent_today + existing_due_approved) >= cfg.channels.email.max_daily_sends:
         sc.commit()
         sc.close()
-        return {"sellbird_daily_cap": cfg.channels.email.max_daily_sends, "sellbird_staged_total": 0, "existing_due": existing_due_approved}
+        return {
+            "sellbird_daily_cap": cfg.channels.email.max_daily_sends,
+            "sellbird_staged_total": 0,
+            "already_sent_today": sent_today,
+            "existing_due": existing_due_approved,
+        }
 
     quotas = [
         # Div 1 Domestic Agri & Institutional Food (18/day)
