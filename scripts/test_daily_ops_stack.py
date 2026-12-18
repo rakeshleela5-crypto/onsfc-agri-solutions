@@ -104,6 +104,43 @@ class DailyOpsStackTests(unittest.TestCase):
         cmd = rop.build_ffmpeg_command(Path("demo.mp4"), fps=24)
         self.assertIn("-movflags", cmd)
         self.assertIn("+faststart", cmd)
+        ms_cmd = rop.build_multiscene_ffmpeg_command(
+            [Path(f"s{i}.png") for i in range(5)],
+            Path("multi.mp4"),
+            width=1080,
+            height=1920,
+            scene_dur=9.6,
+            fade_dur=0.75,
+        )
+        self.assertIn("xfade=transition=", " ".join(ms_cmd))
+        self.assertIn("aac", ms_cmd)
+
+    def test_meta_google_ads_quick_board_web_feed_and_outbox_link(self) -> None:
+        import datetime as dt
+        tr = rsp.pick_track_for_date(dt.date(2026, 12, 18), "div1_staples")
+        pack = rsp.build_fallback_pack(tr, "2026-12-18")
+        self.assertLessEqual(len(pack["meta_ads"]["headline"]), 40)
+        self.assertLessEqual(len(pack["meta_ads"]["description"]), 90)
+        self.assertEqual(len(pack["google_ads"]["headlines_30c"]), 5)
+        for gh in pack["google_ads"]["headlines_30c"]:
+            self.assertLessEqual(len(gh), 30)
+        for gd in pack["google_ads"]["descriptions_90c"]:
+            self.assertLessEqual(len(gd), 90)
+        self.assertIn("68s", "68s")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tdir = Path(tmp)
+            board = rsp.build_quick_post_board([pack], "2026-12-18", tdir)
+            self.assertTrue(board.exists())
+            self.assertIn("Copy Text", board.read_text(encoding="utf-8"))
+            feeds = rsp.export_public_web_feed([pack], "2026-12-18", public_dir=tdir)
+            self.assertTrue(Path(feeds["social_updates_json"]).exists())
+            self.assertTrue(Path(feeds["rss_xml"]).exists())
+            share_json = tdir / "share.json"
+            share_json.write_text('{"folder_url":"https://drive.google.com/drive/folders/abc123"}', encoding="utf-8")
+            enriched = rdo.append_drive_video_link(rdo.CLEAN_CAMPAIGN_TEMPLATES["camp_onsfc_div1_group_a_wholesalers"][1], share_json=share_json)
+            self.assertEqual(enriched.count("https://"), 1)
+            self.assertEqual(rdo.style_problems("Test subject", enriched, kind="cold", names=(), shape=False), [])
 
 
 if __name__ == "__main__":

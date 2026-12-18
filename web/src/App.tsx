@@ -8,6 +8,7 @@ import { GlobalTradeDealDesk } from './components/GlobalTradeDealDesk';
 import { LogisticsSection } from './components/LogisticsSection';
 import { FarmerSupplyPortalSection } from './components/FarmerSupplyPortalSection';
 import { VillagesSection } from './components/VillagesSection';
+import { TradeUpdatesSection } from './components/TradeUpdatesSection';
 import { RfqModal } from './components/RfqModal';
 import { FarmerOptInModal } from './components/FarmerOptInModal';
 import { Footer } from './components/Footer';
@@ -103,6 +104,9 @@ export function App() {
 
         {/* 24 Gooty Mandal Dryland Villages */}
         <VillagesSection />
+
+        {/* Daily Live Trade Updates & Promo Reels Feed */}
+        <TradeUpdatesSection onOpenRfq={() => handleOpenRfq()} />
       </main>
 
       {/* Footer */}

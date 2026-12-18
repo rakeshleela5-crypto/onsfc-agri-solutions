@@ -64,6 +64,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenRfq, onOpenFarmer }) => {
               <span className="bg-emerald-100 text-emerald-800 text-[10px] px-1.5 py-0.5 rounded font-bold">Farmers</span>
             </a>
             <a href="#villages" className="hover:text-emerald-700 transition-colors">24 Gooty Villages</a>
+            <a href="#updates" className="hover:text-emerald-700 transition-colors">Daily Reels</a>
           </nav>
 
           {/* Action Buttons */}
@@ -149,6 +150,13 @@ export const Header: React.FC<HeaderProps> = ({ onOpenRfq, onOpenFarmer }) => {
             className="block py-2 text-slate-800 font-medium hover:text-emerald-700"
           >
             24 Gooty Mandal Villages
+          </a>
+          <a
+            href="#updates"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block py-2 text-emerald-700 font-semibold hover:text-emerald-800"
+          >
+            Daily Reels &amp; Trade Feed
           </a>
           <div className="pt-2 space-y-2">
             <button

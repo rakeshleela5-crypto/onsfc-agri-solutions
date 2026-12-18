@@ -313,6 +313,23 @@ def build_all_division_whatsapp_and_callsheet() -> Dict[str, object]:
     }
 
 
+def append_drive_video_link(body: str, share_json: Path = ROOT / "data" / "social" / "latest_drive_share.json") -> str:
+    """Attach the public Google Drive promo folder link to cold Sellbird body while staying <=1 link."""
+    clean = str(body or "").strip()
+    if "http://" in clean.lower() or "https://" in clean.lower():
+        return clean
+    if not share_json.exists():
+        return clean
+    try:
+        data = json.loads(share_json.read_text(encoding="utf-8"))
+        folder_url = str(data.get("folder_url") or "").strip()
+    except Exception:
+        return clean
+    if not folder_url.startswith("https://"):
+        return clean
+    return f"{clean}\n\nProduct reel and catalog: {folder_url}"
+
+
 async def stage_balanced_50_sellbird(send_at_utc: str | None = None, force_replace_future: bool = True) -> Dict[str, object]:
     cfg = load_config()
     footer = "\n".join(compliance_footer_lines(cfg))
@@ -320,7 +337,7 @@ async def stage_balanced_50_sellbird(send_at_utc: str | None = None, force_repla
     cur = sc.cursor()
 
     for cid, (subj, body) in CLEAN_CAMPAIGN_TEMPLATES.items():
-        cur.execute("UPDATE campaigns SET sequence_json = ? WHERE id = ?", (json.dumps([{"step": 1, "delay_days": 0, "subject": subj, "body": body}]), cid))
+        cur.execute("UPDATE campaigns SET sequence_json = ? WHERE id = ?", (json.dumps([{"step": 1, "delay_days": 0, "subject": subj, "body": append_drive_video_link(body)}]), cid))
 
     now_utc = compute_now_utc()
     target_send_at = send_at_utc or compute_next_930am_ist_utc()
@@ -362,7 +379,8 @@ async def stage_balanced_50_sellbird(send_at_utc: str | None = None, force_repla
     def _fill_from_campaign(cid: str, need: int, skip_brews: bool, only_ap_ka: bool) -> int:
         if need <= 0 or len(staged_ids) >= daily_target:
             return 0
-        subj, body_base = CLEAN_CAMPAIGN_TEMPLATES[cid]
+        subj, raw_body = CLEAN_CAMPAIGN_TEMPLATES[cid]
+        body_base = append_drive_video_link(raw_body)
         row = cur.execute("SELECT prospect_ids_json FROM campaigns WHERE id = ?", (cid,)).fetchone()
         pids = json.loads(row[0]) if row else []
         added = 0
