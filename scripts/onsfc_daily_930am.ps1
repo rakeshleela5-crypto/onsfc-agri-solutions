@@ -38,7 +38,7 @@ if ($DryRun) {
     $MainExit = $LASTEXITCODE
     python scripts\sync_twenty_crm.py --export-csv *>> $LogFile
 } else {
-    python scripts\run_daily_outreach.py --live --wa-limit 20 *>> $LogFile
+    python scripts\run_daily_outreach.py --live --wa-limit 50 *>> $LogFile
     $MainExit = $LASTEXITCODE
     python scripts\sync_twenty_crm.py --export-csv --sync-api *>> $LogFile
 }

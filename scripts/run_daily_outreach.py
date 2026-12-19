@@ -563,6 +563,15 @@ def remaining_unsent_in_queue() -> int:
     )
 
 
+def should_replenish_queue(remaining: int, wa_limit: int, wa_summary: Dict[str, object]) -> bool:
+    """Only re-probe WhatsApp numbers for rollover when below target cap and session stayed healthy."""
+    return (
+        remaining < wa_limit
+        and not bool(wa_summary.get("aborted_connection_closed"))
+        and int(wa_summary.get("sent") or 0) > 0
+    )
+
+
 def acquire_lock() -> bool:
     LOCK_FILE.parent.mkdir(parents=True, exist_ok=True)
     if LOCK_FILE.exists():
@@ -590,7 +599,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="ONSFC Permanent Rolling Daily Outreach Runner (Div 1, 2 & 3)")
     parser.add_argument("--prepare", action="store_true", help="Prepare & stage next 09:30 AM IST batch across Div 1, 2 & 3")
     parser.add_argument("--live", action="store_true", help="Execute live sends for today's batch, then auto-prepare tomorrow's")
-    parser.add_argument("--wa-limit", type=int, default=20, help="Safe live WhatsApp limit per run (default 20/day to protect linked session)")
+    parser.add_argument("--wa-limit", type=int, default=50, help="Daily WhatsApp limit per run (default 50/day at ~30s gap)")
     args = parser.parse_args()
 
     LOGS_DIR.mkdir(parents=True, exist_ok=True)
@@ -621,7 +630,7 @@ def main() -> int:
             wa_summary = {"skipped_reason": f"onsfc-gooty is '{state if code == 200 else 'offline'}' (re-scan QR before WhatsApp dispatch)", "sent": 0}
         else:
             # Queue rows were already WhatsApp-verified when built in build_all_division_whatsapp_and_callsheet();
-            # skip duplicate bulk whatsappNumbers probes and use gentle human pacing (20-35s) to prevent 401 device_removed.
+            # skip duplicate bulk whatsappNumbers probes and pace at ~30s (28-35s) between buyers.
             wa_summary = swe.dispatch_campaign(
                 csv_path=QUEUE_WA_CSV,
                 pack_label="daily-div123-balanced",
@@ -632,16 +641,21 @@ def main() -> int:
                 live=args.live,
                 check_whatsapp=False,
                 strict_dry=True,
-                min_delay=20.0,
+                min_delay=28.0,
                 max_delay=35.0,
             )
 
         if args.live:
             sb_summary = asyncio.run(drain_sellbird_daily())
-            # Self-healing rollover: stage tomorrow's fresh un-contacted Div 1+2+3 batch immediately after today completes
-            next_wa = build_all_division_whatsapp_and_callsheet()
+            # Self-healing rollover: only probe & replenish if fewer than wa_limit verified buyers remain and session stays open
+            rem_wa = remaining_unsent_in_queue()
+            if should_replenish_queue(rem_wa, args.wa_limit, wa_summary):
+                next_wa = build_all_division_whatsapp_and_callsheet()
+                next_wa_total = next_wa["whatsapp_queue_total"]
+            else:
+                next_wa_total = rem_wa
             next_sb = asyncio.run(stage_balanced_50_sellbird(send_at_utc=compute_next_930am_ist_utc(), force_replace_future=True))
-            rollover = {"next_wa_total": next_wa["whatsapp_queue_total"], "next_sellbird_staged": next_sb.get("sellbird_staged_total", 0)}
+            rollover = {"next_wa_total": next_wa_total, "next_sellbird_staged": next_sb.get("sellbird_staged_total", 0)}
         else:
             sb_summary = {"dry_run": "Ready in Sellbird outbox for Div 1 + Div 2 + Div 3"}
             rollover = {"dry_run": True}

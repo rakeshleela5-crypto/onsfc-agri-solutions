@@ -207,6 +207,9 @@ class DailyOpsStackTests(unittest.TestCase):
             conn.commit()
             conn.close()
             self.assertEqual(rdm.get_logged_phones(dbp), {"919900000001", "919900000002"})
+            self.assertTrue(rdo.should_replenish_queue(40, 50, {"sent": 50, "aborted_connection_closed": 0}))
+            self.assertFalse(rdo.should_replenish_queue(60, 50, {"sent": 20, "aborted_connection_closed": 0}))
+            self.assertFalse(rdo.should_replenish_queue(10, 50, {"sent": 5, "aborted_connection_closed": 1}))
 
 
 if __name__ == "__main__":
