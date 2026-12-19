@@ -242,13 +242,24 @@ class DailyOpsStackTests(unittest.TestCase):
 
             buckets = {
                 "core": [[12.5, "Group A", "Alpha Traders", "Kirana", "+919900112233", "9900112233", "", "", "4.5", 10, "Gooty", ""]],
+                "div1_landline": [[20.0, "Group B", "Govt Hostel", "Hostel", "", "08552-222222", "hostel@ap.gov.in", "", "", 0, "Gooty", ""]],
+                "div1_b2b": [[30.0, "CITY:Guntakal", "B2B-1", "Tier 1", "SCR Mess", "Rail", "Guntakal", "AP", "Rice", "10MT", "Station", "Sr DME", 0]],
+                "div2_exim": [[40.0, "GPS_EXACT", "US/India EXIM", "Track 2", "AP", "Telugu", "Spice Exports", "Spice", "+919900112266", "", "", "", 2, "Anantapur", ""]],
                 "husk": [[25.0, "GPS_EXACT", "Tier 5", "AP", "Telugu", "Brick Works", "Brick", "+919900112244", "", "", "Husk", "", 5, "Tadipatri", ""]],
                 "haulm": [[180.0, "GPS_EXACT", "Tier 1A", "KA", "Kannada", "Dairy Co", "Dairy", "+919900112255", "", "", "Haulms", "", 8, "Bellary", ""]],
+                "div3_rha_doc": [[45.0, "GPS_EXACT", "Oilseed DOC", "AP", "Telugu", "Oil Mill", "Mill", "+919900112277", "", "", "DOC", "", 4, "Tadipatri", ""]],
+                "div3_b2b_cfs": [[190.0, "CITY:Bellary", "Cartons", "KA", "Kannada", "Freight Co", "Logistics", "+919900112288", "", "", "CFS", "", 6, "Bellary", ""]],
             }
             r50 = egr.export_radius_bundle(50, "1-Hour Drive List", buckets, Path(tmp) / "out50")
             r200 = egr.export_radius_bundle(200, "Regional List", buckets, Path(tmp) / "out200")
-            self.assertEqual((r50["core_mobile_unique"], r50["rice_husk_buyers"], r50["groundnut_haulm_buyers"]), (1, 1, 0))
-            self.assertEqual((r200["core_mobile_unique"], r200["rice_husk_buyers"], r200["groundnut_haulm_buyers"]), (1, 1, 1))
+            self.assertEqual(
+                (r50["core_mobile_unique"], r50["div1_landline_email"], r50["div1_strategic_b2b"], r50["div2_exim_nearby"], r50["rice_husk_buyers"], r50["groundnut_haulm_buyers"], r50["div3_rha_doc_coir"], r50["div3_b2b_cfs_solar"]),
+                (1, 1, 1, 1, 1, 0, 1, 0),
+            )
+            self.assertEqual(
+                (r200["core_mobile_unique"], r200["div1_landline_email"], r200["div1_strategic_b2b"], r200["div2_exim_nearby"], r200["rice_husk_buyers"], r200["groundnut_haulm_buyers"], r200["div3_rha_doc_coir"], r200["div3_b2b_cfs_solar"]),
+                (1, 1, 1, 1, 1, 1, 1, 1),
+            )
             self.assertTrue(Path(r50["xlsx"]).exists())
             self.assertTrue(Path(r200["xlsx"]).exists())
 

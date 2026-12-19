@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """
-ONSFC Separate Radius List Exporter (0-50 km 1-Hour Drive & 0-200 km Regional).
+ONSFC Complete 3-Division Radius List Exporter (0-50 km 1-Hour Drive & 0-200 km Regional).
 
 Exports two cleanly separated directory bundles under data/launch_packs/:
   1. data/launch_packs/gooty_0_50km/   (1-hour drive around Gooty NH-44 Hub)
   2. data/launch_packs/gooty_0_200km/  (Regional corridor around Gooty NH-44 Hub)
 
-Each bundle contains:
-  - 1 formatted Excel master workbook (.xlsx) with Summary + 3 clean sheets
-  - 3 UTF-8-BOM CSVs (Core Mobile-Verified Buyers, Rice Husk Buyers, Groundnut Haulms Buyers)
+Each bundle covers ALL 3 Divisions in full:
+  - Division 1: Mobile-Verified Core Buyers + Landline/Email-Only Buyers + Named Strategic B2B Anchors
+  - Division 2: Nearby Bilateral EXIM / Trade Deal Qualified Buyers
+  - Division 3: Rice Husk/Biomass + Groundnut Haulms/Dairy + DOC/RHA/Coir/Charcoal + B2B Cartons/Pallets/Freight
 """
 
 from __future__ import annotations
@@ -16,9 +17,10 @@ from __future__ import annotations
 import csv
 import json
 import pathlib
+import re
 import sqlite3
 import sys
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Sequence, Tuple
 
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
@@ -49,6 +51,40 @@ CORE_HEADERS = [
     "Google Maps Link",
 ]
 
+STRATEGIC_B2B_HEADERS = [
+    "Distance (km)",
+    "Geo Match",
+    "Buyer Code",
+    "Tier",
+    "Business Name",
+    "Category",
+    "Town",
+    "Region",
+    "Key Crops Demanded",
+    "Procurement Profile",
+    "Address Landmark",
+    "Buyer Contact Role",
+    "Credit Days",
+]
+
+EXIM_HEADERS = [
+    "Distance (km)",
+    "Geo Match",
+    "Source Pool",
+    "Trade Deal Track",
+    "State / Region",
+    "Preferred Language",
+    "Company Name",
+    "Category",
+    "Mobile (WhatsApp/Call)",
+    "Raw Phone",
+    "Email",
+    "Website",
+    "Reviews",
+    "Address",
+    "Google Maps Link",
+]
+
 BYPRODUCT_HEADERS = [
     "Distance (km)",
     "Geo Match",
@@ -67,6 +103,14 @@ BYPRODUCT_HEADERS = [
     "Google Maps Link",
 ]
 
+DIV2_SPECS: Sequence[Tuple[str, str, str, Tuple[str, ...]]] = (
+    ("US/India EXIM", "trade_deal_exim_buyers", "trade_deal_track", ("mobile_10_digit", "whatsapp_e164")),
+    ("CEPA Boom", "cepa_industrial_boom_buyers", "cepa_boom_track", ("mobile_10_digit", "whatsapp_e164")),
+    ("India-Canada CEPA", "india_canada_cepa_buyers", "canada_cepa_track", ("mobile_10_digit", "whatsapp_e164")),
+    ("MultiSector EXIM", "multisector_pure_buyers_all", "buyer_track", ("mobile_10_digit", "whatsapp_e164", "phone")),
+    ("Tracks 10-15 EXIM", "tracks10_15_pure_buyers", "trade_track", ("mobile_10_digit", "whatsapp_e164", "phone")),
+)
+
 
 def _safe_int(val: Any) -> int:
     try:
@@ -75,16 +119,22 @@ def _safe_int(val: Any) -> int:
         return 0
 
 
+def _clean_name_key(title: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", (title or "").lower())[:28]
+
+
 def _collect_all_buckets(
     onsfc_db: pathlib.Path = bgc.ONSFC_DB,
     max_radius_km: int = 200,
     dedup_core_mobiles: bool = True,
-) -> Dict[str, Any]:
-    """Read all Core, Rice Husk, and Groundnut Haulm buyers up to max_radius_km once."""
+) -> Dict[str, List[List[Any]]]:
+    """Read all Division 1, Division 2, and Division 3 buyer pools up to max_radius_km once."""
     conn = sqlite3.connect(str(onsfc_db))
     gps_lookup: Dict[str, float] = {}
 
     core_candidates: List[Tuple[float, int, str, List[Any]]] = []
+    landline_candidates: List[Tuple[float, int, str, List[Any]]] = []
+
     for grp, title, cat, m10, wa, phone, emails, web, rr, rc, addr, link, lat, lon in conn.execute(
         "SELECT onsfc_buyer_group, title, category, mobile_10_digit, whatsapp_e164, phone, "
         "emails, website, review_rating, review_count, address, link, latitude, longitude "
@@ -95,41 +145,130 @@ def _collect_all_buckets(
         except Exception:
             continue
         p10 = bgc.norm10(m10 or wa)
-        if p10:
-            gps_lookup[p10] = dist
-        if not p10 or dist > max_radius_km:
+        p_any = p10 or bgc.norm10(phone)
+        if p_any:
+            gps_lookup[p_any] = dist
+        if dist > max_radius_km:
             continue
+
         rev = _safe_int(rc)
-        core_candidates.append((
+        clean_email = (emails or "").split(",")[0].strip()
+        row = [
             dist,
-            -rev,
-            p10,
-            [
-                dist,
-                grp or "",
-                title or "",
-                cat or "",
-                f"+91{p10}",
-                phone or "",
-                (emails or "").split(",")[0].strip(),
-                web or "",
-                rr or "",
-                rev,
-                addr or "",
-                link or "",
-            ],
-        ))
+            grp or "",
+            title or "",
+            cat or "",
+            f"+91{p10}" if p10 else "",
+            phone or "",
+            clean_email,
+            web or "",
+            rr or "",
+            rev,
+            addr or "",
+            link or "",
+        ]
+        if p10:
+            core_candidates.append((dist, -rev, p10, row))
+        elif (phone or "").strip() or clean_email:
+            ll_key = re.sub(r"\D", "", phone or "") or clean_email.lower() or f"{_clean_name_key(title or '')}|{dist}"
+            landline_candidates.append((dist, -rev, ll_key, row))
 
-    core_candidates.sort(key=lambda x: (x[0], x[1], x[3][2]))
-    core_rows: List[List[Any]] = []
-    seen_p10 = set()
-    for dist, _neg_rev, p10, row in core_candidates:
-        if dedup_core_mobiles:
-            if p10 in seen_p10:
+    def _dedup_sorted(cands: List[Tuple[float, int, str, List[Any]]], dedup: bool) -> List[List[Any]]:
+        cands.sort(key=lambda x: (x[0], x[1], x[3][2]))
+        out: List[List[Any]] = []
+        seen = set()
+        for _d, _r, k, row in cands:
+            if dedup and k in seen:
                 continue
-            seen_p10.add(p10)
-        core_rows.append(row)
+            seen.add(k)
+            out.append(row)
+        return out
 
+    core_rows = _dedup_sorted(core_candidates, dedup_core_mobiles)
+    landline_rows = _dedup_sorted(landline_candidates, True)
+
+    # Division 1 Strategic Anchors (b2b_buyers)
+    b2b_cands: List[Tuple[float, str, List[Any]]] = []
+    seen_b2b = set()
+    for bcode, bname, tier_no, cat, town, reg, crops, prof, landmark, ch, cred in conn.execute(
+        "SELECT buyer_code, business_name, tier_number, category, town, region, "
+        "key_crops_demanded, procurement_profile, address_landmark, contact_channel, credit_days "
+        "FROM b2b_buyers"
+    ).fetchall():
+        dist, src = bgc.infer_distance_km("", town or "", gps_lookup)
+        if src == "unknown":
+            clean_reg = re.sub(r"\([^)]*from\s+gooty[^)]*\)", "", reg or "", flags=re.I)
+            dist, src = bgc.infer_distance_km("", clean_reg, gps_lookup)
+        if dist > max_radius_km:
+            continue
+        k = _clean_name_key(bname or "") or str(bcode or "")
+        if k in seen_b2b:
+            continue
+        seen_b2b.add(k)
+        b2b_cands.append((
+            dist,
+            bname or "",
+            [dist, src, bcode or "", f"Tier {tier_no}", bname or "", cat or "", town or "", reg or "", crops or "", prof or "", landmark or "", ch or "", cred or 0],
+        ))
+    b2b_cands.sort(key=lambda x: (x[0], x[1]))
+    b2b_rows = [x[2] for x in b2b_cands]
+
+    # Division 2 Nearby Bilateral EXIM / Trade Deal Buyers
+    exim_cands: List[Tuple[float, int, int, List[Any]]] = []
+    seen_exim = set()
+    for label, tbl, track_col, ph_cols in DIV2_SPECS:
+        table_cols = {r[1] for r in conn.execute(f"PRAGMA table_info({tbl})").fetchall()}
+        lang_expr = "preferred_language" if "preferred_language" in table_cols else "'English'"
+        ph_select = ", ".join(ph_cols)
+        q = (
+            f"SELECT {track_col}, state_region, {lang_expr}, title, category, {ph_select}, "
+            f"email_clean, website, review_count, address, link FROM {tbl}"
+        )
+        for row in conn.execute(q).fetchall():
+            track, st, lang, title, cat = row[0], row[1], row[2], row[3], row[4]
+            ph_vals = row[5 : 5 + len(ph_cols)]
+            em, web, rc, addr, link = row[5 + len(ph_cols) :]
+            p10 = ""
+            raw_ph = ""
+            for pv in ph_vals:
+                if pv and not raw_ph:
+                    raw_ph = str(pv)
+                if not p10:
+                    p10 = bgc.norm10(pv)
+            dist, src = bgc.infer_distance_km(p10, addr or "", gps_lookup)
+            if dist > max_radius_km:
+                continue
+            dkey = p10 or f"{_clean_name_key(title or '')}|{(addr or '').lower()[:35]}"
+            if not dkey or dkey in seen_exim:
+                continue
+            seen_exim.add(dkey)
+            rev = _safe_int(rc)
+            exim_cands.append((
+                dist,
+                0 if p10 else 1,
+                -rev,
+                [
+                    dist,
+                    src,
+                    label,
+                    track or "",
+                    st or "",
+                    lang or "",
+                    title or "",
+                    cat or "",
+                    f"+91{p10}" if p10 else "",
+                    raw_ph,
+                    em or "",
+                    web or "",
+                    rev,
+                    addr or "",
+                    link or "",
+                ],
+            ))
+    exim_cands.sort(key=lambda x: (x[0], x[1], x[2], x[3][6]))
+    exim_rows = [x[3] for x in exim_cands]
+
+    # Shared loader for Division 3 tables
     def load_byproduct_table(table: str, tier_col: str, extra_expr: str) -> List[List[Any]]:
         rows_sorted: List[Tuple[float, int, int, List[Any]]] = []
         seen_bp = set()
@@ -143,16 +282,14 @@ def _collect_all_buckets(
             dist, src = bgc.infer_distance_km(p10, addr or "", gps_lookup)
             if dist > max_radius_km:
                 continue
-            dedup_key = p10 or f"{(title or '').strip().lower()}|{(addr or '').strip().lower()[:40]}"
+            dedup_key = p10 or f"{_clean_name_key(title or '')}|{(addr or '').strip().lower()[:40]}"
             if dedup_key in seen_bp:
                 continue
             seen_bp.add(dedup_key)
             rev = _safe_int(rc)
-            mob_fmt = f"+91{p10}" if p10 else ""
-            has_mob_rank = 0 if p10 else 1
             rows_sorted.append((
                 dist,
-                has_mob_rank,
+                0 if p10 else 1,
                 -rev,
                 [
                     dist,
@@ -162,7 +299,7 @@ def _collect_all_buckets(
                     lang or "",
                     title or "",
                     cat or "",
-                    mob_fmt,
+                    f"+91{p10}" if p10 else "",
                     phone or "",
                     em or "",
                     sku_info or "",
@@ -185,11 +322,27 @@ def _collect_all_buckets(
         "groundnut_haulm_tier",
         "coalesce(recommended_haulm_sku,'')",
     )
+    rha_doc_rows = load_byproduct_table(
+        "agro_byproducts_rha_doc_coir",
+        "byproduct_track",
+        "coalesce(byproduct_role,'')",
+    )
+    b2b_cfs_rows = load_byproduct_table(
+        "factory_consumables_cfs_solar",
+        "b2b_cfs_solar_segment",
+        "'B2B Packaging, Pallets, CFS & Solar'",
+    )
+
     conn.close()
     return {
         "core": core_rows,
+        "div1_landline": landline_rows,
+        "div1_b2b": b2b_rows,
+        "div2_exim": exim_rows,
         "husk": husk_rows,
         "haulm": haulm_rows,
+        "div3_rha_doc": rha_doc_rows,
+        "div3_b2b_cfs": b2b_cfs_rows,
     }
 
 
@@ -226,56 +379,70 @@ def export_radius_bundle(
     buckets: Dict[str, List[List[Any]]],
     out_dir: pathlib.Path,
 ) -> Dict[str, Any]:
-    """Write separate CSVs + single formatted .xlsx workbook for one radius threshold."""
+    """Write all 3-Division CSVs + single formatted .xlsx workbook for one radius."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    core_sub = [r for r in buckets["core"] if float(r[0]) <= radius_km]
-    husk_sub = [r for r in buckets["husk"] if float(r[0]) <= radius_km]
-    haulm_sub = [r for r in buckets["haulm"] if float(r[0]) <= radius_km]
-
     prefix = f"ONSFC_0_{radius_km}km"
-    core_csv = out_dir / f"{prefix}_Core_Buyers_Mobile_Verified.csv"
-    husk_csv = out_dir / f"{prefix}_Rice_Husk_Buyers.csv"
-    haulm_csv = out_dir / f"{prefix}_Groundnut_Haulms_Buyers.csv"
-    xlsx_path = out_dir / f"ONSFC_Gooty_0_{radius_km}km_Master_List.xlsx"
 
-    _write_csv(core_csv, CORE_HEADERS, core_sub)
-    _write_csv(husk_csv, BYPRODUCT_HEADERS, husk_sub)
-    _write_csv(haulm_csv, BYPRODUCT_HEADERS, haulm_sub)
+    bundle_specs: Sequence[Tuple[str, str, str, str, Sequence[str]]] = (
+        ("core", "1_Div1_Core_Mobile", f"{prefix}_Core_Buyers_Mobile_Verified.csv", "Div 1 — Core Mobile-Verified Buyers (+91)", CORE_HEADERS),
+        ("div1_landline", "2_Div1_Landline_Email", f"{prefix}_Div1_Landline_Email_Buyers.csv", "Div 1 — Landline / Email-Only Buyers", CORE_HEADERS),
+        ("div1_b2b", "3_Div1_Strategic_B2B", f"{prefix}_Div1_Strategic_Institutional.csv", "Div 1 — Strategic Institutional Anchors (b2b_buyers)", STRATEGIC_B2B_HEADERS),
+        ("div2_exim", "4_Div2_EXIM_TradeDeal", f"{prefix}_Div2_EXIM_TradeDeal_Buyers.csv", "Div 2 — Bilateral Trade Deal / EXIM Qualified Buyers", EXIM_HEADERS),
+        ("husk", "5_Div3_Rice_Husk", f"{prefix}_Rice_Husk_Buyers.csv", "Div 3 — Rice Husk / Brick / Poultry / Boiler Buyers", BYPRODUCT_HEADERS),
+        ("haulm", "6_Div3_Haulms_Dairy", f"{prefix}_Groundnut_Haulms_Buyers.csv", "Div 3 — Groundnut Haulms / Dairy / Feed Buyers", BYPRODUCT_HEADERS),
+        ("div3_rha_doc", "7_Div3_DOC_RHA_Coir", f"{prefix}_Div3_DOC_RHA_Coir_Charcoal.csv", "Div 3 — DOC, RHA Silica, Charcoal & Coir Buyers", BYPRODUCT_HEADERS),
+        ("div3_b2b_cfs", "8_Div3_B2B_CFS_Pkg", f"{prefix}_Div3_B2B_Cartons_Pallets_CFS.csv", "Div 3 — Cartons, Pallets, CFS & Solar Buyers", BYPRODUCT_HEADERS),
+    )
 
     wb = Workbook()
     ws_sum = wb.active
     ws_sum.title = "0_Summary"
+
+    filtered: Dict[str, List[List[Any]]] = {}
+    summary_rows: List[List[Any]] = []
+    counts: Dict[str, int] = {}
+    csv_paths: Dict[str, str] = {}
+
+    for key, sheet_name, fname, desc, headers in bundle_specs:
+        sub = [r for r in buckets.get(key, []) if float(r[0]) <= radius_km]
+        filtered[key] = sub
+        counts[key] = len(sub)
+        csv_p = out_dir / fname
+        _write_csv(csv_p, headers, sub)
+        csv_paths[key] = str(csv_p)
+        summary_rows.append([desc, len(sub), fname, sheet_name])
+
     group_counts: Dict[str, int] = {}
-    for r in core_sub:
+    for r in filtered["core"]:
         grp = str(r[1])
         group_counts[grp] = group_counts.get(grp, 0) + 1
-
-    summary_rows: List[List[Any]] = [
-        [f"ONSFC Gooty NH-44 Hub — {label} (0 to {radius_km} km)", len(core_sub) + len(husk_sub) + len(haulm_sub), "Unique sorted closest-first"],
-        ["1. Core Domestic Buyers (Unique Verified Mobiles)", len(core_sub), core_csv.name],
-        ["2. Rice Husk / Brick / Boiler / Poultry Buyers", len(husk_sub), husk_csv.name],
-        ["3. Groundnut Haulms / Dairy / Cattle Feed Buyers", len(haulm_sub), haulm_csv.name],
-        ["", "", ""],
-        ["Core Buyer Group Breakdown", "Unique Mobile Count", "Sheet Tab"],
-    ]
+    summary_rows.extend([
+        ["", "", "", ""],
+        ["Div 1 Core Mobile Group Breakdown", "Unique Mobile Count", "Sheet Tab", "Notes"],
+    ])
     for grp_name, cnt in sorted(group_counts.items()):
-        summary_rows.append([grp_name, cnt, "1_Core_Buyers"])
-    _populate_sheet(ws_sum, ["Pool / Segment", "Verified Buyers", "Source File"], summary_rows)
+        summary_rows.append([grp_name, cnt, "1_Div1_Core_Mobile", "Deduped +91 mobile"])
 
-    _populate_sheet(wb.create_sheet("1_Core_Buyers"), CORE_HEADERS, core_sub)
-    _populate_sheet(wb.create_sheet("2_Rice_Husk"), BYPRODUCT_HEADERS, husk_sub)
-    _populate_sheet(wb.create_sheet("3_Groundnut_Haulms"), BYPRODUCT_HEADERS, haulm_sub)
+    _populate_sheet(ws_sum, [f"ONSFC {label} (0–{radius_km} km)", "Verified Rows", "CSV Filename", "Excel Tab"], summary_rows)
+
+    for key, sheet_name, _fname, _desc, headers in bundle_specs:
+        _populate_sheet(wb.create_sheet(sheet_name), headers, filtered[key])
+
+    xlsx_path = out_dir / f"ONSFC_Gooty_0_{radius_km}km_Master_List.xlsx"
     wb.save(str(xlsx_path))
 
     return {
         "radius_km": radius_km,
-        "core_mobile_unique": len(core_sub),
-        "rice_husk_buyers": len(husk_sub),
-        "groundnut_haulm_buyers": len(haulm_sub),
+        "core_mobile_unique": counts["core"],
+        "div1_landline_email": counts["div1_landline"],
+        "div1_strategic_b2b": counts["div1_b2b"],
+        "div2_exim_nearby": counts["div2_exim"],
+        "rice_husk_buyers": counts["husk"],
+        "groundnut_haulm_buyers": counts["haulm"],
+        "div3_rha_doc_coir": counts["div3_rha_doc"],
+        "div3_b2b_cfs_solar": counts["div3_b2b_cfs"],
         "xlsx": str(xlsx_path),
-        "core_csv": str(core_csv),
-        "husk_csv": str(husk_csv),
-        "haulm_csv": str(haulm_csv),
+        "csv_files": csv_paths,
     }
 
 
