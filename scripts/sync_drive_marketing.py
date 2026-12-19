@@ -145,11 +145,14 @@ def collect_day_assets(day_dir: Path) -> List[Path]:
     if vid_dir.exists():
         files.extend(sorted(vid_dir.glob("*_short_45s.mp4")))
         files.extend(sorted(vid_dir.glob("*_long_68s.mp4")))
+        files.extend(sorted(vid_dir.glob("*_45s.srt")))
+        files.extend(sorted(vid_dir.glob("*_68s.srt")))
         files.extend(sorted(vid_dir.glob("*_1080x1080_ad.png")))
     for md_name in ("div1_staples.md", "div2_exim.md", "div3_byproducts.md"):
         p = day_dir / md_name
         if p.exists():
             files.append(p)
+    files.extend(sorted(day_dir.glob("youtube_*.md")))
     return files
 
 

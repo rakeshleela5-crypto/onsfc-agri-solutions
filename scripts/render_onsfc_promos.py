@@ -213,14 +213,212 @@ VIDEO_SPECS: Dict[str, Dict[str, Any]] = {
 }
 
 
+LANG_CONFIG: Dict[str, Dict[str, str]] = {
+    "en": {
+        "voice": "en-IN-PrabhatNeural",
+        "rate": "+6%",
+        "hub_label": "GOOTY HUB",
+        "cta_title": "Direct Sample Bag, Lorry or Container Quote",
+        "wa_prefix": "WhatsApp",
+    },
+    "te": {
+        "voice": "te-IN-MohanNeural",
+        "rate": "+8%",
+        "hub_label": "గుత్తి హబ్",
+        "cta_title": "25kg ట్రయల్ బ్యాగ్ / నేటి హోల్‌సేల్ రేటు కోసం",
+        "wa_prefix": "వాట్సాప్",
+    },
+}
+
+TELUGU_VIDEO_SPECS: Dict[str, Dict[str, Any]] = {
+    "div1_staples": {
+        "badge": "డివిజన్ 1  |  ఆంధ్రప్రదేశ్ · తెలంగాణ · కర్ణాటక · తమిళనాడు",
+        "headline": "గుత్తి రైతుల నుండి నేరుగా సోనా మసూరి, కందిపప్పు & వేరుశనగ",
+        "subhead": "5,000+ కాంట్రాక్ట్ రైతుల నుండి <8.5% తేమతో సోర్టెక్స్ క్లీన్ చేసి 25kg బ్యాగ్‌ల నుండి 25 MT లారీల వరకు సప్లై.",
+        "stats": [
+            ("2,31,285", "డొమెస్టిక్ బయ్యర్లు"),
+            ("25 kg", "హాస్టల్ ట్రయల్ బ్యాగ్"),
+            ("10-25 MT", "డైరెక్ట్ లారీ + GST"),
+        ],
+        "scenes": [
+            {
+                "kicker": "01 / మండి కమీషన్ ఆపండి",
+                "title": "హాస్టల్స్ & కిరాణాల్లో బియ్యం, పప్పుపై దళారీల భారం ఎక్కువైందా?",
+                "body": "ఆంధ్రప్రదేశ్, తెలంగాణ హాస్టళ్లు, హోటళ్లు, కిరాణా దుకాణాలు మధ్యవర్తుల వల్ల తేమ తేడాలు, అధిక రేట్లు భరిస్తున్నాయి.",
+                "cards": [("12-18%", "మండి బ్రోకర్ పొరలు"), ("<8.5%", "సోర్టెక్స్ క్లీన్ తేమ"), ("0%", "మధ్యవర్తి కమీషన్")],
+                "voice_script": "మీరు హాస్టల్ లేదా కిరాణా నడుపుతున్నారా? మండి దళారులకు ఎక్కువ డబ్బు కట్టి నష్టపోతున్నారా?",
+            },
+            {
+                "kicker": "02 / గుత్తి NH-44 ఫస్ట్-మైల్ హబ్",
+                "title": "5,000+ గుత్తి & బాగేపల్లి రైతుల నుండి నేరుగా సేకరణ",
+                "body": "మా గుత్తి NH-44 హబ్ ద్వారా పంట కోత తర్వాత నేరుగా గ్రేడింగ్ మరియు డిజిటల్ తేమ పరీక్షతో సప్లై చేస్తాము.",
+                "cards": [("24", "గుత్తి గ్రామాలు"), ("NH-44", "ఫస్ట్-మైల్ హబ్"), ("5,000+", "కాంట్రాక్ట్ రైతులు")],
+                "voice_script": "గుత్తి ఎన్ హెచ్ నలభై నాలుగు హబ్ నుండి ఐదు వేల మంది రైతుల పంట నేరుగా వస్తుంది.",
+            },
+            {
+                "kicker": "03 / కోర్ డ్రై కమోడిటీస్",
+                "title": "పాత సోనా మసూరి, పాలిష్ లేని కందిపప్పు & బోల్డ్ వేరుశనగ",
+                "body": "12 నెలల పాత సోనా మసూరి, కందిపప్పు, శనగలు మరియు వేరుశనగ గుళ్ళు 25kg & 50kg మిషన్ స్టిచ్ బ్యాగ్‌లలో సిద్ధం.",
+                "cards": [("12-నెలల పాతది", "సోనా మసూరి బియ్యం"), ("సోర్టెక్స్ క్లీన్", "కంది & శనగ పప్పు"), ("బోల్డ్ గుళ్ళు", "వేరుశనగ & మొక్కజొన్న")],
+                "voice_script": "పన్నెండు నెలల పాత సోనా మసూరి, కందిపప్పు, వేరుశనగలు ఎనిమిదిన్నర శాతం లోపు తేమతో లభిస్తాయి.",
+            },
+            {
+                "kicker": "04 / ట్రయల్ నుండి ఫుల్ లారీ",
+                "title": "ముందు 25kg ట్రయల్ బ్యాగ్ చూశాకే 10-25 MT లారీ బుక్ చేయండి",
+                "body": "హాస్టల్స్, క్యాటరర్లు, ఆయిల్ & దాల్ మిల్లులకు 100% GST బిల్లు మరియు పారదర్శక EXW / డెలివరీ రేట్లు.",
+                "cards": [("25 kg", "శాంపిల్ ట్రయల్"), ("10-25 MT", "బల్క్ లారీ లోడ్లు"), ("100% GST", "పక్కా బిల్లింగ్")],
+                "voice_script": "ముందు ఇరవై ఐదు కేజీల ట్రయల్ బ్యాగ్ పరీక్షించి, ఆ తర్వాతే పెద్ద లారీలు బుక్ చేసుకోండి.",
+            },
+            {
+                "kicker": "05 / నాలుగు రాష్ట్రాల నమ్మకం",
+                "title": "2,31,285 వెరిఫైడ్ బయ్యర్లకు రాత్రికి రాత్రే డిస్పాచ్",
+                "body": "అనంతపురం, కర్నూలు, హైదరాబాద్, విజయవాడ, బెంగళూరు & చెన్నై రూట్లలో నిరంతర హోల్‌సేల్ సప్లై.",
+                "cards": [("1,34,812", "కిరాణా & హోల్‌సేల్"), ("43,756", "హాస్టల్స్ & హోటల్స్"), ("40,662", "మిల్లులు & ఫుడ్ యూనిట్లు")],
+                "voice_script": "నాలుగు రాష్ట్రాల్లో రెండు లక్షల ముప్పై వేల మందికి పైగా బయ్యర్లకు మా సప్లై నెట్‌వర్క్ ఉంది.",
+            },
+            {
+                "kicker": "06 / నేటి రేట్ కార్డ్ పొందండి",
+                "title": "మీ 25kg ట్రయల్ లేదా గుత్తి లారీ రేటు ఇప్పుడే బుక్ చేయండి",
+                "body": "మీ టన్నులు మరియు పిన్‌కోడ్‌ను వాట్సాప్ +91 9390553301 కు పంపండి లేదా మా పోర్టల్‌లో కోట్ అడగండి.",
+                "cards": ["+91 9390553301", "డైరెక్ట్ వాట్సాప్", "25kg ట్రయల్", "నేటి రేట్లు", "జీరో బ్రోకర్లు", "NH-44 డిస్పాచ్"],
+                "voice_script": "మీ పిన్‌కోడ్ మరియు టన్నులను తొమ్మిది మూడు తొమ్మిది సున్నా ఐదు ఐదు మూడు మూడు సున్నా ఒకటి కి వాట్సాప్ చేయండి.",
+            },
+        ],
+    },
+    "div2_exim": {
+        "badge": "డివిజన్ 2  |  US, కెనడా CEPA, EU & GCC ఎగుమతులు",
+        "headline": "దక్షిణ భారత ఫ్యాక్టరీలు & అగ్రి-సుగంధ ద్రవ్యాల డైరెక్ట్ ఎగుమతులు",
+        "subhead": "చెన్నై, కృష్ణపట్నం & మంగళూరు పోర్టుల ద్వారా 9,169 ఆడిటెడ్ ఫ్యాక్టరీల నుండి నేరుగా కంటైనర్ లోడ్లు.",
+        "stats": [
+            ("9,169", "వెరిఫైడ్ మేకర్స్"),
+            ("10,365", "గ్లోబల్ ఎగ్జిమ్ బయ్యర్లు"),
+            ("0% టారిఫ్", "US · కెనడా · EU"),
+        ],
+        "scenes": [
+            {
+                "kicker": "01 / జీరో టారిఫ్ ఎగుమతి అవకాశం",
+                "title": "US, కెనడా CEPA & EU ఒప్పందాలతో భారీ ఎక్స్‌పోర్ట్ ఆర్డర్లు పట్టండి",
+                "body": "టారిఫ్‌లు తగ్గిన 16 ఎగుమతి రంగాల్లో గ్లోబల్ బయ్యర్లు దక్షిణ భారత తయారీదారుల వైపు చూస్తున్నారు.",
+                "cards": [("CA 18%->0%", "వస్త్రాలు & అపారెల్"), ("CA 20%->0%", "లెదర్ & ఫుట్‌వేర్"), ("US & EU", "జీరో-డ్యూటీ లేన్లు")],
+                "voice_script": "యూఎస్, కెనడా ట్రేడ్ డీల్స్ వల్ల జీరో టారిఫ్ ఎగుమతులు పెరిగాయి. మీ ఫ్యాక్టరీ లోడ్లు సిద్ధంగా ఉన్నాయా?",
+            },
+            {
+                "kicker": "02 / 9,169 ఆడిటెడ్ మేకర్స్",
+                "title": "ఆంధ్ర, తెలంగాణ, తమిళనాడు & కర్ణాటక డైరెక్ట్ ఫ్యాక్టరీ కెపాసిటీ",
+                "body": "తిరుపూర్, ఆంబూరు, గుంటూరు, బెంగళూరు మేకర్లను నేరుగా మర్చంట్ ఎక్స్‌పోర్టర్లతో కలుపుతాము.",
+                "cards": [("9,169", "ఆడిటెడ్ మేకర్స్"), ("16", "ఎగ్జిమ్ ట్రాక్స్"), ("10,365", "వెరిఫైడ్ ఇంపోర్టర్లు")],
+                "voice_script": "తెలుగు రాష్ట్రాలు మరియు దక్షిణ భారతదేశంలోని తొమ్మిది వేల వందకు పైగా ఫ్యాక్టరీలను ఎగుమతిదారులతో కలుపుతాము.",
+            },
+            {
+                "kicker": "03 / 9 ప్రధాన ఎక్స్‌పోర్ట్ రంగాలు",
+                "title": "వస్త్రాలు, లెదర్, సీఫుడ్, ఆటో పార్ట్స్, గ్రానైట్ & మసాలా దినుసులు",
+                "body": "గార్మెంట్స్, ఫ్రోజెన్ మెరైన్, ప్రిసిషన్ ఇంజనీరింగ్, వుడెన్ డెకర్, పసుపు & సోనా మసూరి కన్సాలిడేషన్.",
+                "cards": [("వస్త్రాలు & లెదర్", "తిరుపూర్ · ఆంబూరు"), ("ఆటో & గ్రానైట్", "చెన్నై · కరీంనగర్"), ("పసుపు & బియ్యం", "గుంటూరు · గుత్తి")],
+                "voice_script": "గార్మెంట్స్, లెదర్, సీఫుడ్, గ్రానైట్, పసుపు మరియు బియ్యం డైరెక్ట్ ఫ్యాక్టరీల నుండి కన్సాలిడేట్ చేస్తాము.",
+            },
+            {
+                "kicker": "04 / పోర్ట్ & CFS డెస్క్",
+                "title": "చెన్నై, కృష్ణపట్నం & మంగళూరు ద్వారా FOB / CIF కంటైనర్ సప్లై",
+                "body": "ఎక్స్‌పోర్ట్ ప్యాకేజింగ్, కంటైనర్ స్టఫింగ్, ఫైటోసానిటరీ & ఫ్యాక్టరీ తనిఖీలు ఫ్యాక్టరీ గేట్ నుండి పోర్ట్ వరకు.",
+                "cards": [("చెన్నై", "SEZ & కంటైనర్"), ("కృష్ణపట్నం", "AP బల్క్ పోర్ట్"), ("మంగళూరు", "మెరైన్ & కార్గో")],
+                "voice_script": "చెన్నై, కృష్ణపట్నం, మంగళూరు పోర్టుల ద్వారా ఫ్యాక్టరీ నుండి షిప్ వరకు పూర్తి ఎక్స్‌పోర్ట్ ప్యాకేజింగ్ అందిస్తాము.",
+            },
+            {
+                "kicker": "05 / 24 గంటల్లో ఫ్యాక్టరీ కోట్",
+                "title": "మీ బయ్యర్ టార్గెట్ రేటు, HS కోడ్ & కంటైనర్ సైజు షేర్ చేయండి",
+                "body": "24 గంటల్లోగా ఆడిటెడ్ ఫ్యాక్టరీ స్లాట్లు, శాంపిల్ డిస్పాచ్ మరియు పారదర్శక ఎక్స్-ఫ్యాక్టరీ ధర అందిస్తాము.",
+                "cards": [("LCL / FCL", "కంటైనర్ సౌకర్యం"), ("డైరెక్ట్ శాంపిల్", "ఫ్యాక్టరీ అప్రూవల్"), ("100% ట్రాక్డ్", "ఎక్స్‌పోర్ట్ డాక్స్")],
+                "voice_script": "మీ హెచ్ ఎస్ కోడ్ మరియు కంటైనర్ పరిమాణం షేర్ చేస్తే ఇరవై నాలుగు గంటల్లో కోట్ ఇస్తాము.",
+            },
+            {
+                "kicker": "06 / ఎక్స్‌పోర్ట్ RFQ పంపండి",
+                "title": "ఈ రోజే మీ ఎక్స్‌పోర్ట్ ఆర్డర్ వివరాలను ONSFC కు పంపండి",
+                "body": "వాట్సాప్ +91 9390553301 లేదా మా పోర్టల్‌లో మీ ఎక్స్‌పోర్ట్ రిక్వైర్మెంట్ నమోదు చేయండి.",
+                "cards": ["+91 9390553301", "ఎగ్జిమ్ డెస్క్", "FOB / CIF", "9,169 మేకర్స్", "వేగంగా శాంపిల్", "జీరో రిస్క్"],
+                "voice_script": "మీ ఎగుమతి ఆర్డర్ వివరాలను 9390553301 కి వాట్సాప్ చేయండి లేదా వెబ్ పోర్టల్ చూడండి.",
+            },
+        ],
+    },
+    "div3_byproducts": {
+        "badge": "డివిజన్ 3  |  బయోమాస్ ఫ్యూయల్ & మిల్ బైప్రొడక్ట్స్",
+        "headline": "డైలీ డ్రై వరి ఊక, 90mm బ్రికెట్స్ & వేరుశనగ కట్టె",
+        "subhead": "ఇటుక బట్టీలు, AAC బ్లాక్స్, పేపర్ మిల్లులు & డైరీ ఫార్మ్‌లకు నిరంతర లారీ సప్లై.",
+        "stats": [
+            ("9,187", "ఇండస్ట్రియల్ బయ్యర్లు"),
+            ("3,479", "వరి ఊక ప్లాంట్లు"),
+            ("3,082", "డైరీ & ఫీడ్ యూనిట్లు"),
+        ],
+        "scenes": [
+            {
+                "kicker": "01 / బాయిలర్ ఆగిపోకూడదంటే",
+                "title": "తడి వరి ఊక లేదా పశుగ్రాసం కొరతతో ప్లాంట్ ఆగిపోతోందా?",
+                "body": "బ్రిక్ కిల్న్స్, AAC ప్లాంట్లు, పేపర్ మిల్లులకు తక్కువ తేమతో నిరంతర బాయిలర్ ఫ్యూయల్ అత్యవసరం.",
+                "cards": [("తక్కువ తేమ", "స్థిరమైన హీట్"), ("సంవత్సరం పొడవునా", "మిల్ అగ్రిగేషన్"), ("సకాలంలో", "FOR ఫ్యాక్టరీ గేట్")],
+                "voice_script": "మీ బ్రిక్ కిల్న్ లేదా బాయిలర్ ప్లాంట్‌లో తడి ఊక వల్ల నష్టం వస్తోందా? నాణ్యమైన డ్రై ఊక పొందండి.",
+            },
+            {
+                "kicker": "02 / డ్రై వరి ఊక & వైట్ కోల్",
+                "title": "రోజువారీ డ్రై వరి ఊక, 90mm బ్రికెట్స్ & RHA సిలికా",
+                "body": "ఆంధ్రప్రదేశ్, తెలంగాణ & కర్ణాటక పెద్ద రైస్ మిల్లుల నుండి ప్రతిరోజూ టిప్పర్ & లారీ లోడ్ల సప్లై.",
+                "cards": [("3,479", "ఊక బయ్యర్లు"), ("90mm", "బయోమాస్ బ్రికెట్స్"), ("RHA సిలికా", "ఇండస్ట్రియల్ యాష్")],
+                "voice_script": "ఆంధ్ర, తెలంగాణ రైస్ మిల్లుల నుండి ప్రతిరోజూ పొడి వరి ఊక మరియు తొంభై ఎంఎం బ్రికెట్స్ సప్లై చేస్తాము.",
+            },
+            {
+                "kicker": "03 / వేరుశనగ కట్టె & DOC",
+                "title": "ఎండబెట్టిన వేరుశనగ కట్టె బేల్స్ & కాటన్/గ్రౌండ్‌నట్ DOC",
+                "body": "రాయలసీమ & చిత్రదుర్గ బెల్ట్ నుండి కమర్షియల్ డైరీ ఫార్మ్‌లకు, ఫీడ్ మిల్లులకు ప్రోటీన్ ఫాడర్ బేల్స్.",
+                "cards": [("3,082", "ఫీడ్ & డైరీ ఫార్మ్స్"), ("ఎండబెట్టిన బేల్స్", "గ్రౌండ్‌నట్ హామ్స్"), ("DOC & కేక్", "ఫీడ్ ఫ్యాక్టరీలు")],
+                "voice_script": "డైరీ ఫార్మ్‌లు మరియు పశువుల దాణా మిల్లులకు ఎండబెట్టిన వేరుశనగ కట్టె బేల్స్ మరియు ఆయిల్ కేక్ అందిస్తాము.",
+            },
+            {
+                "kicker": "04 / మిల్ గేట్ నుండి మీ ఫ్యాక్టరీకి",
+                "title": "హైడ్రాలిక్ బేలింగ్ & టార్పాలిన్ కవర్ లారీ డెలివరీ",
+                "body": "తక్కువ రవాణా ఖర్చుతో ఎక్కువ టన్నులు లోడ్ అయ్యేలా ప్యాకింగ్, వేబ్రిడ్జ్ స్లిప్ మరియు పక్కా GST బిల్లు.",
+                "cards": [("10-25 MT", "టిప్పర్ & లారీలు"), ("టార్పాలిన్ సేఫ్", "తేమ రక్షణ"), ("GST రెడీ", "వేబ్రిడ్జ్ స్లిప్")],
+                "voice_script": "హైడ్రాలిక్ బేలింగ్, టార్పాలిన్ కవర్ లారీలతో వేబ్రిడ్జ్ స్లిప్ మరియు జీఎస్టీ బిల్లుతో చేరవేస్తాము.",
+            },
+            {
+                "kicker": "05 / పూర్తి B2B ప్లాంట్ నెట్‌వర్క్",
+                "title": "9,187 ఇండస్ట్రియల్ & అగ్రి ప్రాసెసింగ్ ప్లాంట్లకు సేవలు",
+                "body": "వరి ఊకతో పాటు కొబ్బరి చిప్పల బొగ్గు, ఎక్స్‌పోర్ట్ కార్టన్ బాక్సులు & వుడెన్ ప్యాలెట్స్ కూడా లభ్యం.",
+                "cards": [("బ్రిక్స్ & AAC", "కిల్న్ బాయిలర్స్"), ("పేపర్ & మిల్స్", "స్టీమ్ జనరేషన్"), ("డైరీ & ఫీడ్", "కంపౌండ్ యూనిట్స్")],
+                "voice_script": "తొమ్మిది వేల నూట ఎనభై ఏడు ప్లాంట్లకు బొగ్గు, కార్టన్ బాక్సులు, ప్యాలెట్స్ కూడా సప్లై చేస్తున్నాము.",
+            },
+            {
+                "kicker": "06 / వారపు టన్నులు బుక్ చేయండి",
+                "title": "నెలవారీ వరి ఊక, బ్రికెట్స్ లేదా వేరుశనగ కట్టె లోడ్ ఫిక్స్ చేయండి",
+                "body": "మీ ప్లాంట్ లొకేషన్ మరియు రోజువారీ టన్నులను వాట్సాప్ +91 9390553301 కు పంపి FOR కోట్ పొందండి.",
+                "cards": ["+91 9390553301", "FOR ప్లాంట్ రేట్", "డైలీ డిస్పాచ్", "వేబ్రిడ్జ్ ప్రూఫ్", "ఆలస్యం ఉండదు", "వార్షిక సప్లై"],
+                "voice_script": "మీ ప్లాంట్ ఊరు మరియు రోజువారీ టన్నులను 9390553301 కి వాట్సాప్ చేసి నేటి రేటు తెలుసుకోండి.",
+            },
+        ],
+    },
+}
+
+
+def resolve_track_spec(track_id: str, lang: str = "en") -> Dict[str, Any]:
+    """Return base track colors/metrics merged cleanly with localized titles, cards, and voice scripts."""
+    base = VIDEO_SPECS[track_id]
+    if lang == "en" or track_id not in TELUGU_VIDEO_SPECS:
+        return base
+    loc = TELUGU_VIDEO_SPECS[track_id]
+    merged = dict(base)
+    for k in ("badge", "headline", "subhead", "stats", "scenes"):
+        if k in loc:
+            merged[k] = loc[k]
+    return merged
+
+
 def build_hyperframes_html(
     track_id: str,
     aspect: str,
     duration_sec: float = 45.0,
     scene_index: Optional[int] = None,
+    lang: str = "en",
 ) -> str:
     """Build deterministic HyperFrames-spec HTML for full video or a specific beat scene."""
-    spec = VIDEO_SPECS[track_id]
+    spec = resolve_track_spec(track_id, lang=lang)
+    chrome = LANG_CONFIG.get(lang, LANG_CONFIG["en"])
     w, h = ASPECTS[aspect]
     vertical = aspect == "9x16"
     square = aspect == "1x1"
@@ -235,6 +433,9 @@ def build_hyperframes_html(
     subhead = html.escape(sc["body"]) if scene_index is not None else html.escape(spec["subhead"])
     accent = spec["accent"]
     accent2 = spec["accent2"]
+    cta_title = html.escape(chrome["cta_title"])
+    hub_label = html.escape(chrome["hub_label"])
+    wa_label = html.escape(f"{chrome['wa_prefix']} {WHATSAPP_DISPLAY}")
 
     raw_cards = sc["cards"] if scene_index is not None else spec["stats"]
     norm_cards: List[Tuple[str, str]] = []
@@ -256,25 +457,26 @@ def build_hyperframes_html(
         for c_idx, (val, lbl) in enumerate(norm_cards)
     )
 
-    h1_size = "68px" if vertical else ("58px" if square else "64px")
-    sub_size = "32px" if vertical else ("28px" if square else "29px")
+    is_te = lang == "te"
+    h1_size = ("56px" if is_te else "68px") if vertical else (("48px" if is_te else "58px") if square else ("52px" if is_te else "64px"))
+    sub_size = ("28px" if is_te else "32px") if vertical else (("25px" if is_te else "28px") if square else ("26px" if is_te else "29px"))
     pad_y = "136px" if vertical else ("68px" if square else "62px")
     pad_x = "68px" if vertical else ("70px" if square else "96px")
     stat_cols = "1fr" if vertical else "repeat(3, 1fr)"
     step_label = f"BEAT {idx + 1} / {len(scenes)}"
 
     return f"""<!doctype html>
-<html lang="en">
+<html lang="{html.escape(lang)}">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width={w}, height={h}" />
-    <title>ONSFC {html.escape(track_id)} scene {idx + 1} ({aspect})</title>
+    <title>ONSFC {html.escape(track_id)} scene {idx + 1} ({aspect}, {html.escape(lang)})</title>
     <style>
       * {{ box-sizing: border-box; }}
       html, body {{
         margin: 0; padding: 0; width: {w}px; height: {h}px; overflow: hidden;
         background: #060b14; color: #f8fafc;
-        font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+        font-family: "Nirmala UI", "Gautami", "Noto Sans Telugu", "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
       }}
       #root {{ position: relative; width: {w}px; height: {h}px; overflow: hidden; }}
       .bg-layer {{
@@ -333,7 +535,7 @@ def build_hyperframes_html(
       <section id="main-scene" class="clip" data-start="0" data-duration="{duration_sec}" data-track-index="1">
         <div class="top-bar" id="el-top">
           <div class="brand"><span class="brand-dot"></span>ONSFC AGRI SOLUTIONS</div>
-          <div style="font-size:20px;color:#94a3b8;font-weight:700;">GOOTY HUB  |  {step_label}</div>
+          <div style="font-size:20px;color:#94a3b8;font-weight:700;">{hub_label}  |  {step_label}</div>
         </div>
         <div id="el-hero">
           <div class="badge">{kicker}</div>
@@ -343,10 +545,10 @@ def build_hyperframes_html(
         <div class="stats-grid" id="el-stats">{stat_cards_html}</div>
         <div class="cta-box" id="el-cta">
           <div>
-            <div class="cta-title">Direct Sample Bag, Lorry or Container Quote</div>
+            <div class="cta-title">{cta_title}</div>
             <div class="cta-url">{PORTAL_DISPLAY}</div>
           </div>
-          <div class="cta-phone">WhatsApp {WHATSAPP_DISPLAY}</div>
+          <div class="cta-phone">{wa_label}</div>
         </div>
       </section>
       <div class="progress-wrap"><div class="progress-fill" id="progress-fill"></div></div>
@@ -586,9 +788,10 @@ def render_multiscene_cut(
     vid_dir: Path,
     src_dir: Path,
     fps: int = 24,
-    voice: str = "en-IN-PrabhatNeural",
-    rate: str = "+6%",
+    voice: Optional[str] = None,
+    rate: Optional[str] = None,
     use_voice: bool = True,
+    lang: str = "en",
 ) -> Dict[str, Any]:
     """Snapshot HyperFrames scenes in Chromium and assemble fast voiced multi-scene MP4 + SRT via FFmpeg."""
     from playwright.sync_api import sync_playwright
@@ -600,13 +803,18 @@ def render_multiscene_cut(
     total_sec = prof["total_sec"]
     w, h = ASPECTS[aspect]
 
-    scenes = VIDEO_SPECS[track_id]["scenes"]
+    lcfg = LANG_CONFIG.get(lang, LANG_CONFIG["en"])
+    use_tts_voice = voice or lcfg["voice"]
+    use_tts_rate = rate or lcfg["rate"]
+    lang_suffix = "" if lang == "en" else f"_{lang}"
+
+    scenes = resolve_track_spec(track_id, lang=lang)["scenes"]
     scene_indices = select_scene_indices(len(scenes), n_scenes)
 
     vid_dir.mkdir(parents=True, exist_ok=True)
-    comp_dir = src_dir / f"{track_id}_{aspect}_{cut}"
+    comp_dir = src_dir / f"{track_id}{lang_suffix}_{aspect}_{cut}"
     comp_dir.mkdir(parents=True, exist_ok=True)
-    stem = f"onsfc_{track_id}_{aspect}_{cut}_{int(total_sec)}s"
+    stem = f"onsfc_{track_id}{lang_suffix}_{aspect}_{cut}_{int(total_sec)}s"
     out_mp4 = vid_dir / f"{stem}.mp4"
     out_srt = vid_dir / f"{stem}.srt"
     out_srt.write_text(build_srt_from_scenes(scenes, scene_indices, scene_dur, fade_dur), encoding="utf-8")
@@ -621,7 +829,7 @@ def render_multiscene_cut(
                 for pos, s_idx in enumerate(scene_indices):
                     html_file = comp_dir / f"scene_{pos + 1}.html"
                     html_file.write_text(
-                        build_hyperframes_html(track_id, aspect, duration_sec=total_sec, scene_index=s_idx),
+                        build_hyperframes_html(track_id, aspect, duration_sec=total_sec, scene_index=s_idx, lang=lang),
                         encoding="utf-8",
                     )
                     page.goto(html_file.resolve().as_uri(), wait_until="load")
@@ -635,7 +843,7 @@ def render_multiscene_cut(
         voice_tracks: List[Tuple[Path, float]] = []
         if use_voice:
             voice_tracks = synthesize_scene_voices(
-                scenes, scene_indices, tmp_dir, scene_dur, fade_dur, voice=voice, rate=rate
+                scenes, scene_indices, tmp_dir, scene_dur, fade_dur, voice=use_tts_voice, rate=use_tts_rate
             )
 
         cmd = build_multiscene_ffmpeg_command(
@@ -647,53 +855,57 @@ def render_multiscene_cut(
 
     return {
         "track_id": track_id,
+        "lang": lang,
         "aspect": aspect,
         "cut": cut,
         "duration_sec": total_sec,
         "resolution": f"{w}x{h}",
         "scenes": len(scene_indices),
         "voiced_beats": len(voice_tracks),
-        "voice": voice if voice_tracks else "silent",
+        "voice": use_tts_voice if voice_tracks else "silent",
         "mp4_path": str(out_mp4),
         "srt_path": str(out_srt),
         "size_bytes": out_mp4.stat().st_size,
     }
 
 
-def render_ad_poster(track_id: str, vid_dir: Path, src_dir: Path) -> Dict[str, Any]:
-    """Render 1080x1080 Meta & LinkedIn ad card PNG cleanly from HyperFrames scene 1."""
+def render_ad_poster(track_id: str, vid_dir: Path, src_dir: Path, lang: str = "en") -> Dict[str, Any]:
+    """Render 1080x1080 Meta & LinkedIn ad card PNG cleanly from HyperFrames scene."""
     from playwright.sync_api import sync_playwright
 
+    lang_suffix = "" if lang == "en" else f"_{lang}"
     vid_dir.mkdir(parents=True, exist_ok=True)
-    comp_dir = src_dir / f"{track_id}_1x1_poster"
+    comp_dir = src_dir / f"{track_id}{lang_suffix}_1x1_poster"
     comp_dir.mkdir(parents=True, exist_ok=True)
     html_file = comp_dir / "index.html"
-    html_file.write_text(build_hyperframes_html(track_id, "1x1", duration_sec=1.0, scene_index=2), encoding="utf-8")
-    out_png = vid_dir / f"onsfc_{track_id}_1080x1080_ad.png"
+    # duration_sec=5.0 ensures all 3 stat cards and bottom CTA (threshold >= 1.95s) render at full opacity
+    html_file.write_text(build_hyperframes_html(track_id, "1x1", duration_sec=5.0, scene_index=2, lang=lang), encoding="utf-8")
+    out_png = vid_dir / f"onsfc_{track_id}{lang_suffix}_1080x1080_ad.png"
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         try:
             page = browser.new_page(viewport={"width": 1080, "height": 1080}, device_scale_factor=1)
             page.goto(html_file.resolve().as_uri(), wait_until="load")
-            page.evaluate("() => window.__timelines['main'].seek(1.0)")
+            page.evaluate("() => window.__timelines['main'].seek(5.0)")
             page.screenshot(path=str(out_png), type="png")
         finally:
             browser.close()
 
-    return {"track_id": track_id, "png_path": str(out_png), "size_bytes": out_png.stat().st_size}
+    return {"track_id": track_id, "lang": lang, "png_path": str(out_png), "size_bytes": out_png.stat().st_size}
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="ONSFC HyperFrames + FFmpeg Zero-Cost Multi-Scene Video Renderer")
     parser.add_argument("--track", choices=sorted(VIDEO_SPECS.keys()), default="")
     parser.add_argument("--all-tracks", action="store_true", help="Build all 3 division videos")
+    parser.add_argument("--lang", choices=sorted(LANG_CONFIG.keys()), default="en", help="Language profile (en=English, te=Telugu)")
     parser.add_argument("--aspect", choices=["9x16", "16x9", "both"], default="9x16")
     parser.add_argument("--cut", choices=["short", "long", "both"], default="both", help="short=45s (<60s), long=68s (>60s)")
     parser.add_argument("--with-posters", action="store_true", help="Also render 1080x1080 Meta/LinkedIn ad PNG cards")
     parser.add_argument("--fps", type=int, default=24)
-    parser.add_argument("--voice", default="en-IN-PrabhatNeural", help="Free Edge-TTS voice name (e.g. en-IN-PrabhatNeural, en-IN-NeerjaNeural)")
-    parser.add_argument("--rate", default="+6%", help="Edge-TTS speech rate adjustment (default +6%%)")
+    parser.add_argument("--voice", default="", help="Override Edge-TTS voice (defaults per --lang: en-IN-PrabhatNeural / te-IN-MohanNeural)")
+    parser.add_argument("--rate", default="", help="Override Edge-TTS speech rate adjustment")
     parser.add_argument("--no-voice", action="store_true", help="Render silent stereo AAC instead of Edge-TTS narration")
     parser.add_argument("--html-only", action="store_true", help="Only generate HyperFrames HTML compositions")
     args = parser.parse_args()
@@ -707,25 +919,26 @@ def main() -> int:
     day_dir = SOCIAL_DIR / today_str
     src_dir = day_dir / "video_src"
     vid_dir = day_dir / "videos"
+    lang_suffix = "" if args.lang == "en" else f"_{args.lang}"
 
     rendered_videos: List[Dict[str, Any]] = []
     rendered_posters: List[Dict[str, Any]] = []
 
     for tid in tracks:
         if args.with_posters and not args.html_only:
-            rendered_posters.append(render_ad_poster(tid, vid_dir, src_dir))
+            rendered_posters.append(render_ad_poster(tid, vid_dir, src_dir, lang=args.lang))
         for cut in cuts:
             prof = CUT_PROFILES[cut]
             for asp in aspects:
                 if args.html_only:
-                    comp_dir = src_dir / f"{tid}_{asp}_{cut}"
+                    comp_dir = src_dir / f"{tid}{lang_suffix}_{asp}_{cut}"
                     comp_dir.mkdir(parents=True, exist_ok=True)
                     h_path = comp_dir / "scene_1.html"
                     h_path.write_text(
-                        build_hyperframes_html(tid, asp, duration_sec=prof["total_sec"], scene_index=0),
+                        build_hyperframes_html(tid, asp, duration_sec=prof["total_sec"], scene_index=0, lang=args.lang),
                         encoding="utf-8",
                     )
-                    rendered_videos.append({"track_id": tid, "aspect": asp, "cut": cut, "html": str(h_path)})
+                    rendered_videos.append({"track_id": tid, "lang": args.lang, "aspect": asp, "cut": cut, "html": str(h_path)})
                 else:
                     rendered_videos.append(
                         render_multiscene_cut(
@@ -735,9 +948,10 @@ def main() -> int:
                             vid_dir,
                             src_dir,
                             fps=args.fps,
-                            voice=args.voice,
-                            rate=args.rate,
+                            voice=args.voice or None,
+                            rate=args.rate or None,
                             use_voice=not args.no_voice,
+                            lang=args.lang,
                         )
                     )
 
