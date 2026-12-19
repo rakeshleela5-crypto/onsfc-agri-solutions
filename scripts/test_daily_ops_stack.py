@@ -234,6 +234,9 @@ class DailyOpsStackTests(unittest.TestCase):
         dist_pin, src_pin = bgc.infer_distance_km("", "Some Village, Andhra Pradesh 516309", {})
         self.assertEqual(src_pin, "PIN3:Kadapa_Dist")
         self.assertLess(dist_pin, 200.0)
+        dist_blr, src_blr = bgc.infer_distance_km("", "Electronic City, Bengaluru 560100", {})
+        self.assertEqual(src_blr, "CITY:Bengaluru")
+        self.assertLess(dist_blr, 300.0)
         with tempfile.TemporaryDirectory() as tmp:
             env_p = Path(tmp) / ".env"
             env_p.write_text("OTHER_KEY=123\nTWENTY_API_KEY=old\n", encoding="utf-8")

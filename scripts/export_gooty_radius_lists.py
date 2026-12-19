@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
-ONSFC Complete 3-Division Radius List Exporter (0-50 km 1-Hour Drive & 0-200 km Regional).
+ONSFC Complete 3-Division Radius List Exporter (0-50 km, 0-200 km, & 0-300 km).
 
-Exports two cleanly separated directory bundles under data/launch_packs/:
+Exports cleanly separated directory bundles under data/launch_packs/:
   1. data/launch_packs/gooty_0_50km/   (1-hour drive around Gooty NH-44 Hub)
   2. data/launch_packs/gooty_0_200km/  (Regional corridor around Gooty NH-44 Hub)
+  3. data/launch_packs/gooty_0_300km/  (Overnight highway corridor: +Bengaluru, Hyderabad, Tirupati)
 
 Each bundle covers ALL 3 Divisions in full:
   - Division 1: Mobile-Verified Core Buyers + Landline/Email-Only Buyers + Named Strategic B2B Anchors
@@ -125,7 +126,7 @@ def _clean_name_key(title: str) -> str:
 
 def _collect_all_buckets(
     onsfc_db: pathlib.Path = bgc.ONSFC_DB,
-    max_radius_km: int = 200,
+    max_radius_km: int = 300,
     dedup_core_mobiles: bool = True,
 ) -> Dict[str, List[List[Any]]]:
     """Read all Division 1, Division 2, and Division 3 buyer pools up to max_radius_km once."""
@@ -449,21 +450,23 @@ def export_radius_bundle(
 def export_both_lists(
     onsfc_db: pathlib.Path = bgc.ONSFC_DB,
     launch_root: pathlib.Path = ROOT / "data" / "launch_packs",
+    radii: Sequence[Tuple[int, str, str]] = (
+        (50, "1-Hour Drive List", "gooty_0_50km"),
+        (200, "Regional Corridor List", "gooty_0_200km"),
+        (300, "Overnight Highway Corridor List", "gooty_0_300km"),
+    ),
 ) -> Dict[str, Any]:
-    buckets = _collect_all_buckets(onsfc_db=onsfc_db, max_radius_km=200, dedup_core_mobiles=True)
-    res_50 = export_radius_bundle(
-        50,
-        "1-Hour Drive List",
-        buckets,
-        launch_root / "gooty_0_50km",
-    )
-    res_200 = export_radius_bundle(
-        200,
-        "Regional Corridor List",
-        buckets,
-        launch_root / "gooty_0_200km",
-    )
-    return {"list_0_50km": res_50, "list_0_200km": res_200}
+    max_r = max(r[0] for r in radii)
+    buckets = _collect_all_buckets(onsfc_db=onsfc_db, max_radius_km=max_r, dedup_core_mobiles=True)
+    results: Dict[str, Any] = {}
+    for radius_km, label, folder in radii:
+        results[f"list_0_{radius_km}km"] = export_radius_bundle(
+            radius_km,
+            label,
+            buckets,
+            launch_root / folder,
+        )
+    return results
 
 
 if __name__ == "__main__":
