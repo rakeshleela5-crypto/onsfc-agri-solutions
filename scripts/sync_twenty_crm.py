@@ -25,9 +25,11 @@ from typing import Any, Dict, List, Optional, Tuple
 
 ROOT = Path(r"C:\Users\rakes\.gemini\antigravity\scratch\onsfc-agri-solutions")
 CALL_SHEET_CSV = ROOT / "data" / "launch_packs" / "ONSFC_Day2_Staff_Priority_Call_Sheet.csv"
+CALL_SHEET_200KM_CSV = ROOT / "data" / "launch_packs" / "ONSFC_Gooty_200km_Priority_Call_Sheet.csv"
 ONSFC_DB = ROOT / "data" / "onsfc_database.db"
 SELLBIRD_DB = Path(r"C:\Users\rakes\.gemini\antigravity\scratch\sellbird\data\sellbird.db")
 CRM_OUT_DIR = ROOT / "data" / "crm"
+REPO_ENV_FILE = ROOT / ".env"
 TWENTY_ENV_FILE = Path(r"C:\Users\rakes\antigravity-tools\agency-stack\twenty\packages\twenty-docker\.env")
 
 
@@ -47,9 +49,10 @@ def collect_active_deals(
     call_sheet_path: Path = CALL_SHEET_CSV,
     onsfc_db_path: Path = ONSFC_DB,
     sellbird_db_path: Path = SELLBIRD_DB,
-    max_items: int = 120,
+    max_items: int = 150,
+    extra_call_sheets: Optional[List[Path]] = None,
 ) -> List[Dict[str, str]]:
-    """Gather deduplicated active deals (P0 callbacks, sample RFQs, call-sheet & qualified)."""
+    """Gather deduplicated active deals (P0 callbacks, 200km sheet, sample RFQs, & qualified)."""
     seen_keys = set()
     deals: List[Dict[str, str]] = []
 
@@ -86,23 +89,32 @@ def collect_active_deals(
             "source": source,
         })
 
-    # 1. Verified P0/P1/P2 daily priority staff call sheet (includes P0_HOT_CALLBACK replies)
-    if call_sheet_path.exists():
-        with call_sheet_path.open("r", encoding="utf-8-sig", newline="") as fh:
+    # 1. Verified P0/P1/P2 daily priority staff call sheets (including P0 replies & 0-200 km sheet)
+    sheet_paths: List[Path] = []
+    if extra_call_sheets is not None:
+        sheet_paths.extend(extra_call_sheets)
+    elif call_sheet_path == CALL_SHEET_CSV and CALL_SHEET_200KM_CSV.exists():
+        sheet_paths.append(CALL_SHEET_200KM_CSV)
+    sheet_paths.append(call_sheet_path)
+
+    for sheet_p in sheet_paths:
+        if not sheet_p.exists():
+            continue
+        with sheet_p.open("r", encoding="utf-8-sig", newline="") as fh:
             for row in csv.DictReader(fh):
                 prio = (row.get("priority") or "P2").strip()
-                stage = "PROPOSAL" if prio == "P0_HOT_CALLBACK" else "NEW"
+                stage = "PROPOSAL" if prio.startswith("P0_") else "NEW"
                 add_deal(
                     name=row.get("company_name") or "",
                     stage=stage,
                     priority=prio,
                     division=row.get("division") or "",
                     phone=row.get("call_number") or "",
-                    email="",
+                    email=row.get("email") or "",
                     offer=row.get("suggested_offer") or "ONSFC Wholesale Commodity Supply",
                     state_region=row.get("state_region") or "",
                     notes=f"[{row.get('segment', '')}] {row.get('local_call_script', '')}",
-                    source="call_sheet",
+                    source=sheet_p.stem,
                 )
 
     # 2. Sample RFQs from onsfc_database.db
@@ -197,11 +209,30 @@ def load_twenty_api_key() -> str:
     env_k = os.environ.get("TWENTY_API_KEY", "").strip()
     if env_k:
         return env_k
-    if TWENTY_ENV_FILE.exists():
-        for line in TWENTY_ENV_FILE.read_text(encoding="utf-8", errors="ignore").splitlines():
-            if line.strip().startswith("TWENTY_API_KEY="):
-                return line.split("=", 1)[1].strip().strip("'\"")
+    for env_file in (REPO_ENV_FILE, TWENTY_ENV_FILE):
+        if env_file.exists():
+            for line in env_file.read_text(encoding="utf-8", errors="ignore").splitlines():
+                if line.strip().startswith("TWENTY_API_KEY="):
+                    val = line.split("=", 1)[1].strip().strip("'\"")
+                    if val:
+                        return val
     return ""
+
+
+def save_twenty_api_key(token: str, env_file: Path = REPO_ENV_FILE) -> Path:
+    """Persist TWENTY_API_KEY into the gitignored repo .env file cleanly."""
+    clean = token.strip()
+    if not clean:
+        raise ValueError("Empty TWENTY_API_KEY cannot be saved.")
+    lines: List[str] = []
+    if env_file.exists():
+        lines = [
+            ln for ln in env_file.read_text(encoding="utf-8", errors="ignore").splitlines()
+            if not ln.strip().startswith("TWENTY_API_KEY=")
+        ]
+    lines.append(f"TWENTY_API_KEY={clean}")
+    env_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return env_file
 
 
 def api_request(base_url: str, token: str, method: str, path: str, payload: Optional[Dict[str, Any]] = None) -> Tuple[int, Any]:
@@ -272,10 +303,17 @@ def main() -> int:
     parser.add_argument("--api-url", default="http://127.0.0.1:3001")
     parser.add_argument("--export-csv", action="store_true", help="Export active companies & deals CSVs")
     parser.add_argument("--sync-api", action="store_true", help="Push new active companies & opportunities to Twenty REST API")
+    parser.add_argument("--save-key", default="", help="Save Twenty API Bearer token to gitignored .env before syncing")
     args = parser.parse_args()
+
+    saved_to: Optional[str] = None
+    if args.save_key.strip():
+        saved_to = str(save_twenty_api_key(args.save_key))
 
     deals = collect_active_deals()
     result: Dict[str, Any] = {"active_deals_collected": len(deals)}
+    if saved_to:
+        result["saved_key_env"] = saved_to
     if args.export_csv or not args.sync_api:
         result["csv_export"] = export_twenty_csvs(deals)
     if args.sync_api:

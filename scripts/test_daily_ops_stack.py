@@ -19,6 +19,7 @@ import run_morning_market_watch as rmw  # noqa: E402
 import run_social_publisher as rsp  # noqa: E402
 import render_onsfc_promos as rop  # noqa: E402
 import sync_twenty_crm as stc  # noqa: E402
+import build_gooty_200km_call_sheet as bgc  # noqa: E402
 
 
 class DailyOpsStackTests(unittest.TestCase):
@@ -222,6 +223,21 @@ class DailyOpsStackTests(unittest.TestCase):
             self.assertTrue(rdo.should_replenish_queue(40, 50, {"sent": 50, "aborted_connection_closed": 0}))
             self.assertFalse(rdo.should_replenish_queue(60, 50, {"sent": 20, "aborted_connection_closed": 0}))
             self.assertFalse(rdo.should_replenish_queue(10, 50, {"sent": 5, "aborted_connection_closed": 1}))
+
+    def test_gooty_200km_geo_filter_and_twenty_env_save(self) -> None:
+        self.assertEqual(bgc.norm10("+91 93905-53301"), "9390553301")
+        self.assertEqual(bgc.norm10("080-29780111"), "")
+        dist_kurnool, src = bgc.infer_distance_km("9999999999", "C Camp, Gooty Rd, Kurnool, Andhra Pradesh", {})
+        self.assertEqual(src, "CITY:Kurnool")
+        self.assertGreater(dist_kurnool, 70.0)
+        with tempfile.TemporaryDirectory() as tmp:
+            env_p = Path(tmp) / ".env"
+            env_p.write_text("OTHER_KEY=123\nTWENTY_API_KEY=old\n", encoding="utf-8")
+            stc.save_twenty_api_key("new_tok_abc", env_file=env_p)
+            txt = env_p.read_text(encoding="utf-8")
+            self.assertIn("OTHER_KEY=123", txt)
+            self.assertIn("TWENTY_API_KEY=new_tok_abc", txt)
+            self.assertNotIn("old", txt)
 
 
 if __name__ == "__main__":
