@@ -144,6 +144,13 @@ PIN3_DISTRICT_COORDS: Dict[str, Tuple[float, float, str]] = {
     "517": (13.629, 79.419, "Tirupati_Chittoor"),
     "635": (12.741, 77.825, "Hosur_Krishnagiri"),
     "632": (12.916, 79.132, "Vellore_Dist"),
+    "501": (17.250, 78.300, "RangaReddy_Dist"),
+    "502": (17.619, 78.082, "Sangareddy_Medak"),
+    "508": (17.057, 79.268, "Nalgonda_Miryalaguda"),
+    "523": (15.505, 80.049, "Prakasam_Ongole"),
+    "524": (14.443, 79.986, "Nellore_Krishnapatnam"),
+    "585": (17.329, 76.834, "Kalaburagi_Dist"),
+    "573": (13.007, 76.100, "Hassan_Dist"),
 }
 
 HOSTEL_NOISE_CAT_RE = re.compile(
@@ -213,7 +220,7 @@ def infer_distance_km(
                 best = (d, f"CITY:{town.title()}")
     if best:
         return best
-    m_pin = re.search(r"\b(5\d{5})\b", low)
+    m_pin = re.search(r"\b([56]\d{5})\b", low)
     if m_pin and m_pin.group(1)[:3] in PIN3_DISTRICT_COORDS:
         la, lo, dname = PIN3_DISTRICT_COORDS[m_pin.group(1)[:3]]
         return haversine_km(GOOTY_LAT, GOOTY_LON, la, lo), f"PIN3:{dname}"
