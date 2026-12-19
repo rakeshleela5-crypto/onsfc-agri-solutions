@@ -138,13 +138,13 @@ def _collect_all_buckets(
     for grp, title, cat, m10, wa, phone, emails, web, rr, rc, addr, link, lat, lon in conn.execute(
         "SELECT onsfc_buyer_group, title, category, mobile_10_digit, whatsapp_e164, phone, "
         "emails, website, review_rating, review_count, address, link, latitude, longitude "
-        "FROM live_verified_leads WHERE latitude IS NOT NULL AND longitude IS NOT NULL"
+        "FROM live_verified_leads"
     ).fetchall():
+        p10 = bgc.norm10(m10 or wa)
         try:
             dist = bgc.haversine_km(bgc.GOOTY_LAT, bgc.GOOTY_LON, float(lat), float(lon))
         except Exception:
-            continue
-        p10 = bgc.norm10(m10 or wa)
+            dist, _ = bgc.infer_distance_km("", f"{title or ''} {addr or ''}", {})
         p_any = p10 or bgc.norm10(phone)
         if p_any:
             gps_lookup[p_any] = dist

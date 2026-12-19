@@ -85,6 +85,27 @@ TOWN_COORDS: Dict[str, Tuple[float, float]] = {
     "bagepalli": (13.786, 77.791),
     "chikkaballapur": (13.435, 77.732),
     "madhugiri": (13.661, 77.211),
+    "hindupuram": (13.829, 77.493),
+    "gollapuram": (13.770, 77.520),
+    "rapthadu": (14.618, 77.611),
+    "yerraguntla": (14.636, 78.538),
+    "rayadurgam": (14.697, 76.854),
+    "sandur": (15.087, 76.544),
+    "karatagi": (15.622, 76.549),
+    "banaganapalle": (15.317, 78.227),
+    "banaganepalli": (15.317, 78.227),
+    "midtur": (15.774, 78.308),
+    "kallur": (15.792, 78.021),
+    "kalluru": (15.792, 78.021),
+    "gajulapalli": (15.442, 78.600),
+}
+
+PIN3_DISTRICT_COORDS: Dict[str, Tuple[float, float, str]] = {
+    "515": (14.682, 77.601, "Anantapur_Dist"),
+    "518": (15.828, 78.037, "Kurnool_Dist"),
+    "516": (14.467, 78.824, "Kadapa_Dist"),
+    "583": (15.139, 76.921, "Ballari_Dist"),
+    "584": (16.208, 77.346, "Raichur_Dist"),
 }
 
 HOSTEL_NOISE_CAT_RE = re.compile(
@@ -152,7 +173,13 @@ def infer_distance_km(
             d = haversine_km(GOOTY_LAT, GOOTY_LON, la, lo)
             if best is None or d < best[0]:
                 best = (d, f"CITY:{town.title()}")
-    return best if best else (9999.0, "unknown")
+    if best:
+        return best
+    m_pin = re.search(r"\b(5\d{5})\b", low)
+    if m_pin and m_pin.group(1)[:3] in PIN3_DISTRICT_COORDS:
+        la, lo, dname = PIN3_DISTRICT_COORDS[m_pin.group(1)[:3]]
+        return haversine_km(GOOTY_LAT, GOOTY_LON, la, lo), f"PIN3:{dname}"
+    return (9999.0, "unknown")
 
 
 def fetch_evolution_replies(onsfc_db: pathlib.Path) -> List[Dict[str, str]]:
