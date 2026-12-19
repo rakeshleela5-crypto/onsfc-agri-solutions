@@ -20,6 +20,7 @@ import run_social_publisher as rsp  # noqa: E402
 import render_onsfc_promos as rop  # noqa: E402
 import sync_twenty_crm as stc  # noqa: E402
 import build_gooty_200km_call_sheet as bgc  # noqa: E402
+import export_gooty_radius_lists as egr  # noqa: E402
 
 
 class DailyOpsStackTests(unittest.TestCase):
@@ -238,6 +239,18 @@ class DailyOpsStackTests(unittest.TestCase):
             self.assertIn("OTHER_KEY=123", txt)
             self.assertIn("TWENTY_API_KEY=new_tok_abc", txt)
             self.assertNotIn("old", txt)
+
+            buckets = {
+                "core": [[12.5, "Group A", "Alpha Traders", "Kirana", "+919900112233", "9900112233", "", "", "4.5", 10, "Gooty", ""]],
+                "husk": [[25.0, "GPS_EXACT", "Tier 5", "AP", "Telugu", "Brick Works", "Brick", "+919900112244", "", "", "Husk", "", 5, "Tadipatri", ""]],
+                "haulm": [[180.0, "GPS_EXACT", "Tier 1A", "KA", "Kannada", "Dairy Co", "Dairy", "+919900112255", "", "", "Haulms", "", 8, "Bellary", ""]],
+            }
+            r50 = egr.export_radius_bundle(50, "1-Hour Drive List", buckets, Path(tmp) / "out50")
+            r200 = egr.export_radius_bundle(200, "Regional List", buckets, Path(tmp) / "out200")
+            self.assertEqual((r50["core_mobile_unique"], r50["rice_husk_buyers"], r50["groundnut_haulm_buyers"]), (1, 1, 0))
+            self.assertEqual((r200["core_mobile_unique"], r200["rice_husk_buyers"], r200["groundnut_haulm_buyers"]), (1, 1, 1))
+            self.assertTrue(Path(r50["xlsx"]).exists())
+            self.assertTrue(Path(r200["xlsx"]).exists())
 
 
 if __name__ == "__main__":
