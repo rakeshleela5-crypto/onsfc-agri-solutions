@@ -21,6 +21,7 @@ import render_onsfc_promos as rop  # noqa: E402
 import sync_twenty_crm as stc  # noqa: E402
 import build_gooty_200km_call_sheet as bgc  # noqa: E402
 import export_gooty_radius_lists as egr  # noqa: E402
+import export_by_division_ranges as ebd  # noqa: E402
 
 
 class DailyOpsStackTests(unittest.TestCase):
@@ -271,6 +272,26 @@ class DailyOpsStackTests(unittest.TestCase):
             )
             self.assertTrue(Path(r50["xlsx"]).exists())
             self.assertTrue(Path(r200["xlsx"]).exists())
+
+            by_div_buckets = {
+                "core": [
+                    [12.5, "Group A: Wholesale Rice, Dal, Grain, Spice, Seeds & Kirana Stockist", "Alpha Traders", "Kirana", "+919900112233", "9900112233", "", "", "4.5", 10, "Gooty", ""],
+                    [75.0, "Group B: Hostel, PG Mess, School, Hotel & Wedding Caterer", "Beta Hostel", "Hostel", "+919900112299", "9900112299", "", "", "4.1", 5, "Kurnool", ""],
+                ],
+                "div1_landline": [[20.0, "Group B: Hostel, PG Mess, School, Hotel & Wedding Caterer", "Govt Hostel", "Hostel", "", "08552-222222", "hostel@ap.gov.in", "", "", 0, "Gooty", ""]],
+                "div1_b2b": [[30.0, "CITY:Guntakal", "B2B-1", "Tier 1", "SCR Mess", "Rail", "Guntakal", "AP", "Rice", "10MT", "Station", "Sr DME", 0]],
+                "div2_exim": [[240.0, "CITY:Bengaluru", "US/India EXIM", "Track 2", "KA", "English", "Spice Exports", "Spice", "+919900112266", "", "", "", 2, "Bengaluru", ""]],
+                "husk": [[25.0, "GPS_EXACT", "Tier 5", "AP", "Telugu", "Brick Works", "Brick", "+919900112244", "", "", "Husk", "", 5, "Tadipatri", ""]],
+                "haulm": [[180.0, "GPS_EXACT", "Tier 1A", "KA", "Kannada", "Dairy Co", "Dairy", "+919900112255", "", "", "Haulms", "", 8, "Bellary", ""]],
+                "div3_rha_doc": [[25.0, "GPS_EXACT", "Oilseed DOC", "AP", "Telugu", "Brick Works", "Brick", "+919900112244", "", "", "RHA", "", 5, "Tadipatri", ""]],
+                "div3_b2b_cfs": [[260.0, "CITY:Hyderabad", "Cartons", "TS", "Telugu", "Freight Co", "Logistics", "+919900112288", "", "", "CFS", "", 6, "Hyderabad", ""]],
+            }
+            res_div = ebd.export_all_divisions_by_range(out_root=Path(tmp) / "by_div", buckets=by_div_buckets)
+            self.assertEqual(res_div["division_1_core_domestic_agri"]["0_50km"]["counts"]["1_GroupA_Kirana_Wholesale"], 1)
+            self.assertEqual(res_div["division_1_core_domestic_agri"]["0_100km"]["counts"]["2_GroupB_Hostels_Hotels"], 1)
+            self.assertEqual(res_div["division_2_bilateral_exim"]["0_300km"]["counts"]["2_US_India_Agri_EXIM"], 1)
+            self.assertEqual(res_div["division_3_agro_byproducts_biomass_cfs"]["0_300km"]["counts"]["1_All_Div3_Deduped"], 3)
+            self.assertTrue(Path(res_div["division_3_agro_byproducts_biomass_cfs"]["0_50km"]["xlsx"]).exists())
 
 
 if __name__ == "__main__":
