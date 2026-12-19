@@ -372,6 +372,19 @@ def fetch_active_outbox_emails(cur: sqlite3.Cursor) -> set[str]:
     return {str(r[0]).lower() for r in rows if r[0]}
 
 
+def demote_stale_approved_sequences(cur: sqlite3.Cursor, cutoff_utc: str) -> int:
+    """Move overdue/leftover cold sequence drafts to pending_review so only balanced daily batches auto-send."""
+    cur.execute(
+        """
+        UPDATE outbox
+        SET status = 'pending_review', updated_at = ?
+        WHERE status = 'approved' AND kind = 'sequence' AND (send_at IS NULL OR send_at <= ?)
+        """,
+        (cutoff_utc, cutoff_utc),
+    )
+    return cur.rowcount or 0
+
+
 async def stage_balanced_50_sellbird(send_at_utc: str | None = None, force_replace_future: bool = True) -> Dict[str, object]:
     cfg = load_config()
     footer = "\n".join(compliance_footer_lines(cfg))
@@ -385,6 +398,7 @@ async def stage_balanced_50_sellbird(send_at_utc: str | None = None, force_repla
     target_send_at = send_at_utc or compute_next_930am_ist_utc()
 
     if force_replace_future:
+        demote_stale_approved_sequences(cur, now_utc)
         cur.execute("DELETE FROM outbox WHERE status = 'approved' AND send_at > ?", (now_utc,))
 
     existing_emails = fetch_active_outbox_emails(cur)

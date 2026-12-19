@@ -164,19 +164,26 @@ class DailyOpsStackTests(unittest.TestCase):
             import sqlite3
             dbp = tdir / "test_outbox.db"
             conn = sqlite3.connect(str(dbp))
-            conn.execute("CREATE TABLE outbox (to_email TEXT, status TEXT)")
+            conn.execute("CREATE TABLE outbox (to_email TEXT, status TEXT, kind TEXT, send_at TEXT, updated_at TEXT)")
             conn.executemany(
-                "INSERT INTO outbox (to_email, status) VALUES (?, ?)",
+                "INSERT INTO outbox (to_email, status, kind, send_at, updated_at) VALUES (?, ?, ?, ?, ?)",
                 [
-                    ("sent@example.com", "sent"),
-                    ("approved@example.com", "approved"),
-                    ("draft@example.com", "pending_review"),
-                    ("cancelled@example.com", "cancelled"),
+                    ("sent@example.com", "sent", "sequence", "2026-12-17T04:00:00", ""),
+                    ("approved@example.com", "approved", "sequence", "2026-12-17T04:00:00", ""),
+                    ("future@example.com", "approved", "sequence", "2026-12-20T04:00:00", ""),
+                    ("draft@example.com", "pending_review", "sequence", "2026-12-18T04:00:00", ""),
+                    ("cancelled@example.com", "cancelled", "sequence", "2026-12-18T04:00:00", ""),
                 ],
             )
             active = rdo.fetch_active_outbox_emails(conn.cursor())
+            self.assertEqual(active, {"sent@example.com", "approved@example.com", "future@example.com"})
+            demoted = rdo.demote_stale_approved_sequences(conn.cursor(), "2026-12-19T05:00:00")
+            self.assertEqual(demoted, 1)
+            self.assertEqual(
+                rdo.fetch_active_outbox_emails(conn.cursor()),
+                {"sent@example.com", "future@example.com"},
+            )
             conn.close()
-            self.assertEqual(active, {"sent@example.com", "approved@example.com"})
 
     def test_niche_harvester_queries_and_husk_tiers(self) -> None:
         import harvest_groundnut_ricehusk_niches as hgr
