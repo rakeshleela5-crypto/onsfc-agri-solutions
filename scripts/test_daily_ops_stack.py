@@ -193,6 +193,21 @@ class DailyOpsStackTests(unittest.TestCase):
         inter = rdo.interleave_division_queues([{"d": "1a"}, {"d": "1b"}], [{"d": "2a"}], [{"d": "3a"}, {"d": "3b"}])
         self.assertEqual([x["d"] for x in inter[:3]], ["1a", "2a", "3a"])
 
+    def test_get_logged_phones_keeps_failed_retryable(self) -> None:
+        import sqlite3
+        import run_day2_morning_launch as rdm
+        with tempfile.TemporaryDirectory() as tmp:
+            dbp = Path(tmp) / "wa.db"
+            conn = sqlite3.connect(str(dbp))
+            conn.execute("CREATE TABLE whatsapp_dispatch_log (phone_e164 TEXT PRIMARY KEY, status TEXT)")
+            conn.executemany(
+                "INSERT INTO whatsapp_dispatch_log (phone_e164, status) VALUES (?, ?)",
+                [("919900000001", "sent"), ("919900000002", "no_whatsapp"), ("919900000003", "failed")],
+            )
+            conn.commit()
+            conn.close()
+            self.assertEqual(rdm.get_logged_phones(dbp), {"919900000001", "919900000002"})
+
 
 if __name__ == "__main__":
     unittest.main()

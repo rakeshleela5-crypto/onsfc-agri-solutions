@@ -95,9 +95,13 @@ SELLBIRD_TEMPLATES = {
 }
 
 
-def get_logged_phones() -> set[str]:
-    with contextlib.closing(sqlite3.connect(str(swe.DEFAULT_DB))) as conn:
-        rows = conn.execute("SELECT phone_e164 FROM whatsapp_dispatch_log").fetchall()
+def get_logged_phones(db_path: Path | None = None) -> set[str]:
+    """Return phones already delivered or confirmed non-WhatsApp; keep 'failed' retryable."""
+    target_db = db_path or swe.DEFAULT_DB
+    with contextlib.closing(sqlite3.connect(str(target_db))) as conn:
+        rows = conn.execute(
+            "SELECT phone_e164 FROM whatsapp_dispatch_log WHERE status IN ('sent', 'no_whatsapp')"
+        ).fetchall()
     return {r[0] for r in rows}
 
 
